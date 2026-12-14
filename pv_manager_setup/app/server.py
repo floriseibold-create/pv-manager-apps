@@ -36,12 +36,15 @@ from eos_forecast import (
     eos_forecast_matches, eos_forecast_coverage, genetic_control_hours, planning_status, solcast_query_window, validate_forecast_window,
 )
 from archive_validation import extract_archive, validate_archive
+from component_layout import component_source
 from eos_audit import create_audit
 import eos_device_compat as eos_compat
 from community_store import StoreCommandError, prepare_repository
 
 PORT = 8099
-ASSISTANT_VERSION = json.loads(Path(__file__).with_name("release_version.json").read_text())["version"]
+_release = json.loads(Path(__file__).with_name("release_version.json").read_text())
+ASSISTANT_VERSION = _release["version"]
+PAYLOAD_VERSION = _release.get("payload_version", ASSISTANT_VERSION)
 PV_MANAGER_CONFIG_SCHEMA = 13
 SETUP_PLAN_VERSION = 2
 SUPERVISOR = "http://supervisor"
@@ -56,7 +59,7 @@ def _resolve_config_dir() -> Path:
     return Path("/homeassistant")
 
 CONFIG_DIR = _resolve_config_dir()
-PUBLIC_FRONTEND_BUNDLE = CONFIG_DIR / "www" / "pv_manager" / ("pv-manager-cards-v" + ASSISTANT_VERSION.replace(".", "") + ".js")
+PUBLIC_FRONTEND_BUNDLE = CONFIG_DIR / "www" / "pv_manager" / ("pv-manager-cards-v" + PAYLOAD_VERSION.replace(".", "") + ".js")
 DATA_DIR = Path("/data")
 STATE_DIR = CONFIG_DIR / "pv_manager_setup"
 STATE_FILE = STATE_DIR / "state.json"
@@ -4143,14 +4146,14 @@ def _install_verified_payload() -> dict[str, Any]:
             extract_archive(archive, root, maximum_bytes=MAX_UPLOAD_UNCOMPRESSED)
         source = root / "custom_components" / "pv_manager"
         manifest = json.loads((source / "manifest.json").read_text())
-        if manifest.get("domain") != "pv_manager" or manifest.get("version") != ASSISTANT_VERSION:
+        if manifest.get("domain") != "pv_manager" or manifest.get("version") != PAYLOAD_VERSION:
             raise RuntimeError("Paketversion prüfen / Check package version")
         installed = _json_load(component / "manifest.json", {}).get("version")
-        if installed and _version_tuple(installed) > _version_tuple(ASSISTANT_VERSION):
+        if installed and _version_tuple(installed) > _version_tuple(PAYLOAD_VERSION):
             raise RuntimeError("App zuerst aktualisieren / Update the app first")
-        if installed == ASSISTANT_VERSION and _tree_signature(source) == _tree_signature(component):
+        if installed == PAYLOAD_VERSION and _tree_signature(source) == _tree_signature(component):
             installed_files = {item.name: item for item in (source / "frontend").glob("*.js")}
-            card_name = "pv-manager-cards-v" + ASSISTANT_VERSION.replace(".", "") + ".js"
+            card_name = "pv-manager-cards-v" + PAYLOAD_VERSION.replace(".", "") + ".js"
             expected_files = [(installed_files["pv-manager-cards.js"], frontend / card_name)]
             expected_files.extend((installed_files[name], frontend / name) for name in
                                   ("pv-manager-ui-kit.js", "pv-manager-i18n.js"))
@@ -4158,11 +4161,11 @@ def _install_verified_payload() -> dict[str, Any]:
                                   for item in (source / "frontend/assets").glob("*") if item.is_file())
             if all(b.is_file() and a.read_bytes() == b.read_bytes() for a, b in expected_files):
                 return {"version": installed, "target": str(component), "already_installed": True}
-        if TOKEN and installed and installed != ASSISTANT_VERSION:
+        if TOKEN and installed and installed != PAYLOAD_VERSION:
             # Include Core-managed configuration, learned history and dashboards
             # before a different version can migrate their storage on restart.
             backup = _api("/backups/new/partial", "POST", {
-                "name": f"PV Manager {installed} → {ASSISTANT_VERSION}",
+                "name": f"PV Manager {installed} → {PAYLOAD_VERSION}",
                 "homeassistant": True,
                 "background": False,
             }, timeout=3600)
@@ -4182,7 +4185,7 @@ def _install_verified_payload() -> dict[str, Any]:
             rollback(copies)
             raise
         journal.unlink()
-        return {"version": ASSISTANT_VERSION, "target": str(component),
+        return {"version": PAYLOAD_VERSION, "target": str(component),
                 "frontend": bundle, "backup": copies["component"]}
 
 
@@ -4344,15 +4347,8 @@ def _install_custom_component(repository: str, domain: str) -> dict[str, Any]:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         with zipfile.ZipFile(io.BytesIO(archive)) as zf:
-            for item in zf.infolist():
-                target = (root / item.filename).resolve()
-                if root.resolve() not in target.parents and target != root.resolve():
-                    raise RuntimeError("Unsafe path in repository archive")
-            zf.extractall(root)
-        manifests = list(root.glob(f"**/custom_components/{domain}/manifest.json"))
-        if not manifests:
-            raise RuntimeError(f"Repository does not contain custom_components/{domain}")
-        source = manifests[0].parent
+            extract_archive(zf, root, maximum_bytes=MAX_UPLOAD_UNCOMPRESSED)
+        source = component_source(root, domain)
         result = _safe_copy_component(source, domain)
         result["repository"] = repository
         result["managed_by"] = "pv_manager_setup"
@@ -5251,6 +5247,7 @@ def _status() -> dict[str, Any]:
             break
     return {
         "assistant_version": ASSISTANT_VERSION,
+        "payload_version": PAYLOAD_VERSION,
         "dashboard_url": dashboard_url,
         "config_dir": str(CONFIG_DIR),
         "network_subnets": _primary_subnets(),
