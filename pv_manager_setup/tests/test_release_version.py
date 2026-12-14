@@ -7,8 +7,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_packaged_versions_and_rendered_ui_agree():
-    version = json.loads((ROOT / 'custom_components/pv_manager/manifest.json').read_text())['version']
-    assert server.ASSISTANT_VERSION == version
+    import zipfile
+    with zipfile.ZipFile(ROOT / 'pv_manager_setup/rootfs/opt/pv_manager/pv_manager_payload.zip') as archive:
+        version = json.loads(archive.read('custom_components/pv_manager/manifest.json'))['version']
+    assert server.PAYLOAD_VERSION == version
+    version = server.ASSISTANT_VERSION
     assert f'version: "{version}"' in (ROOT / 'pv_manager_setup/config.yaml').read_text()
     html = (ROOT / 'pv_manager_setup/app/index.html').read_text().replace('__SETUP_VERSION__', server.ASSISTANT_VERSION)
     assert f"const SETUP_UI_VERSION='{version}'" in html
