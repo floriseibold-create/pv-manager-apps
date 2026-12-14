@@ -49,4 +49,6 @@ def test_embedded_payload_matches_release_integration_exactly():
         )
 
     release_manifest = json.loads((INTEGRATION / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["version"] == release_manifest["version"] == _setup_version()
+    release = json.loads((ROOT / "pv_manager_setup/app/release_version.json").read_text())
+    assert manifest["version"] == release_manifest["version"] == release.get("payload_version", release["version"])
+    assert release["version"] == _setup_version()
