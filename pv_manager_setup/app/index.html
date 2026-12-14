@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PV Manager Setup Assistant</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light dark;--ok:#2e7d32;--warn:#b26a00;--bad:#b3261e;--card:color-mix(in srgb,Canvas 94%,CanvasText 6%);--line:color-mix(in srgb,CanvasText 18%,transparent);--accent:#03a9f4}
+*{box-sizing:border-box} body{margin:0;background:Canvas;color:CanvasText}.wrap{max-width:1040px;margin:auto;padding:20px}.hero{display:flex;gap:16px;align-items:center;margin-bottom:18px}.logo{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,Canvas);font-size:30px}.hero h1{margin:0;font-size:1.55rem}.hero p{margin:.3rem 0 0;opacity:.72}.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 8px}.step{height:6px;border-radius:999px;background:var(--line)}.step.on{background:var(--accent)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.card h2{margin-top:0;font-size:1.12rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.stat{padding:12px;border:1px solid var(--line);border-radius:12px}.label{font-size:.8rem;opacity:.65}.value{font-weight:650;margin-top:4px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}button,.btn,select,input{font:inherit}button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:white;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:transparent;color:CanvasText;border:1px solid var(--line)}button.danger{background:var(--bad)}button:disabled{opacity:.45;cursor:default}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,Canvas)}.msg.error{background:color-mix(in srgb,var(--bad) 12%,Canvas);color:var(--bad)}.msg.success{background:color-mix(in srgb,var(--ok) 12%,Canvas);color:var(--ok)}.hidden{display:none!important}.device-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(220px,2fr) auto;gap:8px;align-items:center;margin:8px 0}.device-row input,.device-row select,.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:Canvas;color:CanvasText}.field{margin:10px 0}.field label{display:block;margin-bottom:5px;font-size:.9rem}.candidate{padding:10px;border-bottom:1px solid var(--line)}.candidate:last-child{border:0}.candidate strong{display:block}.candidate small{opacity:.7}.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.75rem;background:color-mix(in srgb,var(--accent) 15%,Canvas);margin-left:5px}.note{font-size:.88rem;opacity:.75;line-height:1.45}.spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff77;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:5px}@keyframes spin{to{transform:rotate(360deg)}}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}.footer{opacity:.6;font-size:.8rem;padding:15px 2px 30px}
+.sticky-progress{position:sticky;top:0;z-index:30;background:Canvas;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.78rem;opacity:.72;margin-bottom:6px}.main-tabs,.subtabs,.category-tabs,.device-tabs{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px 0}.main-tabs::-webkit-scrollbar,.subtabs::-webkit-scrollbar,.category-tabs::-webkit-scrollbar,.device-tabs::-webkit-scrollbar{display:none}.tab-btn{border:1px solid var(--line);background:transparent;color:CanvasText;border-radius:999px;padding:8px 12px;white-space:nowrap;min-height:40px}.tab-btn.active{background:var(--accent);border-color:var(--accent);color:white}.main-tabs .tab-btn{font-weight:700}.subtabs{margin:4px 0 10px}.category-tabs{margin:14px 0 12px}.device-tabs{margin:0 0 10px}.device-tabs:empty{display:none}.device-tabs .tab-btn{padding:7px 11px;min-height:36px;font-size:.88rem}.tab-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:4px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,Canvas);font-size:.74rem}.tab-btn.active .tab-count{background:#ffffff33}.main-pane,.device-stage,.device-category-pane{display:none}.main-pane.active,.device-stage.active,.device-category-pane.active{display:block}.tab-intro{font-size:.86rem;opacity:.7;margin:2px 0 10px}.device-category-pane>.secondary{margin-top:4px}.device-row{animation:tabfade .12s ease-out}@keyframes tabfade{from{opacity:.6}to{opacity:1}}
+.battery-settings{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.battery-settings summary{cursor:pointer;font-weight:650}.battery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.battery-grid label{font-size:.82rem;opacity:.82}.battery-grid input{display:block;width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;background:Canvas;color:CanvasText}.battery-toggle{display:flex!important;align-items:center;gap:8px}.battery-toggle input{width:auto!important;margin:0!important}.connection{grid-column:1/-1;font-size:.82rem;opacity:.8;padding:6px 9px;border-radius:8px;background:color-mix(in srgb,var(--accent) 8%,Canvas)}.flow-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}.flow-field label{font-size:.82rem;opacity:.82}.flow-field input,.flow-field select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:Canvas;color:CanvasText}.candidate.network{border-left:3px solid var(--ok);padding-left:12px}
+.eos-dialog{width:min(940px,calc(100% - 24px));max-height:88%;border:1px solid var(--line);border-radius:18px;padding:0;background:Canvas;color:CanvasText}.eos-dialog::backdrop{background:#0008}.eos-dialog-head{position:sticky;top:0;z-index:3;background:Canvas;border-bottom:1px solid var(--line);padding:14px 16px}.eos-dialog-headline{display:flex;justify-content:space-between;gap:12px;align-items:center}.eos-dialog-headline h2{margin:0;font-size:1.15rem}.eos-dialog-body{padding:14px 16px 18px;overflow:auto}.eos-dialog-tabs{display:flex;gap:7px;overflow-x:auto;margin-top:10px}.eos-dialog-pane{display:none}.eos-dialog-pane.active{display:block}.eos-device-list{display:grid;gap:8px}.eos-device{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.eos-device-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.eos-device strong{overflow-wrap:anywhere}.eos-device dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 9px;margin:8px 0 0;font-size:.8rem}.eos-device dt{opacity:.6}.eos-device dd{margin:0;overflow-wrap:anywhere}.eos-category{margin:14px 0}.eos-category h3{margin:0 0 8px;font-size:1rem}.eos-empty{opacity:.65;padding:8px 0}.eos-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.eos-footer-actions{position:sticky;bottom:0;background:Canvas;border-top:1px solid var(--line);padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px}.eos-raw{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.75rem;white-space:pre-wrap;overflow-wrap:anywhere}.origin-eos{background:color-mix(in srgb,var(--warn) 14%,Canvas)}.origin-pv{background:color-mix(in srgb,var(--ok) 13%,Canvas)}.eos-field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}.eos-field{display:grid;gap:4px;font-size:.78rem}.eos-field input,.eos-field select{width:100%;min-width:0}.eos-source{font-size:.68rem;opacity:.7}.eos-issues{display:grid;gap:6px;margin:10px 0}.eos-issue{padding:8px 10px;border-radius:9px;border:1px solid var(--line);font-size:.8rem}.eos-issue.error{border-color:var(--err)}.eos-issue.warn{border-color:var(--warn)}
+@media(max-width:650px){.steps{grid-template-columns:repeat(7,1fr)}.device-row{grid-template-columns:1fr}.device-row button{justify-self:start}.wrap{padding:12px}.sticky-progress{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}.hero{margin-bottom:10px}.main-tabs .tab-btn{padding:8px 11px}.card{padding:14px}}
+.pm-lang-picker{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px;font-size:.83rem}.pm-lang-picker select{background:Canvas;color:CanvasText;border:0;max-width:130px;padding:5px}.hero{flex-wrap:wrap}
+
+:root{--guide-accent:#006a79;--guide-fill:color-mix(in srgb,var(--guide-accent) 9%,Canvas)}
+@media(prefers-color-scheme:dark){:root{--guide-accent:#7dd9df}}
+.wrap{max-width:920px}.hero{margin-bottom:12px}.hero h1{font-size:clamp(1.3rem,4vw,1.65rem)}.logo{width:42px;height:42px;font-size:23px}
+.guide-header{position:sticky;top:0;z-index:12;background:Canvas;border-block:1px solid var(--line);padding:12px 0 10px}.guide-meta,.guide-nav{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.guide-meta{font-size:.9rem;font-weight:600}.save-indicator{font-weight:500;color:var(--guide-accent)}
+.guide-header progress{display:block;width:100%;height:5px;border:0;border-radius:3px;margin-top:10px;background:var(--line);appearance:none}
+.guide-header progress::-webkit-progress-bar{background:var(--line);border-radius:3px}.guide-header progress::-webkit-progress-value{background:var(--guide-accent);border-radius:3px}.guide-header progress::-moz-progress-bar{background:var(--guide-accent);border-radius:3px}
+.guide-nav{margin:12px 0 24px}.guide-nav #guideNext{margin-left:auto}.guide-nav button:not(.secondary),#handoff button:not(.secondary){background:var(--guide-accent);color:Canvas}
+.guide-card h2,[tabindex="-1"]{scroll-margin-top:6rem}.guide-card h2{font-size:1.25rem}.guide-card p,.expert-options p{line-height:1.48}
+.expert-workspace{border-top:1px solid var(--line);padding-top:.4rem}.expert-workspace>summary{padding:.75rem 0;cursor:pointer}.expert-workspace>summary span{font-size:.85rem;opacity:.75;display:block;padding:.2rem 0 0 1.15rem}
+.expert-options{margin:.65rem 0;border:1px solid var(--line);border-radius:10px;padding:0 .85rem}.expert-options>summary{padding:.75rem 0;cursor:pointer;font-weight:600}.expert-options[open]{padding-bottom:.8rem}
+.expert-options .actions{margin-bottom:.5rem}.error-text{color:var(--bad);overflow-wrap:anywhere}.compact{padding:.4rem .7rem}
+#planReview ul{margin:.55rem 0;padding-left:1.3rem}#planReview li{margin:.35rem 0;overflow-wrap:anywhere}.change-label{font-size:.83em;color:var(--guide-accent)}
+.field-title{display:block;font-size:.85rem;margin:.3rem 0}.device-row>label{min-width:0}.candidate{overflow-wrap:anywhere}.device-row>label select{width:100%}
+.save-indicator[data-state="error"]{color:var(--bad)}[hidden]{display:none!important}
+@media(max-width:550px){.guide-nav{align-items:stretch}.guide-nav #guideNext{flex:1}.guide-nav button{padding:.75rem}.device-row{grid-template-columns:minmax(0,1fr)}.expert-options{padding-inline:.6rem}.guide-meta{align-items:baseline}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero"><div class="logo" aria-hidden="true">⚡</div><div><h1>PV Manager Setup Assistant</h1></div></header>
+  <main id="setupPages">
+    <header class="guide-header">
+      <div class="guide-meta">
+        <span><span>Einrichtung</span> · <span id="progressText">1 / 5</span></span>
+        <div class="save-indicator" role="status" aria-live="polite" aria-atomic="true"><span id="saveStatus">Anlage wird geladen …</span></div>
+      </div>
+      <div id="connectNotice" class="error-text" role="alert" hidden><span>Home Assistant ist nicht erreichbar.</span> <button type="button" class="secondary compact" onclick="refreshAll()">Neu prüfen</button></div>
+      <progress id="stepProgress" max="5" value="1" aria-label="Setup-Fortschritt"></progress>
+      <p id="draftError" class="error-text" role="alert" hidden></p>
+      <button id="draftRetry" class="secondary compact" type="button" onclick="retryDraft()" hidden>Entwurf erneut speichern</button>
+      <button type="button" id="refreshBase" class="secondary compact" onclick="window.location.reload()" hidden>Aktuelle Anlage laden</button>
+    </header>
+
+    <div class="main-pane active" id="main-system">
+      <section class="card guide-card" id="systemCard">
+        <h2 tabindex="-1">Anlage öffnen</h2>
+        <p id="startIntro">Der Assistent lädt deine Anlage aus Home Assistant.</p>
+        <p>Du wählst deine Geräte aus, prüfst die Zuordnungen und bestätigst die Installation. HACS und EOS sind optional.</p>
+        <p><a href="/hassio/store" target="_top">App Store öffnen</a> · <a href="/config/backup" target="_top">Home Assistant Backups</a></p>
+        <div id="storeUpdate" hidden><button type="button" onclick="installPvManager()">Integrationsdateien aktualisieren</button></div>
+        <a id="openDashboard" target="_top" hidden>Dashboard öffnen</a>
+        <div id="installationSource"></div>
+        <div id="systemMsg" role="status"></div>
+        <div id="setupLoadError" role="alert" hidden></div>
+        <button type="button" class="secondary" id="systemRetry" onclick="reloadSetupData()" hidden>Erneut laden</button>
+      </section>
+    </div>
+
+    <div class="main-pane" id="main-devices">
+      <div class="device-stage" id="device-discover">
+        <section class="card guide-card">
+          <h2 tabindex="-1">Geräte auswählen</h2>
+          <p>Wähle die Geräte aus Home Assistant für deine Anlage. Fehlende Geräte kannst du im nächsten Schritt von Hand hinzufügen.</p>
+          <div id="haExistingMsg" role="status">Vorhandene Home-Assistant-Geräte werden geladen…</div>
+          <div id="candidates"></div>
+          <div id="pickMessage" role="status"></div>
+          <details class="expert-options">
+            <summary>Expertensuche im lokalen Netz</summary>
+            <p class="note">Die Suche liest Geräteinformationen. Prüfe bei mehreren Geräten desselben Modells die Zuordnung, bevor du eines auswählst.</p>
+            <div class="field"><label for="networkSubnet">Lokales Netz</label><input id="networkSubnet" placeholder="192.168.1.0/24"></div>
+            <div class="actions"><button id="autoScanButton" onclick="scanEverything()">Netzwerk nach weiteren Geräten durchsuchen</button><button class="secondary" onclick="scanDevices()">HA-Geräte neu einlesen</button></div>
+            <div id="scanMsg" role="status"></div><div id="scanDiag"></div><div id="uncertainCandidates"></div>
+          </details>
+        </section>
+      </div>
+
+      <div class="device-stage" id="device-plant">
+        <section class="card guide-card">
+          <h2 tabindex="-1">Anlage zusammenstellen</h2>
+          <p>Prüfe für jedes Gerät Name und Profil. Der Assistent speichert deine Auswahl automatisch als Entwurf.</p>
+          <label><input id="skip_inverters" type="checkbox" onchange="queueDraft();updateGuideActions()"> Ohne Wechselrichter fortfahren</label>
+          <label><input id="skip_batteries" type="checkbox" onchange="queueDraft();updateGuideActions()"> Ohne Batteriespeicher fortfahren</label>
+          <p class="msg warn" id="plantRequirement" role="status" hidden></p>
+        <nav class="category-tabs" aria-label="Gerätekategorien">
+          <button type="button" class="tab-btn active" data-device-category="inverter" onclick="activateDeviceCategory('inverter')">WR <span class="tab-count" id="count-inverter">0</span></button>
+          <button type="button" class="tab-btn" data-device-category="battery" onclick="activateDeviceCategory('battery')">Speicher <span class="tab-count" id="count-battery">0</span></button>
+          <button type="button" class="tab-btn" data-device-category="wallbox" onclick="activateDeviceCategory('wallbox')">Wallbox <span class="tab-count" id="count-wallbox">0</span></button>
+          <button type="button" class="tab-btn" data-device-category="heat_pump" onclick="activateDeviceCategory('heat_pump')">Wärmepumpe <span class="tab-count" id="count-heat_pump">0</span></button>
+          <button type="button" class="tab-btn" data-device-category="appliance" onclick="activateDeviceCategory('appliance')">Verbraucher <span class="tab-count" id="count-appliance">0</span></button>
+          <button type="button" class="tab-btn" data-device-category="vehicle" onclick="activateDeviceCategory('vehicle')">Fahrzeuge <span class="tab-count" id="count-vehicle">0</span></button>
+
+        </nav>
+
+        <div class="device-category-pane active" id="category-inverter">
+          <div class="device-tabs" id="tabs-inverter"></div><div id="rows-inverter"></div>
+          <button class="secondary" onclick="addRow('inverter')">+ Wechselrichter</button>
+        </div>
+        <div class="device-category-pane" id="category-battery">
+          <div class="device-tabs" id="tabs-battery"></div><div id="rows-battery"></div>
+          <button class="secondary" onclick="addRow('battery')">+ Speicher</button>
+        </div>
+        <div class="device-category-pane" id="category-wallbox">
+          <div class="device-tabs" id="tabs-wallbox"></div><div id="rows-wallbox"></div>
+          <button class="secondary" onclick="addRow('wallbox')">+ Wallbox</button>
+        </div>
+        <div class="device-category-pane" id="category-heat_pump">
+          <div class="device-tabs" id="tabs-heat_pump"></div><div id="rows-heat_pump"></div>
+          <button class="secondary" onclick="addRow('heat_pump')">+ Wärmepumpe / Klimaanlage</button>
+
+        </div>
+        <div class="device-category-pane" id="category-appliance">
+          <div class="device-tabs" id="tabs-appliance"></div><div id="rows-appliance"></div>
+          <button class="secondary" onclick="addRow('appliance')">+ Verbraucher</button>
+        </div>
+        <div class="device-category-pane" id="category-vehicle">
+          <div class="device-tabs" id="tabs-vehicle"></div><div id="rows-vehicle"></div>
+          <button class="secondary" onclick="addRow('vehicle')">+ Fahrzeug</button>
+        </div>
+        <details class="expert-options">
+          <summary>Expertenansicht · Anlagenname und Prognose</summary>
+          <div class="field"><label for="installationName">Installationsname</label><input id="installationName" value="PV Manager"></div>
+          <div class="field"><label for="forecastSelect">Prognosequelle</label><select id="forecastSelect"></select></div>
+        </details>
+      </section>
+    </div>
+
+    <div class="device-stage" id="device-configure">
+      <section class="card">
+        <h2 tabindex="-1">Anbindung in Home Assistant prüfen</h2>
+        <p>Richte fehlende Geräteintegrationen hier ein. Sind deine Geräte schon eingerichtet, gehe weiter zur Zusammenfassung.</p>
+        <div id="depMsg"></div><div id="dependencies"></div>
+        <details class="expert-options"><summary>Expertenansicht · Modbus prüfen</summary>
+          <p class="note">Es werden ausschließlich Modbus-Funktionen 03/04 gelesen – niemals Register geschrieben.</p>
+          <div class="grid">
+            <div class="field"><label>Profil</label><select id="modbusProfile"></select></div>
+            <div class="field"><label>IP / Hostname</label><input id="modbusHost" placeholder="192.168.1.50"></div>
+            <div class="field"><label>Port</label><input id="modbusPort" type="number" value="502"></div>
+            <div class="field"><label>Unit ID</label><input id="modbusUnit" type="number" value="1"></div>
+          </div>
+          <div class="actions"><button class="secondary" onclick="verifyModbus()">Read-only prüfen</button></div><div id="modbusMsg"></div>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <div class="main-pane" id="main-finish">
+    <section class="card guide-card">
+      <h2 tabindex="-1">Zusammenfassung</h2>
+      <p id="finishEffect"></p>
+      <div id="planReview"></div>
+      <div id="finalMsg" role="status" aria-live="polite"></div>
+      <p><a id="finishedDashboard" target="_top" hidden>Dashboard öffnen</a></p><div id="handoff" hidden>
+        <p id="handoffHint" role="status"></p>
+        <div class="actions">
+          <button id="handoffRestart" type="button" onclick="restartForSetup()">Home Assistant neu starten</button>
+          <button id="handoffOpen" type="button" onclick="activateSavedPlan()">PV Manager in HA hinzufügen</button>
+          <button type="button" class="secondary" onclick="refreshAll()">Status neu laden</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="guideNav" class="guide-nav">
+    <button type="button" class="secondary" id="guideBack" onclick="navigateGuide(-1)" hidden>Zurück</button>
+    <button type="button" id="guideNext" onclick="navigateGuide(1)" disabled>Geräte auswählen</button>
+  </div>
+  </main>
+
+  <details id="setupExperts" class="expert-workspace">
+    <summary><strong>Expertenansicht</strong><span>System, Versorgungsgruppen, EOS, Diagnose und Updates</span></summary>
+    <details class="expert-options" id="expert-system">
+      <summary>System und HACS</summary>
+      <div class="grid" id="systemGrid"></div>
+      <div id="hacsState"></div><div class="actions"><button class="secondary" onclick="refreshAll()">Neu prüfen</button></div>
+      <p id="hacsBootstrapHelp" class="note">„HACS installieren“ installiert und startet Get HACS. Schließe die Anmeldung anschließend in Home Assistant ab.</p>
+      <div class="actions"><button id="installHacs" onclick="installHacs()">HACS installieren</button><button class="secondary" id="configureHacs" onclick="openHaIntegration('hacs')">HACS in HA konfigurieren</button><button class="secondary" onclick="restartCore()">Home Assistant neu starten</button></div>
+      <div id="hacsMsg" role="status"></div>
+    </details>
+    <details class="expert-options" id="expert-files">
+      <summary>Setup-Plan, Installation und Wiederherstellung</summary>
+      <p class="note">Der Setup-Plan bereitet die Auswahl für Home Assistant vor. Installation und Wiederherstellung ersetzen die Integrationsdateien auf dem Server.</p>
+      <div class="actions">
+        <button class="secondary" onclick="savePlan()">Nur Setup-Plan speichern</button>
+        <button class="secondary" onclick="installPvManager()">Nur PV Manager installieren</button>
+        <button class="secondary" onclick="restorePvManager()">Letztes PV-Manager-Backup wiederherstellen</button>
+      </div><div id="fileActionMsg" role="status"></div>
+    </details>
+  <details id="main-groups" class="expert-options" ontoggle="if(this.open) loadSupplyGroups()">
+    <summary data-main-tab="groups">Versorgungsgruppen</summary>
+    <section>
+      <p>Änderungen bleiben in diesem Formular, bis du „Versorgungsgruppen sicher speichern“ wählst. Home Assistant übernimmt dann die Gruppen und Grenzen.</p>
+      <p class="note">Verteile die Anschlusskapazität sicher zwischen beliebig vielen Wallboxen. Definiere den gemeinsamen Hausanschluss und optional weitere Unterverteilungen. <b>Die Grenzwerte wirken zusätzlich zur gesamten PV-Manager-Regelung.</b> Ohne unabhängige elektrische Schutzmaßnahmen darf diese Funktion nicht als Ersatz für Sicherungen eingesetzt werden.</p>
+      <div id="supplyGroupStatus" class="msg">Lade Gruppen und Wallboxen …</div>
+      <div id="groupEditState" class="note" role="status"></div>
+      <div id="supplyGroupPolicy"></div>
+      <div class="actions"><button type="button" class="secondary" onclick="addSupplyGroup()">＋ Gruppe</button><button type="button" class="secondary" onclick="loadSupplyGroups(true)">Konfiguration neu laden</button></div>
+      <div id="supplyGroupRows"></div>
+      <h3>Wallboxen & reale Anschlussphasen</h3>
+      <p class="note">Eine Angabe <code>2</code> bei 1P bedeutet: Diese Wallbox belastet beim einphasigen Laden den Außenleiter L2. Bei 2P beispielsweise <code>1,3</code>. Nur tatsächlich vorhandene und bestätigte Phasenkonfigurationen eintragen.</p>
+      <div id="supplyWallboxRows"></div>
+      <div class="actions"><button type="button" id="supplySaveButton" onclick="saveSupplyGroups()">Versorgungsgruppen sicher speichern</button></div>
+      <div id="supplyGroupMessage"></div>
+    </section>
+  </details>
+
+  <details id="main-eos" class="expert-options">
+    <summary>Akkudoktor EOS</summary>
+    <section>
+      <p>Öffne die EOS-Konfiguration, lade die gewünschten Geräte in den Entwurf und prüfe ihn. „Als PV-Setup-Vorlage speichern“ sichert eine Kopie. „Entwurf in EOS schreiben“ übernimmt die Geräte nach Bestätigung in EOS.</p>
+      <div id="eosState"></div>
+      <div class="actions"><button onclick="installEos()">EOS installieren / starten</button><button class="secondary" onclick="openEosConfigDialog()">EOS-Konfiguration bearbeiten</button></div>
+      <div id="eosMsg"></div>
+    </section>
+
+    <dialog id="eosConfigDialog" class="eos-dialog">
+      <div class="eos-dialog-head">
+        <div class="eos-dialog-headline"><h2>EOS-Konfiguration</h2><button type="button" class="secondary" onclick="closeEosConfigDialog()">Schließen</button></div>
+        <div id="eosEditState" class="note" role="status"></div><div id="eosDialogStatus" class="note">Lade EOS und PV Setup…</div>
+        <nav class="eos-dialog-tabs" aria-label="EOS-Konfigurationsbereiche">
+          <button type="button" class="tab-btn active" data-eos-tab="current" onclick="activateEosDialogTab('current')">EOS aktuell</button>
+          <button type="button" class="tab-btn" data-eos-tab="pv" onclick="activateEosDialogTab('pv')">PV Setup</button>
+          <button type="button" class="tab-btn" data-eos-tab="draft" onclick="activateEosDialogTab('draft')">Entwurf</button>
+          <button type="button" class="tab-btn" data-eos-tab="audit" onclick="activateEosDialogTab('audit');loadLatestEosAudit()">Daten-Audit</button>
+        </nav>
+      </div>
+      <div class="eos-dialog-body">
+        <div class="eos-dialog-pane active" id="eos-pane-current">
+          <p class="note">Diese Ansicht kommt live aus <code>GET /v1/config</code>. Beim Schreiben werden ausschließlich der Gerätebereich und die zugehörigen Home-Assistant-Zuordnungen geändert; andere EOS-Einstellungen bleiben unangetastet.</p>
+          <div class="eos-toolbar"><button type="button" class="secondary" onclick="reloadEosWorkspace(true)">EOS neu einlesen</button><button type="button" class="secondary" onclick="loadCurrentEosIntoDraft()">Aktuellen EOS-Stand als Entwurf laden</button></div>
+          <div id="eosCurrentForecast"></div>
+          <div id="eosCurrentDevices"></div>
+          <details><summary>Aktuelle EOS-Geräte als JSON anzeigen</summary><pre id="eosRawConfig" class="eos-raw"></pre></details>
+        </div>
+        <div class="eos-dialog-pane" id="eos-pane-pv">
+          <p class="note">Hier werden ausschließlich die entkoppelten PV-Manager-EOS-Geräte angeboten. Hersteller-Entity-IDs werden nicht nach EOS weitergereicht. PV Manager liefert Speicher, Wechselrichter, Elektrofahrzeuge und – sofern EOS-Scheduling aktiviert ist – Haushaltsgeräte. Wärmepumpen/Klimageräte bleiben im PV Manager, weil deine EOS-v0.3-Gerätekonfiguration dafür keinen nativen Gerätetyp definiert.</p>
+          <div id="eosPvForecast"></div>
+          <div class="eos-toolbar"><button type="button" onclick="loadPvSetupIntoDraft()">Alle PV-Setup-Daten übernehmen</button></div>
+          <div id="eosPvDevices"></div>
+        </div>
+        <div class="eos-dialog-pane" id="eos-pane-draft">
+          <p class="note">Nur dieser Entwurf wird gespeichert oder nach ausdrücklicher Bestätigung in EOS geschrieben. Entfernen löscht zunächst nur aus dem Entwurf.</p>
+          <div class="eos-toolbar"><button type="button" class="secondary" onclick="loadSavedEosTemplate()">Gespeicherte PV-Setup-Vorlage laden</button><button type="button" class="secondary" onclick="loadCurrentEosIntoDraft()">EOS-Stand laden</button><button type="button" class="secondary" onclick="validateEosDraft()">Entwurf prüfen</button></div>
+          <div id="eosValidation"></div>
+          <div id="eosDraftDevices"></div>
+        </div>
+        <div class="eos-dialog-pane" id="eos-pane-audit">
+          <h3>EOS-Messwerte prüfen und sichern</h3>
+          <p class="note">Liest die in EOS gespeicherten Messkanäle, Prognosen, Gerätezuordnungen und Datenbankstatistik. <b>Nur GET-Abfragen</b>: Keine EOS-Konfiguration, keine Messhistorie und keine PV-Manager-Lernwerte werden geändert. Die Originalwerte werden in einem ZIP mit CSV-Dateien gesichert.</p>
+          <div class="eos-toolbar">
+            <label>Auswertungsfenster
+              <select id="eosAuditDays" aria-label="EOS-Daten-Audit Zeitraum">
+                <option value="7">7 Tage</option><option value="14">14 Tage</option>
+                <option value="42" selected>42 Tage</option><option value="90">90 Tage</option>
+              </select>
+            </label>
+            <button type="button" id="eosAuditStart" onclick="runEosAudit()">EOS-Daten abfragen &amp; speichern</button>
+          </div>
+          <div id="eosAuditStatus" class="note">Noch kein Audit geladen.</div>
+          <div id="eosAuditResult"></div>
+          <p class="note">Die Prognosen sind eine aktuelle Momentaufnahme. Ein vorhandener Datenkanal beweist noch nicht, dass EOS ihn im Optimierer verwendet. Rohwerte und HA-Zuordnungen bleiben im lokalen ZIP; teile es nur bewusst weiter.</p>
+        </div>
+        <div id="eosDialogMsg"></div>
+      </div>
+      <div class="eos-footer-actions"><button type="button" class="secondary" onclick="saveEosTemplate()">Als PV-Setup-Vorlage speichern</button><button type="button" onclick="writeEosConfig()">Entwurf in EOS schreiben</button></div>
+    </dialog>
+  </details>
+
+  <details id="main-config" class="expert-options">
+    <summary>Konfiguration &amp; Diagnose</summary>
+    <section>
+      <p class="note">Technische Einstellungen, Entscheidungsprotokoll, Diagnose-Export und Updates. Das Entscheidungslog speichert nur Regeländerungen und periodische Snapshots – nicht jeden 15-Sekunden-Regelzyklus.</p>
+      <details id="logOptions" class="expert-options" ontoggle="if(this.open &amp;&amp; !loggingLoaded) loadLoggingConfig()"><summary>Entscheidungsprotokoll und Diagnosepakete</summary>
+      <p class="note">„Logging-Einstellungen speichern“ übernimmt diese Werte für das Protokoll.</p>
+      <div class="grid">
+        <div class="field"><label><input id="decisionLogEnabled" type="checkbox" checked> Logging aktiv</label></div>
+        <div class="field"><label>Logging-Modus</label><select id="decisionLogMode"><option value="normal">Normal – Entscheidungen & Zustandswechsel</option><option value="detail" selected>Detail – inkl. vollständigem Regel-Eingang</option></select></div>
+        <div class="field"><label>Aufbewahrung</label><select id="decisionLogRetention"><option value="3">3 Tage</option><option value="7">7 Tage</option><option value="14" selected>14 Tage</option><option value="30">30 Tage</option></select></div>
+        <div class="field"><label>Maximale Größe</label><select id="decisionLogMaxMb"><option value="10">10 MB</option><option value="25">25 MB</option><option value="50">50 MB</option><option value="100" selected>100 MB</option></select></div>
+        <div class="field"><label>Ruhiger Snapshot</label><select id="decisionLogSnapshot"><option value="1">jede Minute</option><option value="5" selected>alle 5 Minuten</option><option value="10">alle 10 Minuten</option><option value="15">alle 15 Minuten</option><option value="30">alle 30 Minuten</option></select></div>
+      </div>
+      <h3>Fahrzeug- und Thermiklog</h3>
+      <p class="note">Separate Langzeit-Rohdaten aus vorhandenen Fahrzeugmeldungen mit den umgebenden Wallbox-Messpunkten. Keine zusätzlichen Geräteabfragen. Beide Limits gelten gleichzeitig.</p>
+      <div class="grid">
+        <div class="field"><label><input id="thermalLogEnabled" type="checkbox" checked> Thermiklog aktiv</label></div>
+        <div class="field"><label>Aufbewahrung</label><select id="thermalLogMonths"><option value="6">6 Monate</option><option value="12">12 Monate</option><option value="24" selected>24 Monate</option><option value="48">48 Monate</option></select></div>
+        <div class="field"><label>Maximale Größe</label><select id="thermalLogMaxMb"><option value="10">10 MB</option><option value="50" selected>50 MB</option><option value="100">100 MB</option><option value="200">200 MB</option></select></div>
+      </div>
+      <div id="thermalLogStats" class="note" role="status"></div>
+      <div class="actions"><button class="secondary" onclick="downloadThermalLog('csv')">Thermiklog CSV</button><button class="secondary" onclick="downloadThermalLog('zip')">Thermiklog ZIP</button></div>
+      <div class="actions"><button onclick="saveLoggingConfig()">Logging-Einstellungen speichern</button><button class="secondary" onclick="loadLoggingConfig()">Status neu laden</button></div>
+      <div id="logEditState" class="note" role="status"></div><div id="decisionLogMsg"></div>
+      <div class="actions">
+        <button class="secondary" onclick="downloadDecisionLog(24,'pv-manager-log-24h.zip')">Letzte 24 h herunterladen</button>
+        <button class="secondary" onclick="downloadDecisionLog(72,'pv-manager-log-3tage.zip')">Letzte 3 Tage</button>
+        <button class="secondary" onclick="downloadDecisionLog(168,'pv-manager-log-7tage.zip')">Letzte 7 Tage</button>
+        <button class="secondary" onclick="downloadDiagnosticBundle()">Komplettes Diagnosepaket</button>
+      </div>
+      </details>
+      <details id="serviceMenu" class="expert-options">
+        <summary><b>Verstecktes Service-Menü · Schlüssel &amp; Adressen</b></summary>
+        <p class="note">Für Neuinstallation, Umzug und Fehlersuche. Sensible Werte sind zunächst maskiert und werden weder in HA-Sensoren noch in normale Diagnosepakete übernommen. Klartext nur bewusst einblenden und nicht in Screenshots teilen.</p>
+        <div class="actions">
+          <button class="secondary" onclick="loadServiceInfo(false)">Adressen / IDs laden</button>
+          <button class="secondary" onclick="revealServiceInfo()">Sensible Werte anzeigen</button>
+        </div>
+        <div id="serviceInfoMsg"></div>
+        <div id="serviceInfo"></div>
+      </details>
+    </section>
+  </details>
+
+  <details class="expert-options"><summary>Sprache</summary><div id="setupLocalePicker"></div></details>
+  </details>
+  <footer class="footer">Setup Assistant <span id="assistantVersion">__SETUP_VERSION__</span></footer>
+</div>
+<script src="i18n.js?v=__SETUP_VERSION__"></script>
+<script src="setup-guide.js?v=__SETUP_VERSION__"></script>
+<script>
+const SETUP_UI_VERSION='__SETUP_VERSION__'; const $=id=>document.getElementById(id); let catalog=[]; let status={}; let installationModel={}; let rowId=0; let loading=true; let draftTimer=null; let resumeRefreshTimer=null; const deviceState=new Map(); const removedDeviceIds=new Set();
+function apiPath(p){return p.replace(/^\//,'')}
+async function api(p,method='GET',body){const r=await fetch(apiPath(p),{method,headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}); const j=await r.json(); if(!r.ok||j.ok===false)throw new Error(j.error||`HTTP ${r.status}`); return j}
+async function copyServiceValue(btn){const code=btn.parentElement?.querySelector('code');if(!code)return;await navigator.clipboard.writeText(code.textContent||'');btn.textContent='Kopiert';setTimeout(()=>btn.textContent='Kopieren',1200)}
+function renderServiceRows(title,rows){if(!Array.isArray(rows)||!rows.length)return'';return `<h4>${esc(title)}</h4>${rows.map(r=>`<div class="device-row" style="grid-template-columns:minmax(150px,1fr) minmax(180px,2fr) auto"><span>${esc(r.key||'')}</span><code style="overflow-wrap:anywhere">${esc(String(r.value??''))}</code><button type="button" class="secondary" onclick="copyServiceValue(this)">Kopieren</button></div>`).join('')}`}
+function renderServiceInfo(data){const box=$('serviceInfo');if(!box)return;const integrations=Array.isArray(data?.integrations)?data.integrations:[];box.innerHTML=integrations.map(item=>`<details class="card" style="margin-top:10px"><summary><b>${esc(item.title||item.domain||'Integration')}</b> · ${esc(item.domain||'')} · <code>${esc(item.entry_id||'')}</code></summary>${renderServiceRows('Adressen / IDs',item.addresses)}${renderServiceRows(data.revealed?'Schlüssel / Tokens':'Schlüssel / Tokens (maskiert)',item.secrets)}${renderServiceRows('Entities',(item.entities||[]).map(e=>({key:e.entity_id||'',value:[e.device_id,e.platform].filter(Boolean).join(' · ')})))}</details>`).join('')||'<p class="note">Keine passenden Integrationen gefunden.</p>';const local=data?.local_service||{};if(Object.keys(local).length)box.innerHTML+=`<details class="card" style="margin-top:10px"><summary><b>Lokale Service-Daten</b></summary><pre class="eos-raw">${esc(JSON.stringify(local,null,2))}</pre></details>`}
+async function loadServiceInfo(reveal=false){const msg=$('serviceInfoMsg');try{msg.innerHTML='<span class="pill">Lade…</span>';const data=reveal?await api('/api/service-info/reveal','POST',{confirm:true}):await api('/api/service-info');renderServiceInfo(data);msg.innerHTML=`<span class="pill ${reveal?'warn':'ok'}">${reveal?'Klartext sichtbar':'Sensible Werte maskiert'}</span>`}catch(e){msg.innerHTML=`<span class="pill err">${esc(e.message)}</span>`}}
+async function revealServiceInfo(){if(!confirm('Sensible Schlüssel und Tokens wirklich im Klartext anzeigen? Nicht fotografieren oder in Diagnose-Logs kopieren.'))return;await loadServiceInfo(true)}
+const deviceTabState={};
+const KIND_LABELS={inverter:'Wechselrichter',battery:'Speicher',wallbox:'Wallbox',heat_pump:'Wärmepumpe',appliance:'Verbraucher',vehicle:'Fahrzeug'};
+function activateDeviceCategory(kind){document.querySelectorAll('.device-category-pane').forEach(x=>x.classList.toggle('active',x.id===`category-${kind}`));document.querySelectorAll('[data-device-category]').forEach(x=>x.classList.toggle('active',x.dataset.deviceCategory===kind))}
+function deviceRowLabel(row,index){const name=String(row.querySelector('.device-name')?.value||'').trim();const sel=row.querySelector('.device-profile');const profile=sel?.selectedOptions?.[0]?.textContent?.trim()||'';return name||((profile&&profile!=='— nicht verwenden —')?profile:`${KIND_LABELS[row.dataset.kind]||'Gerät'} ${index+1}`)}
+function activateDeviceRow(kind,id){deviceTabState[kind]=id;refreshDeviceTabs(kind)}
+function refreshDeviceTabs(kind,preferId=''){const box=$(`rows-${kind}`),tabs=$(`tabs-${kind}`),count=$(`count-${kind}`);if(!box)return;const rows=[...box.querySelectorAll('.device-row')];const selectedRows=rows.filter(r=>String(r.querySelector('.device-profile')?.value||'').trim());if(count)count.textContent=String(selectedRows.length);let active=preferId||deviceTabState[kind];if(!rows.some(r=>r.id===active))active=rows[0]?.id||'';deviceTabState[kind]=active;rows.forEach(r=>r.classList.toggle('hidden',Boolean(active)&&r.id!==active));if(!tabs)return;if(rows.length<=1){tabs.innerHTML='';return}tabs.innerHTML=rows.map((r,i)=>`<button type="button" class="tab-btn ${r.id===active?'active':''}" onclick="activateDeviceRow('${kind}','${r.id}')">${esc(deviceRowLabel(r,i))}</button>`).join('')}
+function msg(id,text,type=''){const el=$(id); el.className='msg '+type; el.textContent=text}
+function busy(btn,on,label){if(!btn)return; if(on){btn.dataset.old=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spinner"></span>'+label}else{btn.disabled=false;btn.innerHTML=btn.dataset.old||label}}
+function bool(v){return `<span class="${v?'ok':'warn'}">${v?'✓':'—'}</span>`}
+let statusRequest = 0;
+async function refreshAll() {
+  const requestId = ++statusRequest;
+  try {
+    const next = await api('/api/status');
+    if (requestId !== statusRequest) return;
+    if (next.assistant_version && next.assistant_version !== SETUP_UI_VERSION) {
+      reloadFresh(next.assistant_version);
+      return;
+    }
+    status = next;
+    $('storeUpdate').hidden = !status.pv_manager_files || status.pv_manager_version === SETUP_UI_VERSION;
+    $('openDashboard').hidden = !status.dashboard_url;
+    $('finishedDashboard').hidden = !status.dashboard_url;
+    if (status.dashboard_url) {
+      $('openDashboard').href = $('finishedDashboard').href = status.dashboard_url;
+    }
+    statusReady = typeof status.pv_manager_configured === 'boolean' && Boolean(status.core?.version);
+    $('assistantVersion').textContent = status.assistant_version || SETUP_UI_VERSION;
+    const stats = [['Home Assistant', status.core?.version], ['Architektur', status.core?.arch],
+      ['Supervisor', status.supervisor?.version], ['PV Manager', status.pv_manager_version]];
+    $('systemGrid').innerHTML = stats.map(([key,value]) => '<div class="stat"><div class="label">' + esc(key) +
+      '</div><div class="value">' + esc(value || '–') + '</div></div>').join('');
+    const marketplace = Boolean(status.marketplace_configured);
+    $('hacsState').textContent = marketplace ? 'Home Assistant Marketplace' :
+      (status.hacs_configured ? 'HACS konfiguriert' : (status.hacs_files ? 'HACS-Dateien vorhanden' : 'HACS nicht eingerichtet'));
+    for (const id of ['hacsBootstrapHelp', 'installHacs', 'configureHacs']) $(id).hidden = marketplace;
+    $('eosState').textContent = status.eos_installed ? 'EOS installiert' : 'EOS nicht erkannt';
+    if (!$('networkSubnet').value && status.network_subnets?.length) $('networkSubnet').value = status.network_subnets[0];
+    const errors = status.errors || [];
+    if (modelReady && status.pv_manager_configured && !installationModel.configured?.base?.entry_id) {
+      // After the first HA flow returns, editing must resume from its actual entry.
+      baseNeedsReload = true;
+      setDraftStatus('Home Assistant hat eine Anlage eingerichtet', 'saved');
+      $('refreshBase').hidden = false;
+      msg('finalMsg', 'Lade die aktuelle Anlage, um sie weiter zu bearbeiten.');
+    }
+    $('systemRetry').hidden = modelReady && statusReady && !errors.length;
+    if (errors.length || !statusReady) msg('systemMsg', errors.join(' · ') || 'Home Assistant ist noch nicht erreichbar.', 'error');
+    else { $('systemMsg').textContent = ''; $('systemMsg').className = ''; }
+    $('startIntro').textContent = isExistingPlant()
+      ? 'Deine Anlage ist eingerichtet. Prüfe die Geräteauswahl und übernimm Änderungen am Ende in Home Assistant.'
+      : 'Wähle zuerst deine Geräte aus. Am Ende bestätigst du die vorbereitete Anlage in Home Assistant.';
+  } catch (error) {
+    if (requestId !== statusRequest) return;
+    statusReady = false;
+    $('systemRetry').hidden = false;
+    msg('systemMsg', error.message, 'error');
+  } finally { if(requestId === statusRequest) $('connectNotice').hidden = statusReady; updateGuideActions(); }
+}
+async function loadCatalog(){
+  catalog=await api('/api/catalog');
+  const fs=catalog.filter(p=>p.kind==='forecast');
+  $('forecastSelect').innerHTML='<option value="none">Keine Prognose</option>'+fs.map(o=>`<option value="${o.profile_id}">${esc(o.display_name)}</option>`).join('');
+  const mb=catalog.filter(p=>p.discovery?.method==='modbus_tcp');
+  $('modbusProfile').innerHTML=mb.map(o=>`<option value="${o.profile_id}">${esc(o.display_name)}</option>`).join('');
+  const model = await api('/api/installation');
+  displayInstallation(model);
+}
+function displayInstallation(model) {
+  if (!model.active || !model.source) throw new Error('Anlagendaten konnten nicht gelesen werden.');
+  installationModel = model;
+  $('skip_inverters').checked = model.active.skip_inverters === true;
+  $('skip_batteries').checked = model.active.skip_batteries === true;
+  const active = model.active;
+  deviceState.clear();
+  for (const kind of Object.keys(TARGET_BY_KIND)) {
+    $('rows-' + kind).replaceChildren();
+    delete deviceTabState[kind];
+    refreshDeviceTabs(kind);
+  }
+  removedDeviceIds.clear();for(const id of (active.removed_device_ids||[]))removedDeviceIds.add(String(id));
+  $('installationName').value=active.installation_name||'PV Manager';
+  $('forecastSelect').value=active.forecast_profile||'none';
+  const sourceLabels={pv_manager_config:'Aktuelle PV-Manager-Konfiguration',pending_setup:'Gespeicherter Setup-Plan',draft:'Noch nicht abgeschlossener Entwurf',empty:'Noch keine Anlage konfiguriert'};
+  const cnt=['inverters','batteries','wallboxes','heat_pumps','appliances','vehicles'].reduce((n,k)=>n+(Array.isArray(active[k])?active[k].length:0),0);
+  $('installationSource').innerHTML=`<div class="msg ${cnt?'success':''}"><b>${esc(sourceLabels[installationModel.source]||'Anlagenmodell')}</b> · ${cnt} Gerät${cnt===1?'':'e'} geladen${installationModel.configured_count?` · ${installationModel.configured_count} davon aktuell im PV Manager konfiguriert`:''}.</div>`;
+  const keys={inverter:'inverters',battery:'batteries',wallbox:'wallboxes',heat_pump:'heat_pumps',appliance:'appliances',vehicle:'vehicles'};
+  for(const [kind,key] of Object.entries(keys)){
+    for(const item of (Array.isArray(active[key])?active[key]:[])) addRow(kind,item.profile||'',item.name||'',item);
+  }
+
+}
+
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function batterySettingsHtml(v={}){const n=(k,d)=>Number.isFinite(Number(v[k]))?Number(v[k]):d;const on=v.temperature_soc_control_enabled===true||String(v.temperature_soc_control_enabled).toLowerCase()==='true';return `<details class="battery-settings"><summary>Expertenansicht · SoC- und Temperaturgrenzen</summary><div class="battery-grid"><label>Min SoC normal (%)<input type="number" min="0" max="100" step="1" data-battery-setting="managed_min_soc" value="${n('managed_min_soc',10)}"></label><label>Max SoC normal (%)<input type="number" min="0" max="100" step="1" data-battery-setting="managed_max_soc" value="${n('managed_max_soc',100)}"></label><label class="battery-toggle"><input type="checkbox" data-battery-setting="temperature_soc_control_enabled" ${on?'checked':''}>Temperaturabhängige Grenzen aktiv</label><label>Kalt ab (°C)<input type="number" step="0.5" data-battery-setting="temperature_cold_enter_c" value="${n('temperature_cold_enter_c',5)}"></label><label>Kalt verlassen ab (°C)<input type="number" step="0.5" data-battery-setting="temperature_cold_exit_c" value="${n('temperature_cold_exit_c',10)}"></label><label>Min SoC kalt (%)<input type="number" min="0" max="100" step="1" data-battery-setting="temperature_cold_min_soc" value="${n('temperature_cold_min_soc',10)}"></label><label>Max SoC kalt (%)<input type="number" min="0" max="100" step="1" data-battery-setting="temperature_cold_max_soc" value="${n('temperature_cold_max_soc',90)}"></label><label>Heiß ab (°C)<input type="number" step="0.5" data-battery-setting="temperature_hot_enter_c" value="${n('temperature_hot_enter_c',35)}"></label><label>Heiß verlassen unter (°C)<input type="number" step="0.5" data-battery-setting="temperature_hot_exit_c" value="${n('temperature_hot_exit_c',30)}"></label><label>Min SoC heiß (%)<input type="number" min="0" max="100" step="1" data-battery-setting="temperature_hot_min_soc" value="${n('temperature_hot_min_soc',15)}"></label><label>Max SoC heiß (%)<input type="number" min="0" max="100" step="1" data-battery-setting="temperature_hot_max_soc" value="${n('temperature_hot_max_soc',85)}"></label></div><p class="note">Große Standard-Hysterese: kalt 5→10 °C, heiß 35→30 °C. Ohne zugeordneten Batterietemperatursensor bleiben die normalen Min-/Max-Werte aktiv.</p></details>`}
+const TARGET_BY_KIND={inverter:'inverters',battery:'batteries',wallbox:'wallboxes',heat_pump:'heat_pumps',appliance:'appliances',vehicle:'vehicles'};
+function batteryState(v={}){const n=(k,d)=>Number.isFinite(Number(v[k]))?Number(v[k]):d;return {managed_min_soc:n('managed_min_soc',10),managed_max_soc:n('managed_max_soc',100),temperature_soc_control_enabled:v.temperature_soc_control_enabled===true||String(v.temperature_soc_control_enabled).toLowerCase()==='true',temperature_cold_enter_c:n('temperature_cold_enter_c',5),temperature_cold_exit_c:n('temperature_cold_exit_c',10),temperature_cold_min_soc:n('temperature_cold_min_soc',10),temperature_cold_max_soc:n('temperature_cold_max_soc',90),temperature_hot_enter_c:n('temperature_hot_enter_c',35),temperature_hot_exit_c:n('temperature_hot_exit_c',30),temperature_hot_min_soc:n('temperature_hot_min_soc',15),temperature_hot_max_soc:n('temperature_hot_max_soc',85)}}
+function wallboxPhaseSettingsHtml(v={},row=''){const n=(k,d)=>Number.isFinite(Number(v[k]))?Number(v[k]):d;const enabled=v.phase_switch_enabled===true||String(v.phase_switch_enabled).toLowerCase()==='true';const idle=v.phase_switch_idle_1p_enabled!==false&&String(v.phase_switch_idle_1p_enabled).toLowerCase()!=='false';const secure=v.phase_switch_shelly_auto_secure!==false&&String(v.phase_switch_shelly_auto_secure).toLowerCase()!=='false';const transport=String(v.phase_switch_transport||((v.phase_switch_shelly_host||'')?'shelly_rpc':'ha_entity'));return `<details class="battery-settings"><summary>Expertenansicht · 1P/3P-Umschalter</summary><div class="battery-grid"><label class="battery-toggle"><input type="checkbox" data-wallbox-setting="phase_switch_enabled" ${enabled?'checked':''}>Phasenumschaltung verwenden</label><label>Transport<select data-wallbox-setting="phase_switch_transport"><option value="shelly_rpc" ${transport==='shelly_rpc'?'selected':''}>Shelly direkt per LAN/RPC – empfohlen</option><option value="ha_entity" ${transport==='ha_entity'?'selected':''}>Home-Assistant-Entitäten / MQTT</option></select></label><label>Shelly IP / Hostname<input data-wallbox-setting="phase_switch_shelly_host" value="${esc(v.phase_switch_shelly_host||'')}" placeholder="wird bei Suche automatisch gefüllt"></label><label>Shelly Gerätepasswort<input type="password" data-wallbox-setting="phase_switch_shelly_password" value="${esc(v.phase_switch_shelly_password||'')}" placeholder="wird bei neuem Gerät automatisch erzeugt"><span class="actions"><button type="button" class="secondary" onclick="toggleShellyPassword('${row}',this)">Passwort anzeigen</button></span></label><label class="battery-toggle"><input type="checkbox" data-wallbox-setting="phase_switch_shelly_auto_secure" ${secure?'checked':''}>Shelly nach Einrichtung automatisch mit Gerätepasswort schützen</label><label>Script-ID<input type="number" min="0" step="1" data-wallbox-setting="phase_switch_shelly_script_id" value="${n('phase_switch_shelly_script_id',0)}"></label><label>Max. Strom beim Schalten (A)<input type="number" min="0" max="10" step="0.1" data-wallbox-setting="phase_switch_zero_a" value="${n('phase_switch_zero_a',0.5)}"></label><label>Max. Leistung beim Schalten (W)<input type="number" min="0" max="3000" step="10" data-wallbox-setting="phase_switch_zero_w" value="${n('phase_switch_zero_w',100)}"></label><label>Nullast halten (s)<input type="number" min="0" max="120" step="1" data-wallbox-setting="phase_switch_zero_hold_seconds" value="${n('phase_switch_zero_hold_seconds',5)}"></label><label>Min. Zeit zwischen Umschaltungen (s)<input type="number" min="0" max="7200" step="10" data-wallbox-setting="phase_switch_min_hold_seconds" value="${n('phase_switch_min_hold_seconds',180)}"></label><label class="battery-toggle"><input type="checkbox" data-wallbox-setting="phase_switch_idle_1p_enabled" ${idle?'checked':''}>Leerlauf auf 1P vorpositionieren</label><label>Idle → 1P eingesteckt/geladen (s)<input type="number" min="0" max="7200" step="30" data-wallbox-setting="phase_switch_idle_connected_seconds" value="${n('phase_switch_idle_connected_seconds',900)}"></label><label>Idle → 1P abgesteckt (s)<input type="number" min="0" max="1800" step="10" data-wallbox-setting="phase_switch_idle_disconnected_seconds" value="${n('phase_switch_idle_disconnected_seconds',60)}"></label></div><p class="note"><b>Firmware-Hinweis:</b> Für die direkte LAN/RPC-Installation wird Shelly Firmware 2.0.0 oder neuer benötigt. Getestet mit Firmware 2.0.1. Bitte den EM Gen4 vor „Installieren &amp; zuordnen“ aktualisieren.</p><p class="note">Direkt per RPC benötigt weder Shelly- noch MQTT-Integration in Home Assistant. „Shelly suchen“ scannt nur das lokale, begrenzte LAN nach einem echten EM Gen4. Bei einem ungeschützten neuen Gerät erzeugt der Setup Assistant standardmäßig selbst ein starkes Gerätepasswort und speichert es nur für die lokale PV-Manager-RPC-Verbindung.</p><div class="actions"><button type="button" onclick="discoverShellyPhase('${row}')">Shelly suchen</button><button type="button" onclick="installShellyPhase('${row}')">Installieren & zuordnen</button><button type="button" class="secondary" onclick="installShellyPhase('${row}',true)">Neues Passwort erzeugen</button></div><div id="shelly-phase-found-${row}"></div><div id="shelly-phase-msg-${row}" class="msg"></div></details>`}
+function syncWallboxSettings(row,st){row.querySelectorAll('[data-wallbox-setting]').forEach(el=>{const k=el.dataset.wallboxSetting;let v=el.type==='checkbox'?el.checked:el.value;if(el.type==='number'&&v!=='')v=Number(v);st[k]=v});return st}
+async function toggleShellyPassword(rowId,button){const row=$(rowId),st=deviceState.get(rowId);if(!row||!st)return;const input=row.querySelector('[data-wallbox-setting="phase_switch_shelly_password"]');if(!input)return;const reveal=input.type==='password';if(reveal&&!String(input.value||'').trim()){syncWallboxSettings(row,st);const host=String(st.phase_switch_shelly_host||'').trim();if(!host){msg(`shelly-phase-msg-${rowId}`,'Shelly IP / Hostname fehlt.','error');return}try{if(button){button.disabled=true;button.textContent='Lade Passwort…'}const j=await api('/api/shelly-phase/credential','POST',{host});const password=String(j.result&&j.result.password||'');if(!password)throw new Error('Kein gespeichertes Shelly-Passwort gefunden');st.phase_switch_shelly_password=password;input.value=password}catch(e){msg(`shelly-phase-msg-${rowId}`,e.message,'error');return}finally{if(button)button.disabled=false}}input.type=reveal?'text':'password';if(button)button.textContent=reveal?'Passwort verbergen':'Passwort anzeigen'}
+function selectShellyPhase(rowId,host){const row=$(rowId),st=deviceState.get(rowId);if(!row||!st)return;st.phase_switch_shelly_host=host;const input=row.querySelector('[data-wallbox-setting="phase_switch_shelly_host"]');if(input)input.value=host;queueDraft();msg(`shelly-phase-msg-${rowId}`,`Shelly ${host} ausgewählt. Jetzt „Installieren & zuordnen“ drücken.`,'success')}
+async function discoverShellyPhase(rowId){const row=$(rowId),st=deviceState.get(rowId);if(!row||!st)return;const box=$(`shelly-phase-found-${rowId}`);try{msg(`shelly-phase-msg-${rowId}`,'Suche Shelly EM Gen4 im lokalen Netz…');if(box)box.innerHTML='';const network=$('networkSubnet')?.value||undefined;const j=await api('/api/shelly-phase/discover','POST',{network});const all=j.result?.results||[];const used=new Set(Array.from(deviceState.entries()).filter(([id,x])=>id!==rowId&&x.kind==='wallbox').map(([,x])=>String(x.phase_switch_shelly_host||'')).filter(Boolean));const free=all.filter(x=>!used.has(String(x.host||'')));if(free.length===1){selectShellyPhase(rowId,String(free[0].host));const a=free[0].auth_enabled?' · passwortgeschützt':' · noch ungeschützt';msg(`shelly-phase-msg-${rowId}`,`1 freier Shelly EM Gen4 gefunden und ausgewählt: ${free[0].host}${a}`,'success');return}if(!free.length){msg(`shelly-phase-msg-${rowId}`,all.length?'Shelly EM Gen4 gefunden, aber bereits einer anderen Wallbox zugeordnet.':'Kein Shelly EM Gen4 im ermittelten lokalen Netz gefunden.','error');return}if(box)box.innerHTML=`<div class="msg success"><b>${free.length} freie Shelly EM Gen4 gefunden:</b><div class="actions">${free.map(x=>`<button type="button" class="secondary" onclick="selectShellyPhase('${rowId}','${esc(x.host)}')">${esc(x.host)} · ${esc(x.id||'EM Gen4')}${x.auth_enabled?' · 🔒':''}</button>`).join('')}</div></div>`;msg(`shelly-phase-msg-${rowId}`,'Bitte den Shelly auswählen, der zu dieser Wallbox gehört.','')}catch(e){msg(`shelly-phase-msg-${rowId}`,e.message,'error')}}
+async function installShellyPhase(rowId,rotatePassword=false){const row=$(rowId),st=deviceState.get(rowId);if(!row||!st)return;syncWallboxSettings(row,st);const host=String(st.phase_switch_shelly_host||'').trim();if(!host){msg(`shelly-phase-msg-${rowId}`,'Bitte zuerst „Shelly suchen“ verwenden oder IP/Hostname eintragen.','error');return}const action=rotatePassword?'Das Gerätepasswort wird erneuert.':'Das Script wird auf dem Shelly installiert und gestartet.';const security=st.phase_switch_shelly_auto_secure!==false&&!rotatePassword?' Ein ungeschützter Shelly erhält ein Gerätepasswort.':'';if(!confirm(host+'\n'+setupText(action)+setupText(security)))return;try{msg(`shelly-phase-msg-${rowId}`,rotatePassword?'Erzeuge neues Shelly-Gerätepasswort…':'Prüfe Shelly EM Gen4, lade Script und aktiviere Autostart…');const j=await api('/api/shelly-phase/install','POST',{host,password:String(st.phase_switch_shelly_password||''),secure_device:Boolean(rotatePassword)||st.phase_switch_shelly_auto_secure!==false,rotate_password:Boolean(rotatePassword),installation_name:String(st.name||'Wallbox'),installation_key:String(st.id||st.name||rowId),max_switch_current_a:Number(st.phase_switch_zero_a||0.5),max_switch_power_w:Number(st.phase_switch_zero_w||100),zero_hold_seconds:Number(st.phase_switch_zero_hold_seconds||5),minimum_hold_seconds:Number(st.phase_switch_min_hold_seconds||180),failsafe_seconds:60});Object.assign(st,j.result.wallbox_settings||{});st.phase_switch_shelly_script_id=Number(j.result.script_id||0);st.phase_switch_shelly_host=host;st.phase_switch_transport='shelly_rpc';st.phase_switch_enabled=true;row.querySelectorAll('[data-wallbox-setting]').forEach(el=>{const k=el.dataset.wallboxSetting;if(!(k in st))return;if(el.type==='checkbox')el.checked=Boolean(st[k]);else el.value=String(st[k]??'')});queueDraft();const ps=j.result.phase_status||{},sec=j.result.security||{};const securityText=sec.auth_enabled?(sec.generated_password?' · Passwort automatisch erzeugt 🔒':sec.rotated_password?' · Passwort erneuert 🔒':' · geschützt 🔒'):' · ohne Gerätepasswort';msg(`shelly-phase-msg-${rowId}`,`Shelly bereit ✓ Script ${j.result.script_id} · Ausgang ${ps.actual_mode||'unbekannt'} · L1 ${Number(ps.l1_current_a||0).toFixed(2)} A${securityText}`,'success')}catch(e){msg(`shelly-phase-msg-${rowId}`,e.message,'error')}}
+function refreshVehicleWallboxSelectors(){const wallboxes=Array.from(deviceState.values()).filter(x=>x.kind==='wallbox'&&x.id&&String(x.profile||'').trim());for(const row of document.querySelectorAll('.device-row[data-kind="vehicle"]')){const st=deviceState.get(row.id);const sel=row.querySelector('.vehicle-wallbox');if(!st||!sel)continue;const wanted=String(st.wallbox_id||'');sel.innerHTML='<option value="">— keine / automatisch bei genau einer —</option>'+wallboxes.map(w=>`<option value="${esc(w.id)}" ${String(w.id)===wanted?'selected':''}>${esc(w.name||w.id)}</option>`).join('');if(wanted&&!wallboxes.some(w=>String(w.id)===wanted)){const opt=new Option('Bisherige Wallbox nicht vorhanden – bitte neu zuordnen',wanted,true,true);sel.add(opt)}if(!wanted&&wallboxes.length===1){st.wallbox_id=String(wallboxes[0].id);sel.value=st.wallbox_id}}}
+function removeRow(id){const old=deviceState.get(id);if(old?.id)removedDeviceIds.add(String(old.id));deviceState.delete(id);const row=$(id);const kind=row?.dataset.kind||'';if(row)row.remove();if(kind)refreshDeviceTabs(kind);refreshVehicleWallboxSelectors();queueDraft()}
+function bindGridMeter(row, id, profileSelect) {
+  const box = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = setupText('Netzstromzähler zuordnen');
+  const input = document.createElement('select');
+  input.setAttribute('aria-label', summary.textContent);
+  const info = document.createElement('p');
+  info.setAttribute('role','status');
+  box.append(summary,input,info);
+  row.append(box);
+  function refresh() {
+    box.hidden = !catalog.find(profile => profile.profile_id === profileSelect.value)?.has_grid_meter;
+    const saved = deviceState.get(id)?.mappings?.grid_power;
+    input.replaceChildren(new Option(setupText('Automatisch erkennen'), ''));
+    if (saved) input.add(new Option(saved,saved,true,true));
+  }
+  profileSelect.addEventListener('change',refresh);
+  refresh();
+  box.addEventListener('toggle',async () => {
+    if (!box.open) return;
+    try {
+      const meters = await api('/api/grid-meters');
+      refresh();
+      for (const entity of meters) {
+        if (entity !== input.value) input.add(new Option(entity,entity));
+      }
+      info.textContent = setupText('Wähle die Leistung am Netzanschlusspunkt.');
+    } catch (error) { info.textContent = error.message; }
+  });
+  input.addEventListener('change',() => {
+    const device = deviceState.get(id);
+    device.mappings ||= {};
+    if (input.value) device.mappings.grid_power = input.value;
+    else delete device.mappings.grid_power;
+    queueDraft();
+  });
+}
+
+function addRow(kind,profile='',name='',settings={}){const box=$(`rows-${kind}`); const id='r'+(++rowId); const profiles=catalog.filter(p=>p.kind===kind);if(profile&&!profiles.some(p=>p.profile_id===profile))profiles.push({profile_id:profile,display_name:profile});const opts=profiles.map(o=>`<option value="${esc(o.profile_id)}" ${o.profile_id===profile?'selected':''}>${esc(o.display_name)}</option>`).join('');const c=settings.connection||{};const origin=settings._origin||'';const originLabel={pv_manager_config:'Bereits im PV Manager eingerichtet ✓',pending_setup:'Aus gespeichertem Setup-Plan',draft:'Aus Entwurf',ha_registry:'In Home Assistant vorhanden'}[origin]||'';const conn=c.host?`<details class="expert-options connection"><summary>Verbindungsdetails</summary><p> <b>${esc(c.host)}</b>:${Number(c.port||502)} · Unit ${Number(c.unit||1)}${c.selected_model?' · '+esc(c.selected_model):''} · ${esc(c.source||'Erkennung')}</p></details>`:'';const originHtml=originLabel?`<div class="connection"><span class="badge">${esc(originLabel)}</span></div>`:'';const wallboxLink=kind==='vehicle'?`<label>Wallbox-Zuordnung<select class="vehicle-wallbox"><option value="">— keine / automatisch bei genau einer —</option></select></label>`:'';box.insertAdjacentHTML('beforeend',`<div class="device-row" id="${id}" data-kind="${kind}" data-origin="${esc(origin)}"><label><span class="field-title">Name (optional)</span><input class="device-name" value="${esc(name)}"></label><label><span class="field-title">Geräteprofil</span><select class="device-profile"><option value="">— nicht verwenden —</option>${opts}</select></label><button class="secondary" onclick="removeRow('${id}')">Entfernen</button>${originHtml}${conn}${wallboxLink}${kind==='battery'?batterySettingsHtml(settings):''}${kind==='wallbox'?wallboxPhaseSettingsHtml(settings,id):''}</div>`);const row=$(id);if(c.host){row.dataset.host=String(c.host);row.dataset.port=String(Number(c.port||502));row.dataset.unit=String(Number(c.unit||1));row.dataset.source=String(c.source||'setup');row.dataset.model=String(c.selected_model||'');row.dataset.modbusType=String(c.modbus_type||'')}const sel=row.querySelector('.device-profile');const state={...settings,id:settings.id||(''+kind+'_'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('')),kind,profile:sel.value||profile||'',name:name||'',origin};if(state.id)removedDeviceIds.delete(String(state.id));if(c.host)state.connection={host:String(c.host),port:Number(c.port||502),unit:Number(c.unit||1),source:String(c.source||'setup'),selected_model:String(c.selected_model||''),modbus_type:String(c.modbus_type||'')};if(kind==='battery')Object.assign(state,batteryState(settings));if(kind==='wallbox')syncWallboxSettings(row,state);deviceState.set(id,state);if(kind==='vehicle'){const wbSel=row.querySelector('.vehicle-wallbox');wbSel?.addEventListener('change',()=>{const st=deviceState.get(id);if(st)st.wallbox_id=wbSel.value||null;queueDraft()})}refreshVehicleWallboxSelectors();const nameInput=row.querySelector('.device-name');nameInput.addEventListener('input',()=>{const st=deviceState.get(id);if(st)st.name=nameInput.value||'';refreshDeviceTabs(kind);queueDraft()});sel.addEventListener('change',()=>{const st=deviceState.get(id);if(st)st.profile=sel.value||'';refreshDeviceTabs(kind);queueDraft()});if(kind==='battery')row.querySelectorAll('[data-battery-setting]').forEach(el=>{const sync=()=>{const st=deviceState.get(id);if(st)st[el.dataset.batterySetting]=el.type==='checkbox'?el.checked:Number(el.value);queueDraft()};el.addEventListener('input',sync);el.addEventListener('change',sync)});if(kind==='wallbox')row.querySelectorAll('[data-wallbox-setting]').forEach(el=>{const sync=()=>{const st=deviceState.get(id);if(st)syncWallboxSettings(row,st);queueDraft()};el.addEventListener('input',sync);el.addEventListener('change',sync)});refreshDeviceTabs(kind,loading?'':id);queueDraft();if(kind==='inverter')bindGridMeter(row,id,sel);return id}
+
+function syncDeviceStateFromDom(){const seen=new Set();let domRows=0;let domSelected=0;for(const row of document.querySelectorAll('#device-plant .device-row[data-kind]')){domRows++;const id=row.id||('r'+(++rowId));if(!row.id)row.id=id;seen.add(id);const kind=String(row.dataset.kind||'');const sel=row.querySelector('select.device-profile');const profile=String(sel?.value||row.dataset.profile||'').trim();const st=deviceState.get(id)||{kind};st.kind=kind;st.profile=profile;st.name=String(row.querySelector('.device-name')?.value||'');const host=String(row.dataset.host||st.connection?.host||'').trim();if(host)st.connection={host,port:Number(row.dataset.port||st.connection?.port||502),unit:Number(row.dataset.unit||st.connection?.unit||1),source:String(row.dataset.source||st.connection?.source||'setup'),selected_model:String(row.dataset.model||st.connection?.selected_model||''),modbus_type:String(row.dataset.modbusType||st.connection?.modbus_type||'')};if(kind==='battery')row.querySelectorAll('[data-battery-setting]').forEach(el=>{st[el.dataset.batterySetting]=el.type==='checkbox'?el.checked:Number(el.value)});if(kind==='wallbox')syncWallboxSettings(row,st);deviceState.set(id,st);if(profile)domSelected++}for(const id of Array.from(deviceState.keys()))if(!seen.has(id))deviceState.delete(id);return {dom_row_count:domRows,dom_selected_count:domSelected,map_row_count:deviceState.size}}
+function selected(){const debug=syncDeviceStateFromDom();const base=(installationModel.active?.base||installationModel.configured?.base||{});const out={skip_batteries:$('skip_batteries').checked,skip_inverters:$('skip_inverters').checked,version:2,base:{...base},removed_device_ids:Array.from(removedDeviceIds),installation_name:$('installationName').value||'PV Manager',forecast_profile:$('forecastSelect').value||'none',inverters:[],batteries:[],wallboxes:[],heat_pumps:[],appliances:[],vehicles:[]};let selectedCount=0;const byKind={};for(const state of deviceState.values()){const target=TARGET_BY_KIND[state.kind];if(!target)continue;const p=String(state.profile||'').trim();if(!p)continue;selectedCount++;byKind[state.kind]=(byKind[state.kind]||0)+1;const item={...state,profile:p,name:String(state.name||'')};delete item.kind;delete item.origin;delete item._origin;if(!item.connection?.host)delete item.connection;if(state.kind==='battery'){for(const k of Object.keys(batteryState({}))){item[k]=state[k]}}out[target].push(item)}out._selection_meta={row_count:debug.dom_row_count,selected_count:selectedCount};out._selection_debug={...debug,map_selected_count:selectedCount,selected_by_kind:byKind};return out}
+function assertSelectionReadable(selection) {
+  const {selected_count: count, row_count: rows} = selection._selection_meta;
+  const actual = Object.values(TARGET_BY_KIND).reduce((sum, key) => sum + selection[key].length, 0);
+  if (count !== actual) throw new Error('Die Geräteauswahl ist unvollständig. Bitte die Anlage erneut laden.');
+  if (rows > count) throw new Error('Wähle für jede Gerätezeile ein Profil oder entferne die leere Zeile.');
+  return selection;
+}
+// Only a configuration editor. Validation, rights and storage belong to the
+// authenticated PV Manager WebSocket API; no direct HA .storage writes.
+let supplyDraft=null,supplyWallboxes=[],supplyReadOnly=true,supplyEntryId='';
+const sgnum=(i,key,value,label,opts={})=>`<div class="field"><label>${esc(label)}</label><input type="number" data-group="${i}" data-supply-field="${key}" min="0" max="5000" step="${opts.step||'0.1'}" value="${Number(value||0)}"></div>`;
+const sgtext=(i,key,value,label)=>`<div class="field"><label>${esc(label)}</label><input data-group="${i}" data-supply-field="${key}" value="${esc(value||'')}"></div>`;
+function defaultSupplyDraft(){return {schema_version:1,enabled:false,groups:[],assignments:{},phase_wiring:{},charger_priority:{},charger_weight:{},strategy:'equal',rotation_seconds:900,hardware_failsafe_acknowledged:false}}
+async function loadSupplyGroups(force=false){
+ if(supplyDraft&&!force)return;
+ if(force && $('groupEditState').textContent && !confirm(setupText('Ungespeicherte Gruppenänderungen verwerfen?')))return;
+ msg('supplyGroupStatus','Lade verifizierte Versorgungsgruppen …');
+ try{
+  const out=await api('/api/supply-groups');
+  supplyDraft=structuredClone(out.result?.config||defaultSupplyDraft());
+  supplyWallboxes=out.result?.wallboxes||[];
+  supplyReadOnly=Boolean(out.read_only);supplyEntryId=String(out.result?.entry_id||'');
+  $('supplySaveButton').disabled=supplyReadOnly;
+  msg('supplyGroupStatus',supplyReadOnly?`Nur lesen: ${out.error||'Home-Assistant-Gruppen-API nicht erreichbar'}. Bitte im PV-Manager-Optionsdialog konfigurieren.`:
+      `✓ Live aus Home Assistant · ${supplyDraft.groups.length} Gruppen · ${supplyWallboxes.length} Wallboxen`,'');
+  $('groupEditState').textContent='';renderSupplyGroups();
+ }catch(e){supplyReadOnly=true;$('supplySaveButton').disabled=true;msg('supplyGroupStatus',e.message,'error');}
+}
+function sgField(id,k,def){const el=document.querySelector(`[data-group="${id}"][data-supply-field="${k}"]`);return el?.type==='checkbox'?el.checked:el?.value??def;}
+function captureSupplyGroups(){
+ if(!supplyDraft)return;
+ supplyDraft.enabled=$('sg-enabled')?.checked||false;
+ supplyDraft.strategy=$('sg-strategy')?.value||'equal';
+ supplyDraft.rotation_seconds=Number($('sg-rotation')?.value||900);
+ supplyDraft.hardware_failsafe_acknowledged=$('sg-hardware')?.checked||false;
+ supplyDraft.groups=(supplyDraft.groups||[]).map((g,i)=>{
+  const float=k=>Number(sgField(i,k,0));
+  const input=k=>String(sgField(i,k,'')).trim();
+  const mode=input('meter_mode')||'none',dedicated=Boolean(sgField(i,'dedicated_ev_only',false));
+  return {...g,name:input('name'),parent:input('parent')||null,
+   max_phase_a:[1,2,3].map(n=>float('limit_l'+n)),reserve_phase_a:[1,2,3].map(n=>float('reserve_l'+n)),
+   max_power_w:float('power_kw')>0?float('power_kw')*1000:null,
+   reserve_power_w:float('reserve_kw')*1000,
+   meter_mode:mode,dedicated_ev_only:dedicated,
+   external_reserved_phase_a:mode==='none'&&!dedicated?[1,2,3].map(n=>float('external_l'+n)):null,
+   external_reserved_power_w:float('external_kw')*1000,
+   phase_sensor_refs:[1,2,3].map(n=>input('sensor_l'+n)||null),
+   power_sensor_ref:input('sensor_power')||null,
+   meter_max_age_s:Math.max(1,float('meter_age'))};
+ });
+ for(const w of supplyWallboxes){
+  const id=w.id;
+  const group=document.querySelector(`[data-supply-wb="${CSS.escape(id)}"][data-field="group"]`)?.value;
+  if(!group){delete supplyDraft.assignments[id];delete supplyDraft.phase_wiring[id];continue;}
+  supplyDraft.assignments[id]=group;
+  const modes={};
+  for(const n of [1,2,3]){
+   const text=document.querySelector(`[data-supply-wb="${CSS.escape(id)}"][data-field="phases_${n}"]`)?.value.trim()||'';
+   if(!text)continue;
+   if(!/^\s*[123](?:\s*,\s*[123])*\s*$/.test(text))throw new Error(`Ungültige Phasenbelegung bei ${w.name} (${n}P)`);
+   modes[String(n)]=text.split(',').map(x=>Number(x.trim()));
+   if(modes[String(n)].length!==n||new Set(modes[String(n)]).size!==n)throw new Error(`Fehlerhafte ${n}P-Belegung bei ${w.name}`);
+  }
+  supplyDraft.phase_wiring[id]=modes;
+  supplyDraft.charger_priority[id]=Number(document.querySelector(`[data-supply-wb="${CSS.escape(id)}"][data-field="priority"]`)?.value||100);
+  supplyDraft.charger_weight[id]=Number(document.querySelector(`[data-supply-wb="${CSS.escape(id)}"][data-field="weight"]`)?.value||1);
+ }
+}
+function renderSupplyGroups(){
+ if(!supplyDraft)return;
+ const d=supplyDraft,groups=d.groups||[],disabled=supplyReadOnly;
+ $('supplyGroupPolicy').innerHTML=`<div class="grid"><label class="field"><input type="checkbox" id="sg-enabled" ${d.enabled?'checked':''}> Gruppenlimits aktivieren</label><label class="field"><span>Verteilung</span><select id="sg-strategy">${[['equal','Gleichmäßig'],['weighted','Gewichtet'],['priority','Priorität']].map(([v,n])=>`<option value="${v}" ${d.strategy===v?'selected':''}>${n}</option>`).join('')}</select></label><label class="field"><span>Rotation (s)</span><input type="number" min="60" max="86400" id="sg-rotation" value="${d.rotation_seconds||900}"></label><label class="field"><input type="checkbox" id="sg-hardware" ${d.hardware_failsafe_acknowledged?'checked':''}> Unabhängigen Hardware-Schutz fachlich geprüft</label></div>`;
+ $('supplyGroupRows').innerHTML=groups.map((g,i)=>`<div class="card" data-supply-group-card="${i}"><div class="actions" style="justify-content:space-between"><h3>${esc(g.name||g.id)}</h3><button type="button" class="secondary" onclick="removeSupplyGroup(${i})">Entfernen</button></div><div class="grid">${sgtext(i,'name',g.name,'Gruppenname')}<label class="field">Übergeordnete Gruppe<select data-group="${i}" data-supply-field="parent"><option value="">Keine</option>${groups.filter((x,j)=>j!==i).map(x=>`<option value="${esc(x.id)}" ${g.parent===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${[1,2,3].map(n=>sgnum(i,'limit_l'+n,g.max_phase_a?.[n-1],`L${n} Stromgrenze (A)`)).join('')}${[1,2,3].map(n=>sgnum(i,'reserve_l'+n,g.reserve_phase_a?.[n-1],`L${n} Reserve (A)`)).join('')}${sgnum(i,'power_kw',(g.max_power_w||0)/1000,'Max. kW (0=ohne Limit)')}${sgnum(i,'reserve_kw',(g.reserve_power_w||0)/1000,'Leistungsreserve (kW)')}<label class="field">Messung<select data-group="${i}" data-supply-field="meter_mode">${[['none','Keine (EV-only/Reserve)'],['external','Externe Verbraucher'],['total','Gesamter Anschluss']].map(([v,n])=>`<option value="${v}" ${g.meter_mode===v?'selected':''}>${n}</option>`).join('')}</select></label><label class="field"><input type="checkbox" data-group="${i}" data-supply-field="dedicated_ev_only" ${g.dedicated_ev_only?'checked':''}> Nur Wallboxen am Anschluss</label>${[1,2,3].map(n=>sgnum(i,'external_l'+n,g.external_reserved_phase_a?.[n-1],`Nicht regelbar L${n} (A)`)).join('')}${sgnum(i,'external_kw',(g.external_reserved_power_w||0)/1000,'Nicht regelbare Last (kW)')}${[1,2,3].map(n=>sgtext(i,'sensor_l'+n,g.phase_sensor_refs?.[n-1],`Sensor L${n} (A)`)).join('')}${sgtext(i,'sensor_power',g.power_sensor_ref,'Leistungssensor (W)')}${sgnum(i,'meter_age',g.meter_max_age_s||15,'Max Sensoralter (s)')}</div></div>`).join('')||'<div class="msg">Noch keine Gruppe. Lege zuerst den gemeinsamen Hausanschluss an.</div>';
+ $('supplyWallboxRows').innerHTML=supplyWallboxes.map(w=>{const id=String(w.id),ph=d.phase_wiring?.[id]||{};
+  const label=(field,title,value)=>`<label class="field">${esc(title)}<input data-supply-wb="${esc(id)}" data-field="${field}" value="${esc(value)}"></label>`;
+  return `<div class="card"><h4>${esc(w.name)}</h4><div class="grid"><label class="field">Versorgungsgruppe<select data-supply-wb="${esc(id)}" data-field="group"><option value="">Nicht zugewiesen</option>${groups.map(g=>`<option value="${esc(g.id)}" ${d.assignments?.[id]===g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>${label('phases_1','1P: physischer Außenleiter',(ph['1']||[1]).join(','))}${label('phases_2','2P: reale Außenleiter',(ph['2']||[]).join(','))}${label('phases_3','3P: reale Außenleiter',(ph['3']||[1,2,3]).join(','))}${label('priority','Priorität (klein zuerst)',d.charger_priority?.[id]??100)}${label('weight','Gewichtung',d.charger_weight?.[id]??1)}</div></div>`}).join('')||'<div class="msg">Noch keine Wallboxen installiert.</div>';
+}
+function addSupplyGroup(){if(supplyReadOnly||!supplyDraft)return;try{captureSupplyGroups()}catch(e){msg('supplyGroupMessage',e.message,'error');return}
+ const id=`supply_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`;
+ supplyDraft.groups.push({id,name:'Versorgung '+(supplyDraft.groups.length+1),parent:null,max_phase_a:[16,16,16],reserve_phase_a:[0,0,0],reserve_power_w:0,max_power_w:null,meter_mode:'none',meter_max_age_s:15,dedicated_ev_only:true,external_reserved_phase_a:null,external_reserved_power_w:0,phase_sensor_refs:[null,null,null],power_sensor_ref:null});
+ markGroupEdit();renderSupplyGroups();}
+function removeSupplyGroup(i){if(supplyReadOnly||!supplyDraft)return;try{captureSupplyGroups()}catch(e){msg('supplyGroupMessage',e.message,'error');return}
+ const g=supplyDraft.groups[i];if(!g)return;
+ if(supplyDraft.groups.some(x=>x.parent===g.id)){msg('supplyGroupMessage','Zuerst die untergeordneten Gruppen umhängen.','error');return;}
+ if(!confirm(`Versorgungsgruppe ${g.name} entfernen?`))return;
+ supplyDraft.groups.splice(i,1);for(const [id,gid] of Object.entries(supplyDraft.assignments))if(gid===g.id)delete supplyDraft.assignments[id];markGroupEdit();renderSupplyGroups();}
+async function saveSupplyGroups(){if(supplyReadOnly||!supplyDraft)return;
+ const btn=$('supplySaveButton');busy(btn,true,'Prüfe und speichere…');
+ try{captureSupplyGroups();if(supplyDraft.enabled){
+  if(!supplyDraft.hardware_failsafe_acknowledged)throw new Error('Unabhängigen Hardware-Schutz bestätigen, sonst keine Aktivierung.');
+  if(!confirm('Gruppen-Lastmanagement als HARTES elektrisches Limit aktivieren? Die Installation muss unabhängig gegen Überstrom geschützt sein.'))return;}
+  const j=await api('/api/supply-groups','POST',{entry_id:supplyEntryId,config:supplyDraft});
+  supplyDraft=structuredClone(j.result?.config||supplyDraft);
+  $('groupEditState').textContent='';msg('supplyGroupMessage','✓ Gespeichert und von Home Assistant bestätigt. Integrations-Neuladen kann kurz dauern.','success');renderSupplyGroups();
+ }catch(e){msg('supplyGroupMessage',e.message,'error');}
+ finally{busy(btn,false,'Versorgungsgruppen sicher speichern');}
+}
+
+let lastRegistryCandidates=[];let lastNetworkCandidates=[];let lastEndpointCandidates=[];
+function vehicleCaps(p){if(!p||p.kind!=='vehicle')return '';const c=p.vehicle_capabilities||{};const bits=[];if(String(c.readSoc)==='true')bits.push('SoC');if(String(c.readPlug)==='true')bits.push('Stecker');if(String(c.readChargingPower)==='true')bits.push('Ladeleistung');if(c.startStopCharging==='yes')bits.push('Start/Stop');else if(c.startStopCharging==='conditional')bits.push('Start/Stop je Fahrzeug');if(c.setChargeLimit==='yes')bits.push('Ladelimit');else if(c.setChargeLimit==='conditional')bits.push('Ladelimit je Fahrzeug');if(c.setChargeCurrent==='yes')bits.push('Ladestrom');return bits.length?' · '+bits.join(' · '):''}
+function registryDiag(reg){const d=reg?.[0]?.registry_debug||{};return `HA-Registry: ${Number(d.devices||0)} Geräte · ${Number(d.entities||0)} Entitäten · ${Number(d.config_entries||0)} Integrationen`}
+async function loadExistingHaSuggestions() {
+  try {
+    const data = await api('/api/scan');
+    lastRegistryCandidates = data.filter(item => item.score >= 70).slice(0,30);
+    renderCandidates();
+    msg('haExistingMsg', lastRegistryCandidates.length ? 'Vorschläge aus Home Assistant' : 'Keine passenden Geräte gefunden.');
+  } catch(error) { msg('haExistingMsg', error.message, 'error'); }
+}
+async function scanDevices(){$('scanDiag').innerHTML='';msg('scanMsg','Prüfe vorhandene Home-Assistant-Geräte…');try{const data=await api('/api/scan');lastRegistryCandidates=data.filter(x=>x.score>=70).slice(0,30);renderCandidates();msg('scanMsg',`${lastRegistryCandidates.length} plausible HA-Treffer gefunden. ${registryDiag(data)}`,'success')}catch(e){msg('scanMsg',e.message,'error')}}
+async function scanEverything(){const b=$('autoScanButton');busy(b,true,'Suche im LAN…');msg('scanMsg','Prüfe Home Assistant und suche anschließend sicher im lokalen Netz…');$('scanDiag').innerHTML='';try{const [reg,net]=await Promise.all([api('/api/scan'),api('/api/discover/network','POST',{network:$('networkSubnet').value||undefined})]);lastRegistryCandidates=reg.filter(x=>x.score>=70).slice(0,30);lastNetworkCandidates=net.result?.results||[];lastEndpointCandidates=net.result?.endpoint_candidates||[];renderCandidates();const open=Number(net.result?.open_endpoints||0), unv=(net.result?.unverified||[]), hubs=(net.result?.known_modbus_manager_hubs||[]);msg('scanMsg',`${lastNetworkCandidates.length} Gerätepfade erkannt (${hubs.length} bekannte Modbus-Manager-Hubs) + ${lastRegistryCandidates.length} vorhandene HA-Treffer. ${registryDiag(reg)}`, 'success');if(open&&!lastNetworkCandidates.length){$('scanDiag').innerHTML=`<div class="msg warn"><b>${open} relevanter Netzwerk-Port erreichbar</b>, aber die Geräteidentität war nicht eindeutig. ${unv.slice(0,6).map(x=>`${esc(x.host)}:${Number(x.port)} (${esc(x.display_name)})`).join(' · ')}</div>`}else if(!open){$('scanDiag').innerHTML='<div class="msg">Kein im Profil freigegebener Geräte-Port war im angegebenen Netz erreichbar. Der Setup Assistant läuft ab r5 im Host-Netzwerk; vorhandene HA-Geräte werden unabhängig davon berücksichtigt.</div>'}}catch(e){msg('scanMsg',e.message,'error')}finally{busy(b,false,'Automatisch suchen')}}
+async function installHacs(){const b=$('installHacs');busy(b,true,'Installiere…');try{const j=await api('/api/install/hacs','POST',{});msg('hacsMsg',`Get HACS wurde installiert/gestartet (${j.result.slug}). Sobald die HACS-Dateien vorhanden sind: Home Assistant neu starten und HACS einmalig konfigurieren.`,'success');await refreshAll()}catch(e){msg('hacsMsg',e.message,'error')}finally{busy(b,false,'HACS installieren')}}
+
+let eosWorkspace=null;let eosDraftDevices={};let eosDraftInitialized=false;
+const EOS_COLLECTION_LABELS={batteries:'Speicher',electric_vehicles:'Elektrofahrzeuge',inverters:'Wechselrichter',home_appliances:'Haushaltsgeräte'};
+const EOS_COLLECTIONS=Object.keys(EOS_COLLECTION_LABELS);
+const EOS_EDIT_FIELDS={
+  batteries:['capacity_wh','charging_efficiency','discharging_efficiency','levelized_cost_of_storage_kwh','max_charge_power_w','min_charge_power_w','charge_rates','min_soc_percentage','max_soc_percentage'],
+  electric_vehicles:['capacity_wh','charging_efficiency','discharging_efficiency','levelized_cost_of_storage_kwh','max_charge_power_w','min_charge_power_w','charge_rates','min_soc_percentage','max_soc_percentage'],
+  inverters:['max_power_w','battery_id','ac_to_dc_efficiency','dc_to_ac_efficiency','max_ac_charge_power_w'],
+  home_appliances:['consumption_wh','duration_h']
+};
+const EOS_FIELD_LABELS={
+  device_id:'EOS Geräte-ID',capacity_wh:'Akkukapazität',charging_efficiency:'Ladewirkungsgrad',discharging_efficiency:'Entladewirkungsgrad',
+  levelized_cost_of_storage_kwh:'Speicherkosten je kWh',max_charge_power_w:'Max. Ladeleistung',min_charge_power_w:'Min. Ladeleistung',
+  charge_rates:'Erlaubte Ladefaktoren',min_soc_percentage:'Min. SoC',max_soc_percentage:'Max. SoC',max_power_w:'Max. Leistung',
+  battery_id:'Zugeordneter Speicher',ac_to_dc_efficiency:'AC→DC Wirkungsgrad',dc_to_ac_efficiency:'DC→AC Wirkungsgrad',
+  max_ac_charge_power_w:'Max. AC-Ladeleistung',consumption_wh:'Energiebedarf je Lauf',duration_h:'Laufzeit'
+};
+const EOS_FIELD_UNITS={capacity_wh:'kWh',max_charge_power_w:'W',min_charge_power_w:'W',max_power_w:'W',max_ac_charge_power_w:'W',min_soc_percentage:'%',max_soc_percentage:'%',levelized_cost_of_storage_kwh:'€/kWh',consumption_wh:'Wh',duration_h:'h'};
+function eosClone(v){return JSON.parse(JSON.stringify(v||{}))}
+function eosDeviceLists(devices){const src=devices&&typeof devices==='object'?devices:{};const out={};for(const c of EOS_COLLECTIONS)out[c]=Array.isArray(src[c])?eosClone(src[c]):[];return out}
+function eosSummary(devices){return EOS_COLLECTIONS.map(c=>`${EOS_COLLECTION_LABELS[c]}: ${(devices[c]||[]).length}`).join(' · ')}
+function activateEosDialogTab(name){document.querySelectorAll('.eos-dialog-pane').forEach(x=>x.classList.toggle('active',x.id===`eos-pane-${name}`));document.querySelectorAll('[data-eos-tab]').forEach(x=>x.classList.toggle('active',x.dataset.eosTab===name))}
+function eosSchemaField(collection,field){return eosWorkspace?.eos?.schema?.collections?.[collection]?.fields?.[field]||{}}
+function eosDisplayFields(item){const skip=new Set(['device_id','measurement_keys']);return Object.entries(item||{}).filter(([k,v])=>!skip.has(k)&&!k.startsWith('measurement_key')&&!k.startsWith('_')&&['string','number','boolean'].includes(typeof v)).slice(0,12)}
+function eosFieldSource(item,collection,field){const schema=eosSchemaField(collection,field);if(Object.prototype.hasOwnProperty.call(item||{},field)&&item[field]!==null&&item[field]!==''){if(Array.isArray(item?._eos_default_fields)&&item._eos_default_fields.includes(field))return 'PV-Manager-Standardwert (änderbar)';if(Array.isArray(item?._eos_fallback_fields)&&item._eos_fallback_fields.includes(field))return 'Bisheriger geprüfter EOS-Wert';const origin=String(item?.device_id||'').startsWith('pv_manager_')?'PV Setup':'EOS-Konfiguration';if(Object.prototype.hasOwnProperty.call(schema,'default')&&JSON.stringify(item[field])===JSON.stringify(schema.default))return `${origin} · entspricht EOS-Default`;return origin}return Object.prototype.hasOwnProperty.call(schema,'default')?`EOS-Default: ${Array.isArray(schema.default)?schema.default.join(', '):schema.default}`:'nicht gesetzt'}
+function eosEditValue(item,field){const v=item?.[field];if(field==='capacity_wh'&&Number.isFinite(Number(v)))return Number(v)/1000;return Array.isArray(v)?v.join(', '):(v??'')}
+function eosUpdateDraftField(collection,index,field,raw){markEosEdit();const item=eosDraftDevices?.[collection]?.[index];if(!item)return;for(const k of ['_eos_default_fields','_eos_fallback_fields'])if(Array.isArray(item[k]))item[k]=item[k].filter(f=>f!==field);let value=raw;if(field==='charge_rates'){const vals=String(raw).split(',').map(x=>Number(x.trim())).filter(Number.isFinite);if(vals.length)item[field]=vals;else delete item[field];return}if(['device_id','battery_id'].includes(field)){value=String(raw).trim();if(value)item[field]=value;else delete item[field];return}if(raw===''){item[field]=null;return}value=Number(raw);if(field==='capacity_wh'&&Number.isFinite(value))value*=1000;if(Number.isFinite(value))item[field]=value}
+function eosDraftEditor(item,collection,index){const profiled=eosWorkspace?.eos?.schema?.collections?.[collection]?.profiled;const retired=['charging_efficiency','discharging_efficiency','ac_to_dc_efficiency','dc_to_ac_efficiency'];const fields=(EOS_EDIT_FIELDS[collection]||[]);const all=[{field:'device_id'},...fields.map(field=>({field}))];return `${profiled?`<div class="muted">EOS-Profil: ${esc(item.battery_profile||item.inverter_profile||(collection==='inverters'?'generic-hybrid':collection==='home_appliances'?'–':'generic-lfp'))}. Wirkungsgrad eingetragen: eigene konstante Kurve; leer: bestehende Profilkurve.</div>`:''}<div class="eos-field-grid">${all.map(({field})=>{const value=eosEditValue(item,field);const isText=['device_id','battery_id','charge_rates'].includes(field);const step=field==='capacity_wh'?'0.1':(retired.includes(field)?'0.01':'any');const schema=eosSchemaField(collection,field);let defaultValue=schema.default;if(field==='capacity_wh'&&Number.isFinite(Number(defaultValue)))defaultValue=Number(defaultValue)/1000;const placeholder=profiled&&retired.includes(field)?'Profilwert beibehalten':Object.prototype.hasOwnProperty.call(schema,'default')?`EOS Default: ${Array.isArray(defaultValue)?defaultValue.join(', '):defaultValue}`:'';const label=EOS_FIELD_LABELS[field]||field;const unit=EOS_FIELD_UNITS[field]||'';return `<label class="eos-field">${esc(label)}${unit?` <small>(${esc(unit)})</small>`:''}<input data-eos-field="${esc(collection)}:${index}:${esc(field)}" type="${isText?'text':'number'}" ${isText?'':`step="${step}"`} value="${esc(value)}" placeholder="${esc(placeholder)}" oninput="eosUpdateDraftField('${collection}',${index},'${field}',this.value)"><span class="eos-source">${esc(eosFieldSource(item,collection,field))}</span></label>`}).join('')}</div>`}
+function eosDeviceCard(item,collection,index,mode){const id=esc(item?.device_id||`Gerät ${index+1}`);const origin=String(item?.device_id||'').startsWith('pv_manager_')?'PV Setup':'EOS';let action='';if(mode==='pv')action=`<button type="button" class="secondary" onclick="addPvEosDevice('${collection}',${index})">Übernehmen</button>`;if(mode==='draft')action=`<button type="button" class="danger" onclick="removeEosDraftDevice('${collection}',${index})">Entfernen</button>`;const body=mode==='draft'?eosDraftEditor(item,collection,index):(()=>{const fields=eosDisplayFields(item).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');return fields?`<dl>${fields}</dl>`:''})();return `<div class="eos-device"><div class="eos-device-head"><div><strong>${id}</strong> <span class="badge ${origin==='PV Setup'?'origin-pv':'origin-eos'}">${origin}</span></div>${action}</div>${body}</div>`}
+function renderEosCollections(target,devices,mode){const box=$(target);if(!box)return;const parts=[];for(const c of EOS_COLLECTIONS){const items=Array.isArray(devices?.[c])?devices[c]:[];parts.push(`<section class="eos-category"><h3>${EOS_COLLECTION_LABELS[c]} <span class="tab-count">${items.length}</span></h3>${items.length?`<div class="eos-device-list">${items.map((x,i)=>eosDeviceCard(x,c,i,mode)).join('')}</div>`:'<div class="eos-empty">Keine Geräte.</div>'}</section>`)}box.innerHTML=parts.join('')}
+function eosIssueTarget(path){const m=String(path||'').match(/^devices\/(batteries|electric_vehicles|inverters|home_appliances)\/(\d+)\/([^/]+)$/);return m?`${m[1]}:${m[2]}:${m[3]}`:''}
+function focusEosDraftField(target){activateEosDialogTab('draft');const el=document.querySelector(`[data-eos-field="${CSS.escape(target)}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.focus(),250)}}
+function renderEosValidation(v){const box=$('eosValidation');if(!box)return;if(!v){box.innerHTML='';return}const rows=[...(v.errors||[]).map(x=>({...x,kind:'error'})),...(v.warnings||[]).map(x=>({...x,kind:'warn'}))];box.innerHTML=rows.length?`<div class="eos-issues">${rows.map(x=>{const target=eosIssueTarget(x.path);return `<div class="eos-issue ${x.kind}"><b>${x.kind==='error'?'Fehler':'Hinweis'}:</b> ${esc(x.message)}${target?`<div class="actions"><button type="button" class="secondary" onclick="focusEosDraftField('${esc(target)}')">Wert einstellen</button></div>`:''}<small>${esc(x.path||'')}</small></div>`}).join('')}</div>`:`<div class="msg success">Entwurf ist konsistent ✓ · veraltete EOS-Messschlüssel werden beim Schreiben automatisch bereinigt.</div>`}
+function renderEosWorkspace(){const eos=eosWorkspace?.eos||{};const pv=eosWorkspace?.pv_setup||{};const saved=eosWorkspace?.saved||{};const sync=eosWorkspace?.forecast_sync||{};const lastWrite=eosWorkspace?.last_write||{};const syncForecast=sync?.forecast||((lastWrite?.ok&&lastWrite?.forecast)||{});const api=eos.planning_api||{};const version=(eos.version?` · ${eos.version}`:'')+(api.optimizer?` · ${api.optimizer} · ${api.interval_seconds/60} min · ${api.horizon_hours} h${api.native_run_supported?' · Mehrgeräte-API':''}`:'');$('eosDialogStatus').textContent=eos.reachable?`EOS erreichbar: ${eos.base_url}${version} · ${eosSummary(eosDeviceLists(eos.devices))}`:`EOS nicht erreichbar · ${eos.error||'unbekannter Fehler'}`;const eosProvider=String(eos?.pvforecast?.provider||'nicht gesetzt');const forecast=pv?.forecast||{};let live=`<div class="msg"><b>EOS-Provider:</b> ${esc(eosProvider)}<br><small>PVForecastImport ist für die direkte Solcast-Zeitreihe korrekt.</small></div>`;if(sync?.ok&&syncForecast?.enabled){const min=Number(syncForecast.minimum_w??syncForecast.verified_minimum_w);const max=Number(syncForecast.maximum_w??syncForecast.verified_maximum_w);const range=Number.isFinite(min)&&Number.isFinite(max)?` · ${Math.round(min)}–${Math.round(max)} W`:'';live+=`<div class="msg success"><b>Solcast-Zeitreihe verifiziert ✓</b><br>${Number(syncForecast.verified_numeric_values||syncForecast.rows||0)} numerische Werte${range}<br><small>${esc(syncForecast.first_time||'')} bis ${esc(syncForecast.last_time||'')} · zuletzt ${esc(sync.finished_at||sync.started_at||'')}</small></div>`}else{const failed=(sync?.error)||(lastWrite?.failed_stage==='import_solcast_forecast'&&lastWrite?.error);live+=failed?`<div class="msg error"><b>Letzte Solcast-Übergabe fehlgeschlagen:</b> ${esc(failed)}</div>`:`<div class="msg warn"><b>Noch kein verifizierter Solcast-Import protokolliert.</b></div>`}if(String(forecast.profile||'')==='solcast')live+=`<div class="actions"><button type="button" class="secondary" onclick="syncEosForecast()">Solcast jetzt an EOS übertragen & prüfen</button></div>`;$('eosCurrentForecast').innerHTML=live;$('eosPvForecast').innerHTML=String(forecast.profile||'')==='solcast'?`<div class="msg success"><b>Solcast erkannt ✓</b> Die kombinierte Zeitreihe wird direkt aus Home Assistant nach EOS/PVForecastImport übernommen. API-Schlüssel werden nicht kopiert.</div>`:`<div class="msg warn"><b>Keine Solcast-Übergabe:</b> Im aktiven PV-Manager-Setup ist ${esc(forecast.profile||'kein Prognoseprofil')} ausgewählt.</div>`;renderEosCollections('eosCurrentDevices',eosDeviceLists(eos.devices),'current');renderEosCollections('eosPvDevices',eosDeviceLists(pv.devices),'pv');renderEosCollections('eosDraftDevices',eosDraftDevices,'draft');renderEosValidation(eos.validation);$('eosRawConfig').textContent=JSON.stringify({...eosDeviceLists(eos.devices),heat_sources:eos.thermal_sources||[],pv_manager_thermal_candidates:pv.thermal_candidates||[],pv_manager_thermal_entity_bindings:pv.entity_bindings?.heat_sources||[]},null,2);const hp=Number(pv?.capability_notes?.heat_pumps_present||0);if(!pv.available){msg('eosDialogMsg',pv.error||'PV Manager EOS-Schnittstelle ist noch nicht verfügbar.','error')}else if(hp){msg('eosDialogMsg',`${hp} Wärmepumpe(n)/Klimagerät(e) sind im PV Manager vorhanden. EOS ${eos.version||''} ${eos.schema?.heat_pumps_native?'unterstützt native Wärmeplanung; Leistungskennfeld, Zone und Messschlüssel müssen in EOS geprüft eingerichtet werden. PV Manager übernimmt nur optionale Vorwärmhinweise':'hat dafür keine erkannte native Wärmeschnittstelle'}. Sie bleiben unter PV-Manager-Steuerung.`,'')}else if(saved?.saved_at){msg('eosDialogMsg',`Gespeicherte PV-Setup-EOS-Vorlage vorhanden (${new Date(saved.saved_at).toLocaleString()}).`,'')}else if(sync?.ok){msg('eosDialogMsg',`Solcast-Zeitreihe ist mit ${Number(syncForecast.verified_numeric_values||syncForecast.rows||0)} Werten in EOS verifiziert.`,'success')}else if(sync?.error){msg('eosDialogMsg',sync.error,'error')}else{$('eosDialogMsg').className='';$('eosDialogMsg').textContent=''}}
+async function reloadEosWorkspace(resetDraft=false){if(resetDraft&&eosDraftInitialized&&eosDirty&&!confirm(setupText('Bearbeiteten EOS-Entwurf durch den eingelesenen Stand ersetzen?')))return;try{msg('eosDialogMsg','Lese EOS, OpenAPI und PV Setup…');eosWorkspace=await api('/api/eos/workspace');if(resetDraft||!eosDraftInitialized){if(eosWorkspace.eos?.reachable){eosDraftDevices=eosDeviceLists(eosWorkspace.eos.devices)}else if(eosWorkspace.saved?.devices){eosDraftDevices=eosDeviceLists(eosWorkspace.saved.devices)}else{eosDraftDevices=eosDeviceLists({})}eosDraftInitialized=true;eosDirty=false;if(resetDraft)$('eosEditState').textContent=''}renderEosWorkspace()}catch(e){msg('eosDialogMsg',e.message,'error')}}
+async function syncEosForecast(){try{msg('eosDialogMsg','Lese Solcast-Zeitreihe und prüfe den EOS-Import…');await api('/api/eos/forecast/sync','POST',{});await reloadEosWorkspace(false)}catch(e){msg('eosDialogMsg',e.message,'error');await reloadEosWorkspace(false)}}
+let latestEosAudit=null;
+function renderEosAudit(result){
+  latestEosAudit=result||null;
+  const target=$('eosAuditResult');
+  if(!result?.archive){target.innerHTML='<div class="msg warn">Es ist noch kein EOS-Daten-Audit gespeichert.</div>';return}
+  const sections=[['Messungen',result.measurements||[]],['Prognosen (Momentaufnahme)',result.predictions||[]]];
+  const table=sections.map(([label,items])=>`<h4>${esc(label)} · ${items.length} Kanäle</h4><div style="overflow:auto"><table style="width:100%;font-size:.8rem"><thead><tr><th>Schlüssel</th><th>Werte</th><th>Letzter Wert</th><th>Hinweis</th></tr></thead><tbody>${items.map(x=>`<tr><td style="overflow-wrap:anywhere">${esc(x.key||'')}</td><td>${esc(x.samples??'–')}</td><td>${esc(x.last||'–')}</td><td>${esc(x.warning||((x.large_gaps||0)>0?`${x.large_gaps} größere Lücken`:'–'))}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  const url=apiPath('/api/eos/audit/download?archive='+encodeURIComponent(result.archive));
+  const warnings=(result.warnings||[]).map(x=>`<div class="msg warn">${esc(x)}</div>`).join('');
+  target.innerHTML=`<div class="msg success"><b>Gespeichert:</b> ${esc(result.created_at||'')} · ${esc(result.window_days)} Tage · ${esc(result.measurements_found)} Messkanäle · ${esc(result.prediction_keys_found)} Prognosekanäle · ${Math.round((result.archive_bytes||0)/1024)} KB</div><div class="actions"><a href="${esc(url)}" download="${esc(result.archive)}" class="btn" style="display:inline-block;padding:10px 16px;border-radius:9px;border:1px solid var(--line)">ZIP mit CSV-Werten herunterladen</a></div>${warnings}${table}`;
+}
+async function loadLatestEosAudit(){try{const answer=await api('/api/eos/audit/latest');renderEosAudit(answer.result)}catch(e){msg('eosAuditStatus',e.message,'error')}}
+async function runEosAudit(){const button=$('eosAuditStart');button.disabled=true;msg('eosAuditStatus','EOS-Messreihen werden ausschließlich gelesen. Der Export kann bei vielen Kanälen dauern…');try{const reply=await api('/api/eos/audit/run','POST',{days:Number($('eosAuditDays').value)});renderEosAudit(reply.result);msg('eosAuditStatus','Auslesen und lokales Speichern erfolgreich. ZIP jetzt herunterladen.','success')}catch(e){msg('eosAuditStatus',e.message,'error')}finally{button.disabled=false}}
+async function openEosConfigDialog(){const d=$('eosConfigDialog');if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');activateEosDialogTab('current');await reloadEosWorkspace(false)}
+function closeEosConfigDialog(){const d=$('eosConfigDialog');if(typeof d.close==='function')d.close();else d.removeAttribute('open')}
+function loadCurrentEosIntoDraft(){if(!eosWorkspace?.eos?.reachable){msg('eosDialogMsg','EOS ist aktuell nicht erreichbar.','error');return}eosDraftDevices=eosDeviceLists(eosWorkspace.eos.devices);eosDraftInitialized=true;markEosEdit();renderEosCollections('eosDraftDevices',eosDraftDevices,'draft');activateEosDialogTab('draft');renderEosValidation(null);msg('eosDialogMsg','Aktuelle EOS-Geräte wurden in den Entwurf geladen.','success')}
+function loadSavedEosTemplate(){if(!eosWorkspace?.saved?.devices){msg('eosDialogMsg','Es ist noch keine PV-Setup-EOS-Vorlage gespeichert.','error');return}eosDraftDevices=eosDeviceLists(eosWorkspace.saved.devices);eosDraftInitialized=true;markEosEdit();renderEosCollections('eosDraftDevices',eosDraftDevices,'draft');activateEosDialogTab('draft');renderEosValidation(null);msg('eosDialogMsg','Gespeicherte PV-Setup-EOS-Vorlage wurde geladen.','success')}
+function loadPvSetupIntoDraft(){if(!eosWorkspace?.pv_setup?.available){msg('eosDialogMsg',eosWorkspace?.pv_setup?.error||'PV Manager EOS-Schnittstelle ist nicht verfügbar.','error');return}eosDraftDevices=eosDeviceLists(eosWorkspace.pv_setup.devices);eosDraftInitialized=true;markEosEdit();renderEosCollections('eosDraftDevices',eosDraftDevices,'draft');activateEosDialogTab('draft');renderEosValidation(null);msg('eosDialogMsg','Geräte, Kapazitäten, Leistungsgrenzen und Ladestufen aus PV Setup übernommen. Fehlende Modellparameter sind mit änderbaren Standardwerten vorbelegt. Nicht konfigurierte Gerätetypen bleiben leer.','success')}
+function addPvEosDevice(collection,index){const source=eosWorkspace?.pv_setup?.devices?.[collection]?.[index];if(!source)return;const id=String(source.device_id||'');if(!id)return;const list=eosDraftDevices[collection]||(eosDraftDevices[collection]=[]);const existing=list.findIndex(x=>String(x?.device_id||'')===id);if(existing>=0)list[existing]=eosClone(source);else list.push(eosClone(source));markEosEdit();renderEosCollections('eosDraftDevices',eosDraftDevices,'draft');renderEosValidation(null);activateEosDialogTab('draft');msg('eosDialogMsg',`${id} wurde in den Entwurf übernommen.`,'success')}
+function removeEosDraftDevice(collection,index){const list=eosDraftDevices[collection];if(!Array.isArray(list)||index<0||index>=list.length)return;const id=String(list[index]?.device_id||'Gerät');list.splice(index,1);markEosEdit();renderEosCollections('eosDraftDevices',eosDraftDevices,'draft');renderEosValidation(null);msg('eosDialogMsg',`${id} wurde nur aus dem Entwurf entfernt.`,'')}
+async function validateEosDraft(){try{const j=await api('/api/eos/validate','POST',{devices:eosDraftDevices});renderEosValidation(j.result);msg('eosDialogMsg',j.result.ok?'Entwurf ist konsistent.':'Entwurf enthält Fehler; EOS wird so nicht beschrieben.',j.result.ok?'success':'error');return j.result}catch(e){msg('eosDialogMsg',e.message,'error');return null}}
+async function saveEosTemplate(){try{const validation=await validateEosDraft();if(!validation?.ok)throw new Error('Vorlage enthält noch Fehler. Bitte zuerst korrigieren.');const j=await api('/api/eos/template','POST',{devices:eosDraftDevices});if(!eosWorkspace)eosWorkspace={};eosWorkspace.saved=j.result;eosDirty=false;$('eosEditState').textContent='EOS-Vorlage gespeichert';msg('eosDialogMsg',`PV-Setup-EOS-Vorlage gespeichert · ${eosSummary(eosDeviceLists(j.result.devices))}.`,'success')}catch(e){msg('eosDialogMsg',e.message,'error')}}
+async function writeEosConfig(){const validation=await validateEosDraft();if(!validation?.ok)return;if(!confirm(`Entwurf jetzt in EOS schreiben?\n\n${eosSummary(eosDraftDevices)}\n\nDie aktuelle EOS-Konfiguration wird vorher gesichert. Entfernte Geräte werden aus EOS entfernt. Bei ausgewähltem Solcast-Profil wird dessen HA-Zeitreihe direkt importiert.`))return;try{msg('eosDialogMsg','Prüfe Livewerte, sichere EOS und übernehme Geräte sowie Prognose…');const j=await api('/api/eos/write','POST',{devices:eosDraftDevices});const fc=j.result.forecast?.enabled?` · Solcast ${j.result.forecast.rows} Werte → ${j.result.forecast.provider}`:'';const sf=Number(j.result.static_config_fallbacks?.length||0)?` · ${j.result.static_config_fallbacks.length} statische Gerätewerte direkt übernommen`:'';msg('eosDialogMsg',`EOS-Konfiguration gespeichert und vollständig zurückgelesen ✓ · ${eosSummary(eosDeviceLists(j.result.devices))}${fc}${sf} · Backup: ${j.result.backup}`,'success');eosDraftInitialized=false;eosDirty=false;await reloadEosWorkspace(true);$('eosEditState').textContent='In EOS übernommen'}catch(e){msg('eosDialogMsg',e.message,'error')}}
+async function installEos(){try{msg('eosMsg','EOS wird installiert…');const j=await api('/api/install/eos','POST',{});msg('eosMsg',`EOS installiert und gestartet (${j.result.slug}).`,'success');await refreshAll()}catch(e){msg('eosMsg',e.message,'error')}}
+async function installPvManager() {
+  if (!confirm(setupText('Die Integrationsdateien des PV Managers jetzt installieren?'))) return;
+  try {
+    msg('fileActionMsg','Integrationsdateien werden installiert …');
+    await api('/api/install/pv-manager','POST',{});
+    msg('fileActionMsg','Dateien installiert. Starte Home Assistant neu.','success');
+    if (confirm(setupText('Home Assistant Core jetzt neu starten?'))) await api('/api/restart-core','POST',{});
+    await refreshAll();
+  } catch(error) { msg('fileActionMsg',error.message,'error'); }
+}
+function reloadFresh(expected){const u=new URL(window.location.href);u.searchParams.set('_pvsetup',`${expected}-${Date.now()}`);window.location.replace(u.toString())}
+function refreshAfterResume(){if(document.hidden)return;clearTimeout(resumeRefreshTimer);resumeRefreshTimer=setTimeout(()=>refreshAll(),150)}
+window.addEventListener('focus',refreshAfterResume);window.addEventListener('pageshow',refreshAfterResume);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAfterResume()});
+let loggingLoaded=false;
+function markGroupEdit(){ $('groupEditState').textContent='Gruppenänderungen noch nicht gespeichert'; }
+let eosDirty=false;
+function markEosEdit(){ eosDirty=true;$('eosEditState').textContent='EOS-Entwurf bearbeitet · nur in dieser Ansicht'; }
+function markLogEdit(){ $('logEditState').textContent='Logging-Einstellungen noch nicht gespeichert'; }
+async function loadLoggingConfig(){try{const j=await api('/api/logging/config');const c=j.config||{};loggingLoaded=true;$('logEditState').textContent='';$('decisionLogEnabled').checked=c.enabled!==false;$('decisionLogMode').value=c.mode||'detail';$('decisionLogRetention').value=String(c.retention_days||14);$('decisionLogMaxMb').value=String(c.max_mb||100);$('decisionLogSnapshot').value=String(c.snapshot_minutes||5);$('thermalLogEnabled').checked=c.thermal_enabled!==false;$('thermalLogMonths').value=String(c.thermal_months||24);$('thermalLogMaxMb').value=String(c.thermal_max_mb||50);const ts=j.thermal_stats||{};$('thermalLogStats').textContent=`${ts.records||0} Datensätze · ${Number(ts.mb||0).toFixed(2)} MB · ${ts.oldest||'–'} bis ${ts.newest||'–'}`;const st=j.stats||{};msg('decisionLogMsg',`Logging ${c.enabled!==false?'aktiv':'aus'} · ${c.mode||'detail'} · ${st.files||0} Dateien · ${Number(st.mb||0).toFixed(2)} MB · Limit ${c.max_mb||100} MB / ${c.retention_days||14} Tage`,'success')}catch(e){msg('decisionLogMsg',e.message,'error')}}
+async function saveLoggingConfig(){try{const payload={enabled:$('decisionLogEnabled').checked,mode:$('decisionLogMode').value,retention_days:Number($('decisionLogRetention').value),max_mb:Number($('decisionLogMaxMb').value),snapshot_minutes:Number($('decisionLogSnapshot').value),thermal_enabled:$('thermalLogEnabled').checked,thermal_months:Number($('thermalLogMonths').value),thermal_max_mb:Number($('thermalLogMaxMb').value)};const j=await api('/api/logging/config','POST',payload);const c=j.config||payload;$('logEditState').textContent='';msg('decisionLogMsg',`Gespeichert ✓ ${c.mode} · ${c.retention_days} Tage · ${c.max_mb} MB · Snapshot ${c.snapshot_minutes} min`,'success')}catch(e){msg('decisionLogMsg',e.message,'error')}}
+async function downloadBinary(url,filename){const r=await fetch(apiPath(url));if(!r.ok)throw new Error(`Download fehlgeschlagen (HTTP ${r.status})`);const blob=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+async function downloadThermalLog(format){try{await downloadBinary('/api/logging/thermal/download?format='+format,'pv-manager-thermik.'+format)}catch(e){msg('decisionLogMsg',e.message,'error')}}
+async function downloadDecisionLog(hours,filename){try{msg('decisionLogMsg','Log wird gepackt…');await downloadBinary(`/api/logging/download?hours=${Number(hours)||0}`,filename);msg('decisionLogMsg','Download bereit.','success')}catch(e){msg('decisionLogMsg',e.message,'error')}}
+async function downloadDiagnosticBundle(){try{msg('decisionLogMsg','Diagnosepaket wird gepackt…');await downloadBinary('/api/logging/diagnostic','pv-manager-diagnose.zip');msg('decisionLogMsg','Download bereit.','success')}catch(e){msg('decisionLogMsg',e.message,'error')}}
+let depCounter=0;let depContexts={};
+async function waitForCore(){for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,2000));try{const st=await api('/api/status');if(st.core&&Object.keys(st.core).length)return true}catch(e){}}throw new Error('Home Assistant ist nach dem Neustart nicht rechtzeitig erreichbar geworden.')}
+async function startConfigFlow(cid){const c=depContexts[cid];const facts={...(c.connection||{})};try{const j=await api('/api/config-flow/start','POST',{profile_id:c.profile_id,facts});renderFlow(cid,j.result)}catch(e){msg(cid,e.message,'error')}}
+function flatSchema(schema){const out=[];for(const f of (Array.isArray(schema)?schema:[])){if(['grid','expandable','optional_actions'].includes(f.type)&&Array.isArray(f.schema))out.push(...flatSchema(f.schema));else if(f.name)out.push(f)}return out}
+function fieldInput(cid,f,v){const name=esc(f.name);const val=v??f.default??f.description?.suggested_value??'';if(f.type==='boolean'||f.selector?.boolean)return `<label><input data-flow-field="${name}" type="checkbox" ${val?'checked':''}> ${name}</label>`;let opts=f.type==='select'?f.options:f.selector?.select?.options;if(Array.isArray(opts))return `<label>${name}<select data-flow-field="${name}">${opts.map(o=>{const ov=typeof o==='object'&&!Array.isArray(o)?(o.value??o.label):Array.isArray(o)?o[0]:o;const ol=typeof o==='object'&&!Array.isArray(o)?(o.label??o.value):Array.isArray(o)?o[1]:o;return `<option value="${esc(ov)}" ${String(ov)===String(val)?'selected':''}>${esc(ol)}</option>`}).join('')}</select></label>`;const numeric=f.type==='integer'||f.type==='float'||f.selector?.number;const pass=f.format==='password'||f.selector?.text?.type==='password';const type=numeric?'number':(pass?'password':'text');return `<label>${name}${f.required?' *':''}<input data-flow-field="${name}" type="${type}" value="${esc(val)}"></label>`}
+function renderFlow(cid,r){if(r.type==='create_entry'){msg(cid,`Gerät erfolgreich in Home Assistant eingerichtet${r.title?' · '+r.title:''}.`,'success');return}if(r.type==='abort'){msg(cid,`Config-Flow beendet: ${r.reason||'abgebrochen'}.`,['already_configured','device_added_to_existing_hub','reconfigure_successful'].includes(r.reason)?'success':'error');return}if(r.type==='external'||r.type==='external_step'){const u=r.url||r.external_url;$(cid).innerHTML=`<div class="msg">Anmeldung beim Anbieter erforderlich.</div>${u?`<div class="actions"><a class="btn" href="${esc(u)}" target="_blank">Anmeldung öffnen</a></div>`:''}`;return}if(r.type!=='form'){msg(cid,`Home Assistant wartet auf Schritt „${r.step_id||r.type}“. Bitte bei Bedarf über „In HA öffnen“ fortsetzen.`,'warn');return}const fields=flatSchema(r.data_schema);
+  const suggestions=r.suggested_input||{};
+  const missing=r.missing_required||[];
+  const required=fields.filter(f=>f.required || missing.includes(f.name) || r.errors?.[f.name]);
+  const optional=fields.filter(f=>!required.includes(f));
+  const inputs=items=>items.map(f=>'<div class="flow-field">'+fieldInput(cid,f,suggestions[f.name])+'</div>').join('');
+  const advanced=optional.length?'<details class="expert-options"><summary>Optionale Felder</summary><div class="flow-fields">'+inputs(optional)+'</div></details>':'';
+  const issues=Object.entries(r.errors||{}).map(([field,reason])=>esc(field)+' · '+esc(reason)).join(', ');
+  $(cid).innerHTML='<div class="msg"><span>Einrichtung in Home Assistant</span> · '+esc(r.step_id||'')+
+    (missing.length?' · '+esc(missing.join(', ')):'')+'</div>'+(issues?'<p class="error-text">'+issues+'</p>':'')+
+    '<div class="flow-fields">'+inputs(required)+'</div>'+advanced+'<div class="actions"><button type="button">An Home Assistant senden</button></div>';
+  $(cid).querySelector('button').addEventListener('click',()=>submitFlow(cid,r.flow_id));
+}
+async function submitFlow(cid, flowId) {
+  const context = depContexts[cid], box = $(cid);
+  const submit = box.querySelector('button');
+  if (!context || !submit || submit.disabled) return;
+  const values = {};
+  for (const field of box.querySelectorAll('[data-flow-field]')) {
+    let value = field.type === 'checkbox' ? field.checked : field.value;
+    if (field.type === 'number' && value !== '') value = Number(value);
+    if (value !== '') values[field.dataset.flowField] = value;
+  }
+  submit.disabled = true;
+  let feedback = box.querySelector('[data-submit-feedback]');
+  if (!feedback) {
+    feedback = document.createElement('p');
+    feedback.setAttribute('data-submit-feedback', '');
+    feedback.setAttribute('role', 'status');
+    box.append(feedback);
+  }
+  feedback.textContent = 'Home Assistant prüft die Eingaben …';
+  try {
+    const response = await api('/api/config-flow/submit', 'POST', {
+      profile_id: context.profile_id, flow_id: flowId, user_input: values, facts: {...context.connection}
+    });
+    renderFlow(cid, response.result);
+  } catch (error) {
+    feedback.className = 'error-text';
+    feedback.textContent = error.message;
+  } finally { submit.disabled = false; }
+}
+async function verifyModbus(){try{msg('modbusMsg','Lese Identifikationsregister…');const j=await api('/api/verify/modbus','POST',{profile_id:$('modbusProfile').value,host:$('modbusHost').value,port:Number($('modbusPort').value||502),unit:Number($('modbusUnit').value||1)});const r=j.result;const a=r.attempts?.flatMap(x=>x.probes||[]).map(p=>p.error?`${p.label}: ${p.error}`:`${p.label}: ${p.value}`).join(' · ');msg('modbusMsg',`${r.verified?'Verifiziert ✓':'Nicht eindeutig verifiziert'} · ${a||''}`,r.verified?'success':'error')}catch(e){msg('modbusMsg',e.message,'error')}}
+async function restorePvManager(){if(!confirm('Letztes vom Setup Assistant angelegtes PV-Manager-Backup wiederherstellen?'))return;try{const j=await api('/api/restore/component','POST',{domain:'pv_manager'});msg('fileActionMsg',`Backup wiederhergestellt: ${j.result.restored_from}. Home Assistant neu starten.`,'success')}catch(e){msg('fileActionMsg',e.message,'error')}}
+async function restartCore(){if(!confirm('Home Assistant Core jetzt neu starten?'))return;try{await api('/api/restart-core','POST',{});alert('Neustart wurde angefordert. Diese Seite kann kurz die Verbindung verlieren.')}catch(e){alert(e.message)}}
+function openHaIntegration(domain){if(!domain)return; try{window.top.location.href=`/config/integrations/dashboard/add?domain=${encodeURIComponent(domain)}`}catch(e){window.open(`https://my.home-assistant.io/redirect/config_flow_start/?domain=${encodeURIComponent(domain)}`,'_blank')}}
+$('setupLocalePicker').innerHTML = globalThis.PVManagerI18n?.selectorHTML() || '';
+globalThis.PVManagerI18n?.bind(document.body);
+const updateLanguage = () => { document.documentElement.lang = globalThis.PVManagerI18n?.preferred() || 'de'; };
+window.addEventListener('pv-manager-language-changed', updateLanguage);
+updateLanguage();
+$('main-groups').addEventListener('input', markGroupEdit);
+$('logOptions').addEventListener('input', markLogEdit);
+$('installationName').addEventListener('input', queueDraft);
+$('forecastSelect').addEventListener('change', queueDraft);
+window.addEventListener('beforeunload', event => {
+  if (revision !== savedRevision || publishing) { event.preventDefault(); event.returnValue = ''; }
+});
+showGuideStep(0, false);
+reloadSetupData();
+</script>
+</body>
+</html>
