@@ -1,6 +1,8 @@
 # PV Manager für Home Assistant OS
 
-Setup Assistant 0.5.5.1 · Vorabversion.
+Setup Assistant 0.5.5.2 · PV Manager 0.5.5.1 · Vorabversion.
+
+**0.5.5.2:** Korrigiert die direkte Installation von Huawei Solar (SUN2000 und LUNA2000). Die bestehende PV-Manager-Integration bleibt unverändert.
 
 [Repository in Home Assistant hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffloriseibold-create%2Fpv-manager-apps)
 
