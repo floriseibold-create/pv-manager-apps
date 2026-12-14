@@ -42,7 +42,7 @@ def test_install_and_repeat_with_existing_data(plant, old, eos):
     if old:
         assert json.loads((Path(result["backup"])/"manifest.json").read_text())["version"] == old
     server._install_pv_manager_payload()
-    assert json.loads((target/"manifest.json").read_text())["version"] == server.ASSISTANT_VERSION
+    assert json.loads((target/"manifest.json").read_text())["version"] == server.PAYLOAD_VERSION
     assert all(f.read_bytes() == b"fixture" for f in storage.iterdir())
     assert (cfg / "EOS.config.json").exists() == eos
     assert not (cfg / "addons").exists()
@@ -118,7 +118,7 @@ def test_offline_install_does_not_download(plant, monkeypatch):
     def offline(*args, **kwargs):
         raise AssertionError("Embedded payload must work offline")
     monkeypatch.setattr(server.urllib.request, "urlopen", offline)
-    assert server._install_pv_manager_payload()["version"] == server.ASSISTANT_VERSION
+    assert server._install_pv_manager_payload()["version"] == server.PAYLOAD_VERSION
 
 
 def test_supervisor_permission_error_precedes_file_changes(plant, monkeypatch):
