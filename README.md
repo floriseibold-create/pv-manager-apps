@@ -7,3 +7,5 @@ Setup Assistant 0.5.5.1 · Vorabversion.
 Im App Store **PV Manager Setup Assistant** installieren, starten und die Weboberfläche öffnen.
 
 [Anleitung / Instructions](pv_manager_setup/DOCS.md) · [Apache-2.0](LICENSE)
+
+[Handbuch öffnen](handbuch/README.md)

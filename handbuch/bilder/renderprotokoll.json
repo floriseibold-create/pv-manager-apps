@@ -1,0 +1,68 @@
+[
+  {
+    "image": "01-start.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "02-wallbox-ev.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "03-speicher.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "04-tagesplan-lernen.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "05-einstellungen.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "06-setup-system.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "07-setup-geraete.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "08-setup-anlage.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "09-setup-speicher.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "10-setup-zusammenfassung.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  },
+  {
+    "image": "11-fahrzeugportal.png",
+    "errors": [],
+    "width": 390,
+    "scale": 2
+  }
+]
