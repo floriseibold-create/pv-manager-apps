@@ -349,7 +349,7 @@ async function refreshAll() {
       return;
     }
     status = next;
-    $('storeUpdate').hidden = !status.pv_manager_files || status.pv_manager_version === SETUP_UI_VERSION;
+    $('storeUpdate').hidden = !status.pv_manager_files || status.pv_manager_version === (status.payload_version || SETUP_UI_VERSION);
     $('openDashboard').hidden = !status.dashboard_url;
     $('finishedDashboard').hidden = !status.dashboard_url;
     if (status.dashboard_url) {
