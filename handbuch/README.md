@@ -14,7 +14,7 @@ Start · Version 0.5.5.1
 
 ## Installation auf Home Assistant OS
 
-[Repository in Home Assistant hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffloriseibold-create%2Fpv-manager-apps) · [Einrichtung](einrichtung.md)
+[Repository in Home Assistant hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffloriseibold-create%2Fpv-manager-apps) · [Bebilderte Einrichtung](einrichtung.md)
 
 Das Handbuch für PV Manager 0.5.5.1
 
@@ -34,7 +34,7 @@ Verstehe, wo der Strom gerade hinfließt, plane deine nächste Fahrt und stelle 
 
 </div>
 
-
+![PV Manager Energieflussansicht aus der Software](assets/img/01-start-hero.webp)
 
 </div>
 

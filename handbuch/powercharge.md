@@ -28,7 +28,7 @@ Powercharge ist für Situationen gedacht, in denen das Fahrzeug jetzt Energie be
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/15-powercharge-dd36ba1.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/15-powercharge-dd36ba1.webp" loading="lazy" width="748" height="930" alt="Powercharge ist eingeschaltet" /></a>
 Powercharge ist eingeschaltet · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

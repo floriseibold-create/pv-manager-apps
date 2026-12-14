@@ -30,7 +30,7 @@ Wenn PV Manager noch nicht installiert ist, beginne mit [Anlage einrichten](einr
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/01-start-334a374.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/01-start-334a374.webp" loading="lazy" width="780" height="800" alt="Kopfbereich und Ladefenster" /></a>
 Kopfbereich und Ladefenster · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

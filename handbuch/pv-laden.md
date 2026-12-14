@@ -26,7 +26,7 @@ Stecke das Auto ein und prüfe die Wallbox-Sitzung. Ein bekannter Fahrzeugname s
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/02-wallbox-ev-8745521.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/02-wallbox-ev-8745521.webp" loading="lazy" width="748" height="860" alt="Wallbox, Fahrzeug und aktuelle Ladeleistung" /></a>
 Wallbox, Fahrzeug und aktuelle Ladeleistung · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -53,7 +53,7 @@ Der Balken zeigt aktuelle Leistung und die Markierungen für Mindest-, Soll- und
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/02-wallbox-ev-242c7b0.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/02-wallbox-ev-242c7b0.webp" loading="lazy" width="748" height="896" alt="Fahrzeugautomatik und weitere Lademodi" /></a>
 Fahrzeugautomatik und weitere Lademodi · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -82,7 +82,7 @@ Im normalen Betrieb wählt der Manager die zulässige Ladestufe aus dem Energiea
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/12-ev-soc-158f2ca.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/12-ev-soc-158f2ca.webp" loading="lazy" width="748" height="490" alt="SoC-Ansicht derselben Session" /></a>
 SoC-Ansicht derselben Session · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

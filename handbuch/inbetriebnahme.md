@@ -43,7 +43,7 @@ Ohne Bestätigung werden positive Start- und Leistungsbefehle für dieses Fahrze
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/05-einstellungen-d59643c.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/05-einstellungen-d59643c.webp" loading="lazy" width="748" height="1790" alt="Konfiguration mit Themenkarten" /></a>
 Konfiguration mit Themenkarten · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

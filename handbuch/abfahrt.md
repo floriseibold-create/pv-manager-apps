@@ -26,7 +26,7 @@ Du willst morgen um 06:55 Uhr mit 70 % losfahren? Verwende einen einmaligen Term
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/13-abfahrt-1e072aa.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/13-abfahrt-1e072aa.webp" loading="lazy" width="712" height="944" alt="Dialog „Einmalige Abfahrt“" /></a>
 Dialog „Einmalige Abfahrt“ · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -60,7 +60,7 @@ Zum Entfernen denselben Tag öffnen und **Einmalige Abfahrt löschen** wählen. 
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/14-wochenplan-bb42430.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/14-wochenplan-bb42430.webp" loading="lazy" width="712" height="1136" alt="Dialog „Wochenplan“" /></a>
 Dialog „Wochenplan“ · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

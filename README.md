@@ -8,4 +8,4 @@ Im App Store **PV Manager Setup Assistant** installieren, starten und die Webobe
 
 [Anleitung / Instructions](pv_manager_setup/DOCS.md) · [Apache-2.0](LICENSE)
 
-[Handbuch öffnen](handbuch/README.md)
+[Bebildertes Handbuch öffnen](handbuch/README.md)

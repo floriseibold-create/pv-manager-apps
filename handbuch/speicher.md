@@ -24,7 +24,7 @@ Bedienpfad PV Manager → PV & Speicher
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/03-speicher-f484bdd.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/03-speicher-f484bdd.webp" loading="lazy" width="708" height="596" alt="Hausspeicher mit nutzbarem und absolutem SoC" /></a>
 Hausspeicher mit nutzbarem und absolutem SoC · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

@@ -24,7 +24,7 @@ Bedienpfad PV Manager → Start
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/01-start-489fc75.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/01-start-489fc75.webp" loading="lazy" width="780" height="800" alt="Status des Managers" /></a>
 Status des Managers · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -47,7 +47,7 @@ Ladefenster: Prognosebasierte erwartete Ladezeiten, sofern Zeitreihen verfügbar
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/01-start-067669f.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/01-start-067669f.webp" loading="lazy" width="780" height="1530" alt="Energiefluss der Beispielanlage" /></a>
 Energiefluss der Beispielanlage · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -102,7 +102,7 @@ Die Erzeugung verteilt sich in diesem Beispiel vollständig. In realen Anlagen k
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/01-start-9fdbee8.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/01-start-9fdbee8.webp" loading="lazy" width="780" height="784" alt="Was passiert gerade?" /></a>
 Was passiert gerade? · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

@@ -62,7 +62,7 @@ Wallbox · Speicher · freigegebene Verbraucher
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/18-eos-konfiguration-de9e079.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/18-eos-konfiguration-de9e079.webp" loading="lazy" width="704" height="1488" alt="EOS-Konfiguration im Setup Assistant" /></a>
 EOS-Konfiguration im Setup Assistant · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -93,7 +93,7 @@ Vorlage speichern oder nach Prüfung bewusst nach EOS schreiben.
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/19-eos-entwurf.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/19-eos-entwurf.webp" loading="lazy" width="704" height="1488" alt="Bearbeitbarer EOS-Entwurf" /></a>
 Bearbeitbarer EOS-Entwurf · Mobile Softwareansicht mit Beispieldaten
 </div>
 </figure>

@@ -20,7 +20,7 @@ Das Fahrzeugportal bietet eine persönliche Sicht auf freigegebene Fahrzeuge. Es
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/11-fahrzeugportal-c428594.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/11-fahrzeugportal-c428594.webp" loading="lazy" width="748" height="1700" alt="Fahrzeugportal auf einem Smartphone" /></a>
 Fahrzeugportal auf einem Smartphone · Mobile Softwareansicht mit Beispieldaten
 </div>
 </figure>
@@ -37,7 +37,7 @@ Der Nutzer kann je nach Freigabe Abfahrten setzen und Powercharge bedienen. Die 
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/11-fahrzeugportal-18880d9.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/11-fahrzeugportal-18880d9.webp" loading="lazy" width="748" height="1620" alt="Weitere Bereiche des Fahrzeugportals" /></a>
 Weitere Bereiche des Fahrzeugportals · Mobile Softwareansicht mit Beispieldaten
 </div>
 </figure>

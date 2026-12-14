@@ -28,7 +28,7 @@ Das öffentliche Store-Repository ist unter https://github.com/floriseibold-crea
 ## 2. Anlage öffnen
 
 <figure>
-
+<img src="assets/img/setup-start-1280.webp" style="max-width:100%" alt="Setup Assistant mit leerer Beispielanlage" />
 <figcaption>Originalansicht des Setup Assistant 0.5.5.1 mit simuliertem Home Assistant. Mobil auf Deutsch, Desktop auf Englisch.</figcaption>
 </figure>
 
@@ -38,7 +38,7 @@ Ein gespeicherter Entwurf ist noch keine aktive Anlage. Du kannst einen Entwurf 
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/07-setup-geraete-b655d7a.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/07-setup-geraete-b655d7a.webp" loading="lazy" width="780" height="1200" alt="Schritt 2 – Geräte auswählen" /></a>
 Schritt 2 – Geräte auswählen · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -63,7 +63,7 @@ Wähle Geräte anhand ihrer tatsächlichen Identität, nicht nur nach Hersteller
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/08-setup-anlage-34bddbd.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/08-setup-anlage-34bddbd.webp" loading="lazy" width="780" height="1590" alt="Schritt 3 – Wechselrichter auswählen" /></a>
 Schritt 3 – Wechselrichter auswählen · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -86,7 +86,7 @@ Fehlende Wechselrichter oder Speicher kannst du ausdrücklich überspringen. Wei
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/09-setup-speicher-104686b.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/09-setup-speicher-104686b.webp" loading="lazy" width="780" height="1520" alt="Speicherparameter im Anlagenentwurf" /></a>
 Speicherparameter im Anlagenentwurf · Mobile Softwareansicht mit Beispieldaten
 </div>
 </figure>
@@ -97,7 +97,7 @@ Beim Speicher sind Kapazität, SoC-Semantik und physische Grenzen entscheidend. 
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/17-setup-anbindung-63d2af6.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/17-setup-anbindung-63d2af6.webp" loading="lazy" width="780" height="2210" alt="Schritt 4 – Home-Assistant-Anbindung" /></a>
 Schritt 4 – Home-Assistant-Anbindung · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -122,7 +122,7 @@ Die Gerätekarte im vierten Schritt zeigt, ob die benötigte HA-Integration eing
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/10-setup-zusammenfassung-16e452d.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/10-setup-zusammenfassung-16e452d.webp" loading="lazy" width="780" height="1140" alt="Schritt 5 – gespeicherten Plan vorbereiten" /></a>
 Schritt 5 – gespeicherten Plan vorbereiten · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -148,7 +148,7 @@ Geräteerkennung und erfolgreiches Speichern bedeuten noch nicht, dass die Messw
 Nach der Bestätigung liest der Assistent den registrierten Dashboard-Pfad. Über **Dashboard öffnen** gelangst du zu deiner Anlage.
 
 <figure>
-
+<img src="assets/img/01-start.webp" style="max-width:100%" alt="PV-Manager-Dashboard mit Beispieldaten" />
 <figcaption>Dashboard mit Beispieldaten.</figcaption>
 </figure>
 

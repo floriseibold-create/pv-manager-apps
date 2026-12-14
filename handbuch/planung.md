@@ -24,7 +24,7 @@ Bedienpfad PV Manager → Planung
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/04-tagesplan-lernen-61536ca.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/04-tagesplan-lernen-61536ca.webp" loading="lazy" width="780" height="960" alt="Tagesplan mit Energieaufteilung" /></a>
 Tagesplan mit Energieaufteilung · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>
@@ -49,7 +49,7 @@ Beispiel: 21,1 kWh Rest-PV minus 5,2 kWh erwarteter Hausbedarf minus 1,5 kWh Pro
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/04-tagesplan-lernen-3913ca4.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/04-tagesplan-lernen-3913ca4.webp" loading="lazy" width="780" height="1368" alt="Lernkarte" /></a>
 Lernkarte · Mobile Softwareansicht mit Beispieldaten
 </div>
 </figure>

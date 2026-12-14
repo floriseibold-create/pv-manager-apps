@@ -29,7 +29,7 @@ Vom beobachteten Symptom zur Ursache, ohne blind Parameter zu verändern.
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/16-fahrzeugstatus-3ea57e5.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/16-fahrzeugstatus-3ea57e5.webp" loading="lazy" width="748" height="1168" alt="Geöffnete Fahrzeugdetails" /></a>
 Geöffnete Fahrzeugdetails · Mobile Softwareansicht mit Beispieldaten
 </div>
 <ol>

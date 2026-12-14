@@ -31,7 +31,7 @@ Urlaub, Homeoffice, manuelle Überschussladung und Winterladen.
 
 <figure class="walkthrough">
 <div class="shot">
-
+<a href="assets/img/05-einstellungen-87b207e.webp" target="_blank" title="Bild in Originalgröße öffnen"><img src="assets/img/05-einstellungen-87b207e.webp" loading="lazy" width="748" height="1070" alt="Zentraler Konfigurationsbereich" /></a>
 Zentraler Konfigurationsbereich · Mobile Softwareansicht mit Beispieldaten
 </div>
 </figure>
