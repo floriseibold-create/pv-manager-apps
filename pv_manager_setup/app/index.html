@@ -70,6 +70,16 @@
           <div id="haExistingMsg" role="status">Vorhandene Home-Assistant-Geräte werden geladen…</div>
           <div id="candidates"></div>
           <div id="pickMessage" role="status"></div>
+          <details class="expert-options" id="configurationImport">
+            <summary>Bestehende Anlage importieren · evcc</summary>
+            <p class="note">Wähle die evcc.yaml, die aus evcc heruntergeladene evcc.db oder beide Dateien. Die Vorschau liest lokal nur Geräteparameter. Passwörter und Tokens werden nicht übernommen. Es werden keine Geräte angesprochen.</p>
+            <label>evcc.yaml (optional)<input type="file" id="importYaml" accept=".yaml,.yml"></label>
+            <label>evcc.db (optional, max. 12 MB)<input type="file" id="importDb" accept=".db,.sqlite,.sqlite3"></label>
+            <div class="actions"><button type="button" class="secondary" id="previewImportButton" onclick="previewConfigurationImport()">Importvorschau</button></div>
+            <div id="importMessage" role="status"></div>
+            <div id="importPreview"></div>
+            <button type="button" id="applyImportButton" hidden onclick="applyConfigurationImport()">Ausgewählte Geräte in Entwurf übernehmen</button>
+          </details>
           <details class="expert-options">
             <summary>Expertensuche im lokalen Netz</summary>
             <p class="note">Die Suche liest Geräteinformationen. Prüfe bei mehreren Geräten desselben Modells die Zuordnung, bevor du eines auswählst.</p>
@@ -470,6 +480,69 @@ function bindGridMeter(row, id, profileSelect) {
     else delete device.mappings.grid_power;
     queueDraft();
   });
+}
+
+
+let importPreviewData=null;
+async function importFileBase64(file, maximum){
+  if(!file)return null;
+  if(file.size>maximum)throw new Error('Importdatei ist zu groß.');
+  const bytes=new Uint8Array(await file.arrayBuffer());let binary='';
+  for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  return btoa(binary);
+}
+async function previewConfigurationImport(){
+  const button=$('previewImportButton');button.disabled=true;
+  importPreviewData=null;$('applyImportButton').hidden=true;$('importPreview').replaceChildren();
+  try{
+    if(!modelReady||loading||baseNeedsReload)throw new Error('Geräteassistent noch nicht bereit.');
+    const files={yaml:await importFileBase64($('importYaml').files[0],1048576),db:await importFileBase64($('importDb').files[0],12*1048576)};
+    const {result}=await api('/api/import/preview','POST',{source:'evcc',files});
+    importPreviewData=result;
+    const target=$('importPreview');
+    const line=(parent,text)=>{const p=document.createElement('p');p.textContent=text;parent.append(p);return p};
+    for(const warning of result.warnings||[])line(target,warning);
+    for(const [index,device] of result.devices.entries()){
+      const section=document.createElement('section');section.className='connection';
+      const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=Boolean(device.profile);check.dataset.importCheck=String(index);
+      label.append(check,document.createTextNode(' '+device.name+' · '+device.kind+' · '+device.template));section.append(label);
+      const select=document.createElement('select');select.dataset.importProfile=String(index);select.append(new Option('— Profil manuell wählen —',''));
+      for(const profile of catalog.filter(p=>p.kind===device.kind))select.append(new Option(profile.display_name,profile.profile_id));
+      select.value=device.profile||'';section.append(select);
+      const facts={...device.facts,...(device.connection||{})};line(section,Object.entries(facts).map(([k,v])=>k+': '+v).join(' · ')||'Keine Verbindungsdaten');
+      if(device.battery_limits_suggestion)line(section,'SoC-Grenzen aus evcc nur als Vorschlag; im Geräteassistenten prüfen.');
+      target.append(section);
+    }
+    for(const meter of result.review||[])line(target,'Zähler prüfen: '+meter.name+' · '+meter.usage+' · '+meter.template+' · '+Object.entries({...meter.facts,...meter.connection}).map(([k,v])=>k+': '+v).join(' · '));
+    $('applyImportButton').hidden=!result.devices.length||isExistingPlant();
+    $('importMessage').textContent=isExistingPlant()?'Bei bestehender PV-Manager-Anlage ist nur die Vorschau freigegeben.':'Vorschau bereit. Prüfe jedes Profil und wähle die Geräte aus.';
+  }catch(error){$('importMessage').textContent=error.message}
+  finally{button.disabled=false;$('importYaml').value='';$('importDb').value=''}
+}
+function applyConfigurationImport(){
+  if(!importPreviewData||!modelReady||loading||baseNeedsReload||isExistingPlant())return;
+  const rows=importPreviewData.devices.map((d,i)=>({...d,profile:document.querySelector('[data-import-profile="'+i+'"]')?.value||'',selected:document.querySelector('[data-import-check="'+i+'"]')?.checked})).filter(d=>d.selected);
+  if(!rows.length||rows.some(d=>!catalog.some(p=>p.profile_id===d.profile&&p.kind===d.kind))){$('importMessage').textContent='Bitte mindestens ein Gerät mit gültigem Profil auswählen.';return}
+  if(!confirm('Ausgewählte Geräte in den bestehenden Entwurf hinzufügen? Keine Geräte werden gesteuert. evcc vor späterer aktiver Regelung stoppen.'))return;
+  const existing=[...deviceState.values()];
+  const used=new Set(existing.map(d=>d.id));
+  const links=new Set(rows.filter(d=>d.kind==='wallbox').map(d=>d.id));
+  const counts={};
+  for(const d of existing)counts[d.kind]=(counts[d.kind]||0)+1;
+  for(const d of rows)counts[d.kind]=(counts[d.kind]||0)+1;
+  if(Object.values(counts).some(n=>n>32)){$('importMessage').textContent='Maximal 32 Geräte je Kategorie. Bitte Auswahl verkleinern.';return}
+  let added=0,skipped=0;
+  for(const d of [...rows].sort((a,b)=>Number(a.kind==='vehicle')-Number(b.kind==='vehicle'))){
+    if(used.has(d.id)||existing.some(e=>e.kind===d.kind&&e.profile===d.profile&&(e.name===d.name||(d.kind!=='vehicle'&&d.connection?.host&&e.connection?.host===d.connection.host&&Number(e.connection?.port||502)===Number(d.connection.port)&&Number(e.connection?.unit||1)===Number(d.connection.unit))))){skipped++;continue}
+    const settings={id:d.id};
+    if(d.connection)settings.connection=d.connection;
+    if(d.kind==='vehicle'&&d.wallbox_id&&(links.has(d.wallbox_id)||used.has(d.wallbox_id)))settings.wallbox_id=d.wallbox_id;
+    addRow(d.kind,d.profile,d.name,settings);used.add(d.id);added++;
+    if(d.kind==='battery')$('skip_batteries').checked=false;
+    if(d.kind==='inverter')$('skip_inverters').checked=false;
+  }
+  $('importMessage').textContent=added+' Geräte hinzugefügt, '+skipped+' mögliche Duplikate ausgelassen.';
+  if(added){queueDraft();showGuideStep(2)}
 }
 
 function addRow(kind,profile='',name='',settings={}){const box=$(`rows-${kind}`); const id='r'+(++rowId); const profiles=catalog.filter(p=>p.kind===kind);if(profile&&!profiles.some(p=>p.profile_id===profile))profiles.push({profile_id:profile,display_name:profile});const opts=profiles.map(o=>`<option value="${esc(o.profile_id)}" ${o.profile_id===profile?'selected':''}>${esc(o.display_name)}</option>`).join('');const c=settings.connection||{};const origin=settings._origin||'';const originLabel={pv_manager_config:'Bereits im PV Manager eingerichtet ✓',pending_setup:'Aus gespeichertem Setup-Plan',draft:'Aus Entwurf',ha_registry:'In Home Assistant vorhanden'}[origin]||'';const conn=c.host?`<details class="expert-options connection"><summary>Verbindungsdetails</summary><p> <b>${esc(c.host)}</b>:${Number(c.port||502)} · Unit ${Number(c.unit||1)}${c.selected_model?' · '+esc(c.selected_model):''} · ${esc(c.source||'Erkennung')}</p></details>`:'';const originHtml=originLabel?`<div class="connection"><span class="badge">${esc(originLabel)}</span></div>`:'';const wallboxLink=kind==='vehicle'?`<label>Wallbox-Zuordnung<select class="vehicle-wallbox"><option value="">— keine / automatisch bei genau einer —</option></select></label>`:'';box.insertAdjacentHTML('beforeend',`<div class="device-row" id="${id}" data-kind="${kind}" data-origin="${esc(origin)}"><label><span class="field-title">Name (optional)</span><input class="device-name" value="${esc(name)}"></label><label><span class="field-title">Geräteprofil</span><select class="device-profile"><option value="">— nicht verwenden —</option>${opts}</select></label><button class="secondary" onclick="removeRow('${id}')">Entfernen</button>${originHtml}${conn}${wallboxLink}${kind==='battery'?batterySettingsHtml(settings):''}${kind==='wallbox'?wallboxPhaseSettingsHtml(settings,id):''}</div>`);const row=$(id);if(c.host){row.dataset.host=String(c.host);row.dataset.port=String(Number(c.port||502));row.dataset.unit=String(Number(c.unit||1));row.dataset.source=String(c.source||'setup');row.dataset.model=String(c.selected_model||'');row.dataset.modbusType=String(c.modbus_type||'')}const sel=row.querySelector('.device-profile');const state={...settings,id:settings.id||(''+kind+'_'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('')),kind,profile:sel.value||profile||'',name:name||'',origin};if(state.id)removedDeviceIds.delete(String(state.id));if(c.host)state.connection={host:String(c.host),port:Number(c.port||502),unit:Number(c.unit||1),source:String(c.source||'setup'),selected_model:String(c.selected_model||''),modbus_type:String(c.modbus_type||'')};if(kind==='battery')Object.assign(state,batteryState(settings));if(kind==='wallbox')syncWallboxSettings(row,state);deviceState.set(id,state);if(kind==='vehicle'){const wbSel=row.querySelector('.vehicle-wallbox');wbSel?.addEventListener('change',()=>{const st=deviceState.get(id);if(st)st.wallbox_id=wbSel.value||null;queueDraft()})}refreshVehicleWallboxSelectors();const nameInput=row.querySelector('.device-name');nameInput.addEventListener('input',()=>{const st=deviceState.get(id);if(st)st.name=nameInput.value||'';refreshDeviceTabs(kind);queueDraft()});sel.addEventListener('change',()=>{const st=deviceState.get(id);if(st)st.profile=sel.value||'';refreshDeviceTabs(kind);queueDraft()});if(kind==='battery')row.querySelectorAll('[data-battery-setting]').forEach(el=>{const sync=()=>{const st=deviceState.get(id);if(st)st[el.dataset.batterySetting]=el.type==='checkbox'?el.checked:Number(el.value);queueDraft()};el.addEventListener('input',sync);el.addEventListener('change',sync)});if(kind==='wallbox')row.querySelectorAll('[data-wallbox-setting]').forEach(el=>{const sync=()=>{const st=deviceState.get(id);if(st)syncWallboxSettings(row,st);queueDraft()};el.addEventListener('input',sync);el.addEventListener('change',sync)});refreshDeviceTabs(kind,loading?'':id);queueDraft();if(kind==='inverter')bindGridMeter(row,id,sel);return id}
