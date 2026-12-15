@@ -37,6 +37,7 @@ from eos_forecast import (
 )
 from archive_validation import extract_archive, validate_archive
 from component_layout import component_source
+from config_import import preview_import, MAX_REQUEST as IMPORT_MAX_REQUEST
 from eos_audit import create_audit
 import eos_device_compat as eos_compat
 from community_store import StoreCommandError, prepare_repository
@@ -5706,14 +5707,13 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, payload: Any, status: int = 200) -> None:
         self._send(status, json.dumps(payload, ensure_ascii=False, default=str).encode("utf-8"))
 
-    def _body(self) -> dict[str, Any]:
+    def _body(self, maximum: int = 1024 * 1024) -> dict[str, Any]:
         """Read a JSON request body through Home Assistant Ingress.
 
         Ingress may forward fetch() requests without Content-Length and use
         Transfer-Encoding: chunked instead. Treating that case as an empty
         body silently discarded setup plans and drafts.
         """
-        maximum = 1024 * 1024
         length_header = self.headers.get("Content-Length")
         if length_header:
             length = int(length_header)
@@ -5897,7 +5897,10 @@ class Handler(BaseHTTPRequestHandler):
             path = self.path.split("?", 1)[0]
             if path.endswith(("/api/update/github/install", "/api/upload/pv-manager")):
                 return self._json({"ok": False, "error": "App Store verwenden / Use the app store"}, 409)
-            data = self._body()
+            data = self._body(IMPORT_MAX_REQUEST) if path.endswith("/api/import/preview") else self._body()
+            if path.endswith("/api/import/preview"):
+                result = preview_import(data.get("source"), data.get("files"), {p.profile_id: p.kind for p in _profiles()})
+                return self._json({"ok": True, "result": result})
             if path.endswith('/api/supply-groups'):
                 result=_supply_groups_save(data)
                 return self._json({'ok':True,'result':result})
