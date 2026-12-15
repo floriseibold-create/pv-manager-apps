@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<importProfiles source="evcc" version="1" upstreamTree="9404d825d6a659d8ce7f47d3b0d2e14ac04506e0">
+  <!-- Profile-specific XML extensions keyed by shipped profile ID. No vendor logic in the importer. -->
+  <profile id="alfen_modbus" kind="wallbox">
+    <alias template="alfen" selection="auto" transport="none" upstreamFile="templates/definition/charger/alfen.yaml"/>
+  </profile>
+  <profile id="alphaess" kind="inverter">
+    <alias template="alpha-ess-smile" selection="auto" transport="none" upstreamFile="templates/definition/meter/alpha-ess-smile.yaml"/>
+  </profile>
+  <profile id="alphaess_battery" kind="battery">
+    <alias template="alpha-ess-smile" selection="auto" transport="none" upstreamFile="templates/definition/meter/alpha-ess-smile.yaml"/>
+  </profile>
+  <profile id="anker_solix_battery" kind="battery">
+    <alias template="anker-solix-solarbank-max-ac" selection="review" transport="none" upstreamFile="templates/definition/meter/anker-solix-solarbank-max-ac.yaml"/>
+  </profile>
+  <profile id="anker_x1" kind="inverter">
+    <alias template="anker-solix-x1" selection="auto" transport="none" upstreamFile="templates/definition/meter/anker-solix-x1.yaml"/>
+  </profile>
+  <profile id="anker_x1_battery" kind="battery">
+    <alias template="anker-solix-x1" selection="auto" transport="none" upstreamFile="templates/definition/meter/anker-solix-x1.yaml"/>
+  </profile>
+  <profile id="apsystems" kind="inverter">
+    <alias template="apsystems-ez1" selection="auto" transport="none" upstreamFile="templates/definition/meter/apsystems-ez1.yaml"/>
+  </profile>
+  <profile id="bmw_cardata_vehicle" kind="vehicle">
+    <alias template="bmw" selection="review" transport="none" upstreamFile="templates/definition/vehicle/bmw.yaml"/>
+    <alias template="cardata" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/cardata.yaml"/>
+    <alias template="mini" selection="review" transport="none" upstreamFile="templates/definition/vehicle/mini.yaml"/>
+  </profile>
+  <profile id="daikin_heatpump_ac" kind="heat_pump">
+    <alias template="daikin-homehub-air2air" selection="review" transport="none" upstreamFile="templates/definition/charger/daikin-homehub-air2air.yaml"/>
+  </profile>
+  <profile id="deye_sunsynk_battery" kind="battery">
+    <alias template="deye-hybrid" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-hybrid-3p.yaml" legacy="true"/>
+    <alias template="deye-hybrid-3p" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-hybrid-3p.yaml"/>
+    <alias template="deye-hybrid-hp3" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-hybrid-3p.yaml" legacy="true"/>
+    <alias template="deye-storage" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-storage.yaml"/>
+  </profile>
+  <profile id="deye_sunsynk_sofar_kstar" kind="inverter">
+    <alias template="deye-hybrid" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-hybrid-3p.yaml" legacy="true"/>
+    <alias template="deye-hybrid-3p" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-hybrid-3p.yaml"/>
+    <alias template="deye-hybrid-hp3" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-hybrid-3p.yaml" legacy="true"/>
+    <alias template="deye-storage" selection="auto" transport="none" upstreamFile="templates/definition/meter/deye-storage.yaml"/>
+    <alias template="deye-string" selection="review" transport="none" upstreamFile="templates/definition/meter/deye-string.yaml"/>
+    <alias template="sofarsolar" selection="review" transport="none" upstreamFile="templates/definition/meter/sofarsolar.yaml"/>
+    <alias template="sofarsolar-g3" selection="review" transport="none" upstreamFile="templates/definition/meter/sofarsolar-g3.yaml"/>
+  </profile>
+  <profile id="e3dc" kind="inverter">
+    <alias template="e3dc" selection="review" transport="none" upstreamFile="templates/definition/meter/e3dc-modbus.yaml" legacy="true"/>
+    <alias template="e3dc-rscp" selection="auto" transport="none" upstreamFile="templates/definition/meter/e3dc-rscp.yaml"/>
+  </profile>
+  <profile id="e3dc_battery" kind="battery">
+    <alias template="e3dc" selection="review" transport="none" upstreamFile="templates/definition/meter/e3dc-modbus.yaml" legacy="true"/>
+    <alias template="e3dc-rscp" selection="auto" transport="none" upstreamFile="templates/definition/meter/e3dc-rscp.yaml"/>
+  </profile>
+  <profile id="easee" kind="wallbox">
+    <alias template="easee" selection="auto" transport="none" upstreamFile="templates/definition/charger/easee.yaml"/>
+  </profile>
+  <profile id="ecoflow" kind="inverter">
+    <alias template="ecoflow-powerocean" selection="review" transport="none" upstreamFile="templates/definition/meter/ecoflow-powerocean.yaml"/>
+    <alias template="ecoflow-powerocean-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/ecoflow-powerocean-modbus.yaml"/>
+  </profile>
+  <profile id="ecoflow_powerocean_battery" kind="battery">
+    <alias template="ecoflow-powerocean" selection="review" transport="none" upstreamFile="templates/definition/meter/ecoflow-powerocean.yaml"/>
+    <alias template="ecoflow-powerocean-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/ecoflow-powerocean-modbus.yaml"/>
+  </profile>
+  <profile id="enphase_envoy" kind="inverter">
+    <alias template="enphase" selection="auto" transport="none" upstreamFile="templates/definition/meter/enphase.yaml"/>
+    <alias template="enphase-modbus" selection="auto" transport="none" upstreamFile="templates/definition/meter/enphase-modbus.yaml"/>
+  </profile>
+  <profile id="enphase_iq_battery" kind="battery">
+    <alias template="enphase" selection="review" transport="none" upstreamFile="templates/definition/meter/enphase.yaml"/>
+    <alias template="enphase-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/enphase-modbus.yaml"/>
+  </profile>
+  <profile id="fordpass_vehicle" kind="vehicle">
+    <alias template="ford-connect" selection="review" transport="none" upstreamFile="templates/definition/vehicle/ford-connect.yaml"/>
+    <alias template="ford-connect-query" selection="review" transport="none" upstreamFile="templates/definition/vehicle/ford-connect-query.yaml"/>
+  </profile>
+  <profile id="foxess" kind="inverter">
+    <alias template="fox-ess-h1" selection="auto" transport="none" upstreamFile="templates/definition/meter/fox-ess-h1.yaml"/>
+    <alias template="fox-ess-h3" selection="auto" transport="none" upstreamFile="templates/definition/meter/fox-ess-h3.yaml"/>
+    <alias template="fox-ess-h3-smart" selection="auto" transport="none" upstreamFile="templates/definition/meter/fox-ess-h3-smart.yaml"/>
+  </profile>
+  <profile id="foxess_battery" kind="battery">
+    <alias template="fox-ess-h1" selection="review" transport="none" upstreamFile="templates/definition/meter/fox-ess-h1.yaml"/>
+    <alias template="fox-ess-h3" selection="review" transport="none" upstreamFile="templates/definition/meter/fox-ess-h3.yaml"/>
+    <alias template="fox-ess-h3-smart" selection="review" transport="none" upstreamFile="templates/definition/meter/fox-ess-h3-smart.yaml"/>
+  </profile>
+  <profile id="fronius" kind="inverter">
+    <alias template="fronius" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-solarapi-v1.yaml" legacy="true"/>
+    <alias template="fronius-gen24" selection="auto" transport="none" upstreamFile="templates/definition/meter/fronius-gen24.yaml"/>
+    <alias template="fronius-solarapi-v1" selection="auto" transport="none" upstreamFile="templates/definition/meter/fronius-solarapi-v1.yaml"/>
+  </profile>
+  <profile id="fronius_byd_battery" kind="battery">
+    <alias template="fronius-gen24" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-gen24.yaml"/>
+    <alias template="fronius-solarapi-v1" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-solarapi-v1.yaml"/>
+    <alias template="fronius-vertoplus" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-vertoplus.yaml"/>
+  </profile>
+  <profile id="fronius_reserva" kind="battery">
+    <alias template="fronius-gen24" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-gen24.yaml"/>
+    <alias template="fronius-solarapi-v1" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-solarapi-v1.yaml"/>
+    <alias template="fronius-vertoplus" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-vertoplus.yaml"/>
+  </profile>
+  <profile id="fronius_verto" kind="inverter">
+    <alias template="fronius-vertoplus" selection="review" transport="none" upstreamFile="templates/definition/meter/fronius-vertoplus.yaml"/>
+  </profile>
+  <profile id="generic_ha_battery" kind="battery">
+    <alias template="homeassistant" selection="review" transport="none" upstreamFile="templates/definition/meter/homeassistant.yaml"/>
+  </profile>
+  <profile id="generic_ha_inverter" kind="inverter">
+    <alias template="homeassistant" selection="review" transport="none" upstreamFile="templates/definition/meter/homeassistant.yaml"/>
+  </profile>
+  <profile id="generic_heat_pump_monitor" kind="heat_pump">
+    <alias template="daikin-homehub" selection="review" transport="none" upstreamFile="templates/definition/charger/daikin-homehub.yaml"/>
+    <alias template="eebus-ohpcf" selection="review" transport="none" upstreamFile="templates/definition/charger/eebus-ohpcf.yaml"/>
+    <alias template="eebus-ohpcf-wolfvaillant" selection="review" transport="none" upstreamFile="templates/definition/charger/eebus-ohpcf-wolfvaillant.yaml"/>
+    <alias template="idm" selection="review" transport="none" upstreamFile="templates/definition/charger/idm.yaml"/>
+    <alias template="kermi" selection="review" transport="none" upstreamFile="templates/definition/charger/kermi.yaml"/>
+    <alias template="lambda-zewotherm" selection="review" transport="none" upstreamFile="templates/definition/charger/lambda-zewotherm.yaml"/>
+    <alias template="lg-therma" selection="review" transport="none" upstreamFile="templates/definition/charger/lg-therma.yaml"/>
+    <alias template="luxtronik" selection="review" transport="none" upstreamFile="templates/definition/charger/luxtronik.yaml"/>
+    <alias template="mtec" selection="review" transport="none" upstreamFile="templates/definition/charger/mtec.yaml"/>
+    <alias template="ochsner-bwwp" selection="review" transport="none" upstreamFile="templates/definition/charger/ochsner-bwwp.yaml"/>
+    <alias template="ovum-mira" selection="review" transport="none" upstreamFile="templates/definition/charger/ovum-mira.yaml"/>
+    <alias template="solvis" selection="review" transport="none" upstreamFile="templates/definition/charger/solvis.yaml"/>
+    <alias template="weishaupt" selection="review" transport="none" upstreamFile="templates/definition/charger/weishaupt.yaml"/>
+    <alias template="weishaupt-wpm" selection="review" transport="none" upstreamFile="templates/definition/charger/weishaupt-wpm.yaml"/>
+    <alias template="xtherma" selection="review" transport="none" upstreamFile="templates/definition/charger/xtherma.yaml"/>
+  </profile>
+  <profile id="generic_wallbox_buttons" kind="wallbox">
+    <alias template="homeassistant" selection="review" transport="none" upstreamFile="templates/definition/charger/homeassistant.yaml"/>
+  </profile>
+  <profile id="generic_wallbox_switch" kind="wallbox">
+    <alias template="homeassistant" selection="review" transport="none" upstreamFile="templates/definition/charger/homeassistant.yaml"/>
+    <alias template="homeassistant-switch" selection="review" transport="none" upstreamFile="templates/definition/charger/homeassistant-switch.yaml"/>
+  </profile>
+  <profile id="go_echarger" kind="wallbox">
+    <alias template="go-e" selection="auto" transport="none" upstreamFile="templates/definition/charger/go-e.yaml"/>
+    <alias template="go-e-v3" selection="auto" transport="none" upstreamFile="templates/definition/charger/go-e-v3.yaml"/>
+  </profile>
+  <profile id="goodwe" kind="inverter">
+    <alias template="goodwe-dt" selection="auto" transport="none" upstreamFile="templates/definition/meter/goodwe-dt.yaml"/>
+    <alias template="goodwe-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-hybrid.yaml"/>
+    <alias template="goodwe-wifi-dt" selection="auto" transport="none" upstreamFile="templates/definition/meter/goodwe-wifi-dt.yaml"/>
+    <alias template="goodwe-wifi-es" selection="auto" transport="none" upstreamFile="templates/definition/meter/goodwe-wifi-es.yaml"/>
+    <alias template="goodwe-wifi-et" selection="auto" transport="none" upstreamFile="templates/definition/meter/goodwe-wifi-et.yaml"/>
+  </profile>
+  <profile id="goodwe_battery" kind="battery">
+    <alias template="goodwe-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-hybrid.yaml"/>
+    <alias template="goodwe-wifi-et" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-wifi-et.yaml"/>
+  </profile>
+  <profile id="goodwe_esa" kind="inverter">
+    <alias template="goodwe-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-hybrid.yaml"/>
+  </profile>
+  <profile id="goodwe_esa_battery" kind="battery">
+    <alias template="goodwe-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-hybrid.yaml"/>
+  </profile>
+  <profile id="goodwe_hca_g2" kind="wallbox">
+    <alias template="goodwe-wallbox" selection="review" transport="none" upstreamFile="templates/definition/charger/goodwe-wallbox.yaml"/>
+  </profile>
+  <profile id="goodwe_hca_g3_11" kind="wallbox">
+    <alias template="goodwe-wallbox" selection="review" transport="none" upstreamFile="templates/definition/charger/goodwe-wallbox.yaml"/>
+  </profile>
+  <profile id="goodwe_hca_g3_22" kind="wallbox">
+    <alias template="goodwe-wallbox" selection="review" transport="none" upstreamFile="templates/definition/charger/goodwe-wallbox.yaml"/>
+  </profile>
+  <profile id="goodwe_lynx_d" kind="battery">
+    <alias template="goodwe-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-hybrid.yaml"/>
+    <alias template="goodwe-wifi-et" selection="review" transport="none" upstreamFile="templates/definition/meter/goodwe-wifi-et.yaml"/>
+  </profile>
+  <profile id="growatt" kind="inverter">
+    <alias template="growatt-hybrid" selection="auto" transport="none" upstreamFile="templates/definition/meter/growatt-hybrid.yaml"/>
+    <alias template="growatt-hybrid-tlxh" selection="auto" transport="none" upstreamFile="templates/definition/meter/growatt-hybrid-tlxh.yaml"/>
+    <alias template="growatt-min-tlxe" selection="auto" transport="none" upstreamFile="templates/definition/meter/growatt-min-tlxe.yaml"/>
+  </profile>
+  <profile id="growatt_ark_apx_battery" kind="battery">
+    <alias template="growatt-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/growatt-hybrid.yaml"/>
+    <alias template="growatt-hybrid-tlxh" selection="review" transport="none" upstreamFile="templates/definition/meter/growatt-hybrid-tlxh.yaml"/>
+  </profile>
+  <profile id="home_assistant_vehicle" kind="vehicle">
+    <alias template="evnotify" selection="review" transport="none" upstreamFile="templates/definition/vehicle/evnotify.yaml"/>
+    <alias template="flobz" selection="review" transport="none" upstreamFile="templates/definition/vehicle/flobz.yaml"/>
+    <alias template="homeassistant" selection="review" transport="none" upstreamFile="templates/definition/vehicle/homeassistant.yaml"/>
+    <alias template="iobroker.bmw" selection="review" transport="none" upstreamFile="templates/definition/vehicle/ioBroker.bmw.yaml"/>
+    <alias template="mg2mqtt" selection="review" transport="none" upstreamFile="templates/definition/vehicle/mg2mqtt.yaml"/>
+    <alias template="outlanderphev" selection="review" transport="none" upstreamFile="templates/definition/vehicle/outlanderphev.yaml"/>
+    <alias template="ovms" selection="review" transport="none" upstreamFile="templates/definition/vehicle/ovms.yaml"/>
+    <alias template="tibber" selection="review" transport="none" upstreamFile="templates/definition/vehicle/tibber.yaml"/>
+    <alias template="tronity" selection="review" transport="none" upstreamFile="templates/definition/vehicle/tronity.yaml"/>
+  </profile>
+  <profile id="huawei_luna2000_battery" kind="battery">
+    <alias template="huawei-dongle-powersensor" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml" legacy="true"/>
+    <alias template="huawei-emma" selection="review" transport="none" upstreamFile="templates/definition/meter/huawei-emma.yaml"/>
+    <alias template="huawei-sun2000" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml" legacy="true"/>
+    <alias template="huawei-sun2000-hybrid" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml"/>
+    <alias template="huawei-sun2000-rs485" selection="review" transport="none" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml" legacy="true"/>
+  </profile>
+  <profile id="huawei_solar" kind="inverter">
+    <alias template="huawei-dongle" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-inverter.yaml" legacy="true"/>
+    <alias template="huawei-dongle-powersensor" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml" legacy="true"/>
+    <alias template="huawei-emma" selection="review" transport="none" upstreamFile="templates/definition/meter/huawei-emma.yaml"/>
+    <alias template="huawei-smartlogger" selection="review" transport="none" upstreamFile="templates/definition/meter/huawei-smartlogger.yaml"/>
+    <alias template="huawei-sun2000" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml" legacy="true"/>
+    <alias template="huawei-sun2000-hybrid" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml"/>
+    <alias template="huawei-sun2000-inverter" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/huawei-sun2000-inverter.yaml"/>
+    <alias template="huawei-sun2000-rs485" selection="review" transport="none" upstreamFile="templates/definition/meter/huawei-sun2000-hybrid.yaml" legacy="true"/>
+  </profile>
+  <profile id="hyundai_kia_connect" kind="vehicle">
+    <alias template="genesis" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/genesis.yaml"/>
+    <alias template="hyundai" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/hyundai.yaml"/>
+    <alias template="hyundai-us" selection="review" transport="none" upstreamFile="templates/definition/vehicle/hyundai-us.yaml"/>
+    <alias template="kia" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/kia.yaml"/>
+    <alias template="pleos" selection="review" transport="none" upstreamFile="templates/definition/vehicle/pleos.yaml"/>
+  </profile>
+  <profile id="indevolt" kind="inverter">
+    <alias template="indevolt-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/indevolt-hybrid.yaml"/>
+  </profile>
+  <profile id="indevolt_battery" kind="battery">
+    <alias template="indevolt-battery" selection="review" transport="none" upstreamFile="templates/definition/meter/indevolt-battery.yaml"/>
+    <alias template="indevolt-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/indevolt-hybrid.yaml"/>
+  </profile>
+  <profile id="keba" kind="wallbox">
+    <alias template="keba" selection="review" transport="none" upstreamFile="templates/definition/charger/keba-udp.yaml" legacy="true"/>
+    <alias template="keba-modbus" selection="review" transport="none" upstreamFile="templates/definition/charger/keba-modbus.yaml"/>
+    <alias template="keba-udp" selection="auto" transport="none" upstreamFile="templates/definition/charger/keba-udp.yaml"/>
+  </profile>
+  <profile id="kostal_byd_battery" kind="battery">
+    <alias template="kostal-piko-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/kostal-piko-hybrid.yaml"/>
+    <alias template="kostal-plenticore-gen2" selection="review" transport="none" upstreamFile="templates/definition/meter/kostal-plenticore-gen2.yaml"/>
+  </profile>
+  <profile id="kostal_helivor" kind="battery">
+    <alias template="kostal-plenticore-gen2" selection="review" transport="none" upstreamFile="templates/definition/meter/kostal-plenticore-gen2.yaml"/>
+  </profile>
+  <profile id="kostal_plenticore" kind="inverter">
+    <alias template="kostal-piko-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/kostal-piko-hybrid.yaml"/>
+    <alias template="kostal-piko-legacy" selection="review" transport="none" upstreamFile="templates/definition/meter/kostal-piko-legacy.yaml"/>
+    <alias template="kostal-piko-pv" selection="review" transport="none" upstreamFile="templates/definition/meter/kostal-piko-pv.yaml"/>
+    <alias template="kostal-plenticore-gen2" selection="auto" transport="none" upstreamFile="templates/definition/meter/kostal-plenticore-gen2.yaml"/>
+  </profile>
+  <profile id="lektrico_1p7k" kind="wallbox">
+    <alias template="lektrico" selection="review" transport="none" upstreamFile="templates/definition/charger/lektrico.yaml"/>
+  </profile>
+  <profile id="lektrico_3p22k" kind="wallbox">
+    <alias template="lektrico" selection="review" transport="none" upstreamFile="templates/definition/charger/lektrico.yaml"/>
+  </profile>
+  <profile id="lg_thinq_heatpump_ac" kind="heat_pump">
+    <alias template="lg-thinq" selection="review" transport="none" upstreamFile="templates/definition/charger/lg-thinq.yaml"/>
+  </profile>
+  <profile id="mercedes_me_vehicle" kind="vehicle">
+    <alias template="mercedes" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/mercedes.yaml"/>
+  </profile>
+  <profile id="mg_saic_vehicle" kind="vehicle">
+    <alias template="mg" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/mg.yaml"/>
+    <alias template="mg2mqtt" selection="review" transport="none" upstreamFile="templates/definition/vehicle/mg2mqtt.yaml"/>
+  </profile>
+  <profile id="nibe_heatpump" kind="heat_pump">
+    <alias template="nibe-s-series" selection="review" transport="none" upstreamFile="templates/definition/charger/nibe-s-series.yaml"/>
+  </profile>
+  <profile id="nissan_connect_vehicle" kind="vehicle">
+    <alias template="nissan" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/nissan.yaml"/>
+    <alias template="nissan-ariya" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/nissan-ariya.yaml"/>
+  </profile>
+  <profile id="nissan_leaf_legacy_vehicle" kind="vehicle">
+    <alias template="carwings" selection="review" transport="none" upstreamFile="templates/definition/vehicle/carwings.yaml"/>
+  </profile>
+  <profile id="nrgkick" kind="wallbox">
+    <alias template="nrggen2" selection="review" transport="none" upstreamFile="templates/definition/charger/nrggen2.yaml"/>
+    <alias template="nrgkick-bluetooth" selection="review" transport="none" upstreamFile="templates/definition/charger/nrgkick-bluetooth.yaml"/>
+    <alias template="nrgkick-connect" selection="review" transport="none" upstreamFile="templates/definition/charger/nrgkick-connect.yaml"/>
+  </profile>
+  <profile id="ocpp" kind="wallbox">
+    <alias template="ocpp" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp.yaml"/>
+    <alias template="ocpp-abb-tac" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-abb-tac.yaml"/>
+    <alias template="ocpp-abl" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-abl.yaml"/>
+    <alias template="ocpp-alfen" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-alfen.yaml"/>
+    <alias template="ocpp-autel" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-autel.yaml"/>
+    <alias template="ocpp-autoaid" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-autoaid.yaml"/>
+    <alias template="ocpp-beny" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-beny.yaml"/>
+    <alias template="ocpp-chargeamps" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-chargeamps.yaml"/>
+    <alias template="ocpp-easee" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-easee.yaml"/>
+    <alias template="ocpp-elecq" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-elecq.yaml"/>
+    <alias template="ocpp-enercab" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-enercab.yaml"/>
+    <alias template="ocpp-enplus" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-enplus.yaml"/>
+    <alias template="ocpp-entratek" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-entratek.yaml"/>
+    <alias template="ocpp-esolutions" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-esolutions.yaml"/>
+    <alias template="ocpp-evbox-elvi" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-evbox-elvi.yaml"/>
+    <alias template="ocpp-foxess" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-foxess.yaml"/>
+    <alias template="ocpp-goe" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-goe.yaml"/>
+    <alias template="ocpp-grizzl-e" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-grizzl-e.yaml"/>
+    <alias template="ocpp-hager" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-hager.yaml"/>
+    <alias template="ocpp-homecharge" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-homecharge.yaml"/>
+    <alias template="ocpp-huawei" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-huawei.yaml"/>
+    <alias template="ocpp-kathrein" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-kathrein.yaml"/>
+    <alias template="ocpp-mennekes-4you" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-mennekes-4you.yaml"/>
+    <alias template="ocpp-mennekes-acu" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-mennekes-acu.yaml"/>
+    <alias template="ocpp-necharge" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-necharge.yaml"/>
+    <alias template="ocpp-orbis" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-orbis.yaml"/>
+    <alias template="ocpp-solaredge" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-solaredge.yaml"/>
+    <alias template="ocpp-sungrow" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-sungrow.yaml"/>
+    <alias template="ocpp-wallbox" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-wallbox.yaml"/>
+    <alias template="ocpp-wallbox-fw5" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-wallbox-fw5.yaml"/>
+    <alias template="ocpp-zaptec" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-zaptec.yaml"/>
+  </profile>
+  <profile id="opendtu" kind="inverter">
+    <alias template="hoymiles-opendtu" selection="auto" transport="none" upstreamFile="templates/definition/meter/hoymiles-opendtu.yaml"/>
+  </profile>
+  <profile id="openems_battery" kind="battery">
+    <alias template="openems" selection="review" transport="none" upstreamFile="templates/definition/meter/openems.yaml"/>
+    <alias template="openems-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/openems-modbus.yaml"/>
+  </profile>
+  <profile id="openevse" kind="wallbox">
+    <alias template="openevse" selection="auto" transport="none" upstreamFile="templates/definition/charger/openevse.yaml"/>
+  </profile>
+  <profile id="openwb" kind="wallbox">
+    <alias template="openwb" selection="review" transport="none" upstreamFile="templates/definition/charger/openwb.yaml"/>
+    <alias template="openwb-2.0" selection="auto" transport="none" upstreamFile="templates/definition/charger/openwb-2.0.yaml"/>
+    <alias template="openwb-native" selection="review" transport="none" upstreamFile="templates/definition/charger/openwb-native.yaml"/>
+    <alias template="openwb-pro" selection="review" transport="none" upstreamFile="templates/definition/charger/openwb-pro.yaml"/>
+  </profile>
+  <profile id="peblar" kind="wallbox">
+    <alias template="peblar" selection="auto" transport="none" upstreamFile="templates/definition/charger/peblar.yaml"/>
+  </profile>
+  <profile id="polestar_vehicle" kind="vehicle">
+    <alias template="polestar" selection="review" transport="none" upstreamFile="templates/definition/vehicle/polestar.yaml"/>
+    <alias template="polestar-data-portal" selection="review" transport="none" upstreamFile="templates/definition/vehicle/polestar-data-portal.yaml"/>
+  </profile>
+  <profile id="rct_power" kind="inverter">
+    <alias template="rct-power" selection="auto" transport="none" upstreamFile="templates/definition/meter/rct-power.yaml"/>
+  </profile>
+  <profile id="rct_power_battery" kind="battery">
+    <alias template="rct-power" selection="auto" transport="none" upstreamFile="templates/definition/meter/rct-power.yaml"/>
+  </profile>
+  <profile id="renault_vehicle" kind="vehicle">
+    <alias template="alpine" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/alpine.yaml"/>
+    <alias template="dacia" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/dacia.yaml"/>
+    <alias template="renault" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/renault.yaml"/>
+  </profile>
+  <profile id="saj" kind="inverter">
+    <alias template="saj-h1" selection="auto" transport="none" upstreamFile="templates/definition/meter/saj-h1.yaml"/>
+    <alias template="saj-h2" selection="auto" transport="none" upstreamFile="templates/definition/meter/saj-h2.yaml"/>
+    <alias template="saj-r5" selection="auto" transport="none" upstreamFile="templates/definition/meter/saj-r5.yaml"/>
+  </profile>
+  <profile id="saj_battery" kind="battery">
+    <alias template="saj-h1" selection="review" transport="none" upstreamFile="templates/definition/meter/saj-h1.yaml"/>
+    <alias template="saj-h2" selection="review" transport="none" upstreamFile="templates/definition/meter/saj-h2.yaml"/>
+  </profile>
+  <profile id="senec" kind="inverter">
+    <alias template="senec-connect" selection="review" transport="none" upstreamFile="templates/definition/meter/senec-connect.yaml"/>
+    <alias template="senec-home" selection="auto" transport="none" upstreamFile="templates/definition/meter/senec-home.yaml"/>
+  </profile>
+  <profile id="senec_battery" kind="battery">
+    <alias template="senec-connect" selection="review" transport="none" upstreamFile="templates/definition/meter/senec-connect.yaml"/>
+    <alias template="senec-home" selection="auto" transport="none" upstreamFile="templates/definition/meter/senec-home.yaml"/>
+  </profile>
+  <profile id="sigenergy" kind="inverter">
+    <alias template="sigenergy" selection="auto" transport="none" upstreamFile="templates/definition/meter/sigenergy.yaml"/>
+  </profile>
+  <profile id="sigenergy_sigenstor_battery" kind="battery">
+    <alias template="sigenergy" selection="auto" transport="none" upstreamFile="templates/definition/meter/sigenergy.yaml"/>
+  </profile>
+  <profile id="sma" kind="inverter">
+    <alias template="sma-hybrid" selection="auto" transport="none" upstreamFile="templates/definition/meter/sma-hybrid.yaml"/>
+    <alias template="sma-hybrid-speedwire" selection="auto" transport="none" upstreamFile="templates/definition/meter/sma-hybrid-speedwire.yaml"/>
+    <alias template="sma-inverter-modbus" selection="auto" transport="none" upstreamFile="templates/definition/meter/sma-inverter-modbus.yaml"/>
+    <alias template="sma-inverter-speedwire" selection="auto" transport="none" upstreamFile="templates/definition/meter/sma-inverter-speedwire.yaml"/>
+  </profile>
+  <profile id="sma_echarger" kind="wallbox">
+    <alias template="semp-sma" selection="review" transport="none" upstreamFile="templates/definition/charger/semp-sma.yaml"/>
+    <alias template="smaevcharger" selection="review" transport="none" upstreamFile="templates/definition/charger/smaevcharger.yaml"/>
+  </profile>
+  <profile id="sma_home_storage_battery" kind="battery">
+    <alias template="sma-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-hybrid.yaml"/>
+    <alias template="sma-hybrid-speedwire" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-hybrid-speedwire.yaml"/>
+    <alias template="sma-sbs-15-25-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-sbs-15-25-modbus.yaml"/>
+    <alias template="sma-sbs-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-sbs-modbus.yaml"/>
+    <alias template="sma-si-modbus" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-si-modbus.yaml"/>
+  </profile>
+  <profile id="sma_storage_m" kind="battery">
+    <alias template="sma-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-hybrid.yaml"/>
+    <alias template="sma-hybrid-speedwire" selection="review" transport="none" upstreamFile="templates/definition/meter/sma-hybrid-speedwire.yaml"/>
+  </profile>
+  <profile id="sofar_battery" kind="battery">
+    <alias template="sofarsolar" selection="review" transport="none" upstreamFile="templates/definition/meter/sofarsolar.yaml"/>
+  </profile>
+  <profile id="solaredge_home_battery" kind="battery">
+    <alias template="solaredge-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/solaredge-hybrid.yaml"/>
+  </profile>
+  <profile id="solaredge_local" kind="inverter">
+    <alias template="solaredge-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/solaredge-hybrid.yaml"/>
+    <alias template="solaredge-inverter" selection="review" transport="none" upstreamFile="templates/definition/meter/solaredge-inverter.yaml"/>
+  </profile>
+  <profile id="solaredge_modbus_multi" kind="inverter">
+    <alias template="solaredge-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/solaredge-hybrid.yaml"/>
+    <alias template="solaredge-inverter" selection="review" transport="none" upstreamFile="templates/definition/meter/solaredge-inverter.yaml"/>
+  </profile>
+  <profile id="solaredge_nexis_battery" kind="battery">
+    <alias template="solaredge-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/solaredge-hybrid.yaml"/>
+  </profile>
+  <profile id="solaredge_one_ev" kind="wallbox">
+    <alias template="ocpp-solaredge" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-solaredge.yaml"/>
+  </profile>
+  <profile id="solarlog" kind="inverter">
+    <alias template="solarlog" selection="review" transport="none" upstreamFile="templates/definition/meter/solarlog.yaml"/>
+  </profile>
+  <profile id="solarman" kind="inverter">
+    <alias template="deye-mi-solarman" selection="review" transport="none" upstreamFile="templates/definition/meter/deye-mi-solarman.yaml"/>
+    <alias template="solarman" selection="review" transport="none" upstreamFile="templates/definition/meter/solarman.yaml"/>
+  </profile>
+  <profile id="solax" kind="inverter">
+    <alias template="solax-hybrid-cloud" selection="review" transport="none" upstreamFile="templates/definition/meter/solax-hybrid-cloud.yaml"/>
+    <alias template="solax-inverter-cloud" selection="review" transport="none" upstreamFile="templates/definition/meter/solax-inverter-cloud.yaml"/>
+  </profile>
+  <profile id="solax_modbus" kind="inverter">
+    <alias template="solax" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/solax.yaml"/>
+    <alias template="solax-g2" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/solax-g2.yaml"/>
+    <alias template="solax-x1" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/solax.yaml" legacy="true"/>
+    <alias template="solax-x3" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/solax.yaml" legacy="true"/>
+  </profile>
+  <profile id="solax_triple_power_battery" kind="battery">
+    <alias template="solax" selection="review" transport="none" upstreamFile="templates/definition/meter/solax.yaml"/>
+    <alias template="solax-x1" selection="review" transport="none" upstreamFile="templates/definition/meter/solax.yaml" legacy="true"/>
+    <alias template="solax-x3" selection="review" transport="none" upstreamFile="templates/definition/meter/solax.yaml" legacy="true"/>
+  </profile>
+  <profile id="solis" kind="inverter">
+    <alias template="solis" selection="auto" transport="none" upstreamFile="templates/definition/meter/solis.yaml"/>
+    <alias template="solis-hybrid" selection="auto" transport="none" upstreamFile="templates/definition/meter/solis-hybrid.yaml"/>
+    <alias template="solis-hybrid-s" selection="auto" transport="none" upstreamFile="templates/definition/meter/solis-hybrid-s.yaml"/>
+  </profile>
+  <profile id="solis_battery" kind="battery">
+    <alias template="solis-hybrid" selection="review" transport="none" upstreamFile="templates/definition/meter/solis-hybrid.yaml"/>
+    <alias template="solis-hybrid-s" selection="review" transport="none" upstreamFile="templates/definition/meter/solis-hybrid-s.yaml"/>
+  </profile>
+  <profile id="sonnen" kind="inverter">
+    <alias template="sonnenbatterie" selection="auto" transport="none" upstreamFile="templates/definition/meter/sonnenbatterie.yaml"/>
+    <alias template="sonnenbatterie_eco56" selection="auto" transport="none" upstreamFile="templates/definition/meter/sonnenbatterie_eco56.yaml"/>
+  </profile>
+  <profile id="sonnen_battery" kind="battery">
+    <alias template="sonnenbatterie" selection="auto" transport="none" upstreamFile="templates/definition/meter/sonnenbatterie.yaml"/>
+    <alias template="sonnenbatterie_eco56" selection="auto" transport="none" upstreamFile="templates/definition/meter/sonnenbatterie_eco56.yaml"/>
+  </profile>
+  <profile id="stellantis_psa_vehicle" kind="vehicle">
+    <alias template="citroen" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/citroen.yaml"/>
+    <alias template="ds" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/ds.yaml"/>
+    <alias template="opel" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/opel.yaml"/>
+    <alias template="peugeot" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/peugeot.yaml"/>
+  </profile>
+  <profile id="stiebel_eltron_heatpump" kind="heat_pump">
+    <alias template="stiebel-lwa" selection="review" transport="none" upstreamFile="templates/definition/charger/stiebel-lwa.yaml"/>
+    <alias template="stiebel-wpm" selection="review" transport="none" upstreamFile="templates/definition/charger/stiebel-wpm.yaml"/>
+    <alias template="stiebel-wpmsystem" selection="review" transport="none" upstreamFile="templates/definition/charger/stiebel-wpmsystem.yaml"/>
+  </profile>
+  <profile id="subaru_vehicle" kind="vehicle">
+    <alias template="subaru" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/subaru.yaml"/>
+  </profile>
+  <profile id="sungrow_ac22e_ocpp" kind="wallbox">
+    <alias template="ocpp-sungrow" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-sungrow.yaml"/>
+  </profile>
+  <profile id="sungrow_sbr_via_sh" kind="battery">
+    <alias template="sungrow" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/sungrow-hybrid.yaml" legacy="true"/>
+    <alias template="sungrow-hybrid" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/sungrow-hybrid.yaml"/>
+  </profile>
+  <profile id="sungrow_sg_cx" kind="inverter">
+    <alias template="sungrow-inverter" selection="review" transport="none" upstreamFile="templates/definition/meter/sungrow-inverter.yaml"/>
+  </profile>
+  <profile id="sungrow_sh" kind="inverter">
+    <alias template="sungrow" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/sungrow-hybrid.yaml" legacy="true"/>
+    <alias template="sungrow-hybrid" selection="auto" transport="modbus" upstreamFile="templates/definition/meter/sungrow-hybrid.yaml"/>
+  </profile>
+  <profile id="tesla_fleet" kind="vehicle">
+    <alias template="tesla" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/tesla.yaml"/>
+    <alias template="tesla-ble" selection="review" transport="none" upstreamFile="templates/definition/vehicle/tesla-ble.yaml"/>
+    <alias template="teslafi" selection="review" transport="none" upstreamFile="templates/definition/vehicle/teslafi.yaml"/>
+    <alias template="teslalogger" selection="review" transport="none" upstreamFile="templates/definition/vehicle/teslalogger.yaml"/>
+    <alias template="teslamate" selection="review" transport="none" upstreamFile="templates/definition/vehicle/teslamate.yaml"/>
+  </profile>
+  <profile id="tesla_powerwall" kind="inverter">
+    <alias template="tesla-powerwall" selection="auto" transport="none" upstreamFile="templates/definition/meter/tesla-powerwall.yaml"/>
+    <alias template="tesla-powerwall-fleet" selection="review" transport="none" upstreamFile="templates/definition/meter/tesla-powerwall-fleet.yaml"/>
+  </profile>
+  <profile id="tesla_powerwall_battery" kind="battery">
+    <alias template="tesla-powerwall" selection="auto" transport="none" upstreamFile="templates/definition/meter/tesla-powerwall.yaml"/>
+    <alias template="tesla-powerwall-fleet" selection="review" transport="none" upstreamFile="templates/definition/meter/tesla-powerwall-fleet.yaml"/>
+  </profile>
+  <profile id="tesla_wall_connector" kind="wallbox">
+    <alias template="twc3" selection="review" transport="none" upstreamFile="templates/definition/charger/twc3.yaml"/>
+  </profile>
+  <profile id="tessie" kind="vehicle">
+    <alias template="tessie" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/tessie.yaml"/>
+  </profile>
+  <profile id="toyota_vehicle" kind="vehicle">
+    <alias template="lexus" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/lexus.yaml"/>
+    <alias template="toyota" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/toyota.yaml"/>
+  </profile>
+  <profile id="tuya_dewall" kind="wallbox">
+    <alias template="tuya-depow" selection="review" transport="none" upstreamFile="templates/definition/charger/tuya-depow.yaml"/>
+  </profile>
+  <profile id="uconnect_vehicle" kind="vehicle">
+    <alias template="fiat" selection="review" transport="none" upstreamFile="templates/definition/vehicle/fiat.yaml"/>
+  </profile>
+  <profile id="v2c_trydan" kind="wallbox">
+    <alias template="v2c" selection="review" transport="none" upstreamFile="templates/definition/charger/v2c.yaml"/>
+  </profile>
+  <profile id="vaillant_mypyllant_heatpump" kind="heat_pump">
+    <alias template="vaillant" selection="review" transport="none" upstreamFile="templates/definition/charger/vaillant.yaml"/>
+    <alias template="vaillant-bulex" selection="review" transport="none" upstreamFile="templates/definition/charger/vaillant-bulex.yaml"/>
+    <alias template="vaillant-demirdokum" selection="review" transport="none" upstreamFile="templates/definition/charger/vaillant-demirdokum.yaml"/>
+    <alias template="vaillant-glow-worm" selection="review" transport="none" upstreamFile="templates/definition/charger/vaillant-glow-worm.yaml"/>
+    <alias template="vaillant-saunier-duval" selection="review" transport="none" upstreamFile="templates/definition/charger/vaillant-saunier-duval.yaml"/>
+  </profile>
+  <profile id="varta_battery" kind="battery">
+    <alias template="varta" selection="auto" transport="none" upstreamFile="templates/definition/meter/varta.yaml"/>
+  </profile>
+  <profile id="victron_ess_battery" kind="battery">
+    <alias template="victron-energy" selection="review" transport="none" upstreamFile="templates/definition/meter/victron-energy.yaml"/>
+    <alias template="victron-gx" selection="review" transport="none" upstreamFile="templates/definition/meter/victron-gx.yaml"/>
+    <alias template="victron-vrm" selection="review" transport="none" upstreamFile="templates/definition/meter/victron-vrm.yaml"/>
+  </profile>
+  <profile id="victron_gx" kind="inverter">
+    <alias template="victron-energy" selection="review" transport="none" upstreamFile="templates/definition/meter/victron-energy.yaml"/>
+    <alias template="victron-gx" selection="review" transport="none" upstreamFile="templates/definition/meter/victron-gx.yaml"/>
+    <alias template="victron-vrm" selection="review" transport="none" upstreamFile="templates/definition/meter/victron-vrm.yaml"/>
+  </profile>
+  <profile id="viessmann_vicare_heatpump" kind="heat_pump">
+    <alias template="viessmann" selection="review" transport="none" upstreamFile="templates/definition/charger/viessmann.yaml"/>
+  </profile>
+  <profile id="volvo_vehicle" kind="vehicle">
+    <alias template="volvo-connected" selection="review" transport="none" upstreamFile="templates/definition/vehicle/volvo-connected.yaml"/>
+    <alias template="volvo2mqtt" selection="review" transport="none" upstreamFile="templates/definition/vehicle/volvo2mqtt.yaml"/>
+  </profile>
+  <profile id="vw_group_connect" kind="vehicle">
+    <alias template="audi" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/audi.yaml"/>
+    <alias template="connected-cars" selection="review" transport="none" upstreamFile="templates/definition/vehicle/connected-cars.yaml"/>
+    <alias template="myskoda" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/myskoda.yaml"/>
+    <alias template="porsche" selection="review" transport="none" upstreamFile="templates/definition/vehicle/porsche.yaml"/>
+    <alias template="seat" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/seat.yaml"/>
+    <alias template="seat-cupra" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/seat-cupra.yaml"/>
+    <alias template="skoda" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/skoda.yaml"/>
+    <alias template="vw" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/vw.yaml"/>
+  </profile>
+  <profile id="wallbox_cloud" kind="wallbox">
+    <alias template="ocpp-wallbox" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-wallbox.yaml"/>
+    <alias template="ocpp-wallbox-fw5" selection="review" transport="none" upstreamFile="templates/definition/charger/ocpp-wallbox-fw5.yaml"/>
+  </profile>
+  <profile id="wallbox_only" kind="vehicle">
+    <alias template="offline" selection="auto" transport="none" upstreamFile="templates/definition/vehicle/offline.yaml"/>
+  </profile>
+  <profile id="wattpilot" kind="wallbox">
+    <alias template="fronius-wattpilot" selection="review" transport="none" upstreamFile="templates/definition/charger/fronius-wattpilot.yaml"/>
+  </profile>
+  <profile id="zaptec" kind="wallbox">
+    <alias template="zaptec" selection="auto" transport="none" upstreamFile="templates/definition/charger/zaptec.yaml"/>
+  </profile>
+  <profile id="zendure_solarflow_battery" kind="battery">
+    <alias template="zendure-hyper" selection="review" transport="none" upstreamFile="templates/definition/meter/zendure-hyper.yaml"/>
+    <alias template="zendure-solarflow-battery" selection="review" transport="none" upstreamFile="templates/definition/meter/zendure-solarflow-battery.yaml"/>
+    <alias template="zendure-solarflow-pro" selection="review" transport="none" upstreamFile="templates/definition/meter/zendure-solarflow-pro.yaml"/>
+  </profile>
+  <review category="charger" template="askoheat" reason="thermal_or_heater"/>
+  <review category="charger" template="demo-heatpump" reason="thermal_or_heater"/>
+  <review category="charger" template="ego-smartheater" reason="thermal_or_heater"/>
+  <review category="charger" template="emsesp" reason="thermal_or_heater"/>
+  <review category="charger" template="glen-dimplex" reason="thermal_or_heater"/>
+  <review category="charger" template="mypv-ac-elwa-2" reason="thermal_or_heater"/>
+  <review category="charger" template="mypv-ac-elwa-e" reason="thermal_or_heater"/>
+  <review category="charger" template="mypv-ac-thor" reason="thermal_or_heater"/>
+  <review category="charger" template="mypv-hea-35" reason="thermal_or_heater"/>
+  <review category="charger" template="mypv-hea-90" reason="thermal_or_heater"/>
+</importProfiles>

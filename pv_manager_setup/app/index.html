@@ -507,13 +507,26 @@ async function previewConfigurationImport(){
       const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=Boolean(device.profile);check.dataset.importCheck=String(index);
       label.append(check,document.createTextNode(' '+device.name+' · '+device.kind+' · '+device.template));section.append(label);
       const select=document.createElement('select');select.dataset.importProfile=String(index);select.append(new Option('— Profil manuell wählen —',''));
-      for(const profile of catalog.filter(p=>p.kind===device.kind))select.append(new Option(profile.display_name,profile.profile_id));
+      const suggested=new Set(device.profile_candidates||[]);
+      const profiles=catalog.filter(p=>p.kind===device.kind).sort((a,b)=>Number(suggested.has(b.profile_id))-Number(suggested.has(a.profile_id)));
+      for(const profile of profiles)select.append(new Option((suggested.has(profile.profile_id)?'Vorschlag · ':'')+profile.display_name,profile.profile_id));
       select.value=device.profile||'';section.append(select);
+      const hint=line(section,'');
+      const explain=()=>{
+        const p=profiles.find(p=>p.profile_id===select.value);
+        if(!p){hint.textContent=suggested.size?'Mehrdeutige oder prüfpflichtige Zuordnung. Profil bestätigen.':'Kein geprüfter XML-Alias. Profil manuell wählen.';return}
+        const b=p.backend||{},inst=p.installation||{};
+        const preferred=b.type==='modbus_manager'&&(b.preferred===true||String(b.preferred).toLowerCase()==='true');
+        const domain=(preferred?b.domain||'modbus_manager':inst.domain)||'manuelle Entity-Zuordnung';
+        const method=preferred?'Modbus Manager (vorhanden oder nachinstallieren)':({hacs:'Community-Integration (Installation nach Bestätigung)',core:'Home-Assistant-Integration (einrichten)',existing:'Vorhandene Schnittstelle erforderlich; ggf. manuell installieren',manual:'Manuelle Einrichtung erforderlich',addon:'App / Add-on einrichten'}[inst.method]||'Manuell prüfen');
+        hint.textContent='Schnittstelle: '+domain+' · '+method+(device.connection&&select.value!==device.connection_profile?' · Verbindungsdaten müssen neu bestätigt werden.':'');
+      };
+      select.addEventListener('change',explain);explain();
       const facts={...device.facts,...(device.connection||{})};line(section,Object.entries(facts).map(([k,v])=>k+': '+v).join(' · ')||'Keine Verbindungsdaten');
       if(device.battery_limits_suggestion)line(section,'SoC-Grenzen aus evcc nur als Vorschlag; im Geräteassistenten prüfen.');
       target.append(section);
     }
-    for(const meter of result.review||[])line(target,'Zähler prüfen: '+meter.name+' · '+meter.usage+' · '+meter.template+' · '+Object.entries({...meter.facts,...meter.connection}).map(([k,v])=>k+': '+v).join(' · '));
+    for(const meter of result.review||[])line(target,'Gerät prüfen: '+meter.name+' · '+meter.usage+' · '+meter.template+' · '+Object.entries({...meter.facts,...meter.connection}).map(([k,v])=>k+': '+v).join(' · ')+(meter.profile_candidates?.length?' · Profile: '+meter.profile_candidates.map(id=>catalog.find(p=>p.profile_id===id)?.display_name||id).join(', '):''));
     $('applyImportButton').hidden=!result.devices.length||isExistingPlant();
     $('importMessage').textContent=isExistingPlant()?'Bei bestehender PV-Manager-Anlage ist nur die Vorschau freigegeben.':'Vorschau bereit. Prüfe jedes Profil und wähle die Geräte aus.';
   }catch(error){$('importMessage').textContent=error.message}
@@ -535,9 +548,9 @@ function applyConfigurationImport(){
     const duplicate=existing.find(e=>e.id===d.id||(e.kind===d.kind&&e.profile===d.profile&&(e.name===d.name||(d.kind!=='vehicle'&&d.connection?.host&&e.connection?.host===d.connection.host&&Number(e.connection?.port||502)===Number(d.connection.port)&&Number(e.connection?.unit||1)===Number(d.connection.unit)))));
     if(duplicate){if(d.kind==='wallbox')resolvedWallboxes.set(d.id,duplicate.id);skipped++;continue}
     const settings={id:d.id};
-    if(d.connection)settings.connection=d.connection;
+    if(d.connection&&d.profile===d.connection_profile)settings.connection=d.connection;
     if(d.kind==='vehicle'&&d.wallbox_id&&resolvedWallboxes.has(d.wallbox_id))settings.wallbox_id=resolvedWallboxes.get(d.wallbox_id);
-    addRow(d.kind,d.profile,d.name,settings);existing.push(d);if(d.kind==='wallbox')resolvedWallboxes.set(d.id,d.id);added++;
+    addRow(d.kind,d.profile,d.name,settings);existing.push({...d,connection:settings.connection});if(d.kind==='wallbox')resolvedWallboxes.set(d.id,d.id);added++;
     if(d.kind==='battery')$('skip_batteries').checked=false;
     if(d.kind==='inverter')$('skip_inverters').checked=false;
   }

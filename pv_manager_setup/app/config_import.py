@@ -10,21 +10,12 @@ import re
 import sqlite3
 
 import yaml
+from profile_aliases import ImportProfiles
 
 MAX_YAML = 1024 * 1024
 MAX_DB = 12 * 1024 * 1024
 MAX_REQUEST = 19 * 1024 * 1024
 KINDS = {"meters": "meter", "chargers": "wallbox", "vehicles": "vehicle", "loadpoints": "loadpoint"}
-METER_PROFILES = {
-    "huawei-sun2000": ("huawei_solar", "huawei_luna2000_battery"),
-    "huawei-sun2000-hybrid": ("huawei_solar", "huawei_luna2000_battery"),
-    "huawei-sun2000-inverter": ("huawei_solar", None),
-    "huawei-dongle-powersensor": ("huawei_solar", "huawei_luna2000_battery"),
-    "sungrow-hybrid": ("sungrow_sh", "sungrow_sbr_via_sh"),
-    "fronius": ("fronius", None),
-}
-WALLBOX_PROFILES = {"go-e": "go_echarger", "go-e-v3": "go_echarger", "keba": "keba", "openwb": "openwb"}
-VEHICLE_PROFILES = {"tesla": "tesla_fleet", "offline": "wallbox_only"}
 
 
 def _text(value, limit=120):
@@ -121,7 +112,7 @@ def _db_config(raw):
         conn.close()
 
 
-def _connection(item, template, kind):
+def _connection(item, known_modbus=False):
     host = _text(item.get("host"), 255)
     # No URLs, credentials, shell fragments or implicit serial-to-TCP conversion.
     if not host or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.:-]{0,254}", host):
@@ -131,7 +122,7 @@ def _connection(item, template, kind):
         return {}
     # Only import TCP details for explicitly Modbus devices. HTTP/cloud devices
     # keep their host as a review fact, not as a fabricated Modbus connection.
-    if not transport and template not in METER_PROFILES:
+    if not transport and not known_modbus:
         return {}
     port = _number(item.get("port", 502), 1, 65535, True)
     unit = _number(item.get("id", 1), 1, 247, True)
@@ -145,6 +136,7 @@ def _ref(kind, name):
 
 
 def _evcc(files, profiles):
+    catalog = ImportProfiles()
     documents = []
     if files.get("yaml"):
         documents.append(_yaml_config(_decode(files["yaml"], MAX_YAML)))
@@ -192,11 +184,18 @@ def _evcc(files, profiles):
             usages = usage_by_ref.get(name, set()) | ({_text(item.get("usage")).lower()} if item.get("usage") else set())
             title = _text(item.get("title")) or name
             kind = KINDS[group]
-            connection = _connection(item, template, kind)
+            source_kinds = ('inverter', 'battery') if kind == 'meter' else (catalog.charger_kinds(template) or ('wallbox',)) if kind == 'wallbox' else ('vehicle',)
+            connection = _connection(item, catalog.source_modbus(template, source_kinds))
             facts = {}
             host = _text(item.get("host"), 255)
             if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.:-]{0,254}", host):
                 facts["host"] = host
+            for field, low, high in (("port", 1, 65535), ("id", 1, 247)):
+                value = _number(item.get(field), low, high, True)
+                if value is not None:
+                    facts[field] = value
+            if _text(item.get("modbus")).lower() in {"tcpip", "rs485", "rs485tcpip", "udp"}:
+                facts["modbus"] = _text(item.get("modbus")).lower()
             for key, low, high in (("capacity", 0.1, 10000), ("minsoc", 0, 100), ("maxsoc", 0, 100), ("maxchargepower", 0, 1000000), ("maxdischargepower", 0, 1000000), ("maxacpower", 0, 1000000), ("mincurrent", 0, 1000), ("maxcurrent", 0, 1000), ("phases", 0, 3)):
                 value = _number(item.get(key), low, high)
                 if value is not None:
@@ -204,22 +203,35 @@ def _evcc(files, profiles):
             if item.get("device") or _text(item.get("modbus")).lower() == "rs485tcpip":
                 warnings.append(f"Serielle Verbindung bei {title} bitte manuell konfigurieren; kein TCP-Ersatz.")
             if kind == "meter":
-                inv, bat = METER_PROFILES.get(template, (None, None))
                 choices = []
                 if "pv" in usages:
-                    choices.append(("inverter", inv))
+                    choices.append("inverter")
                 if "battery" in usages:
-                    choices.append(("battery", bat))
+                    choices.append("battery")
                 if "grid" in usages or not choices:
-                    review.append({"name": title, "template": template, "usage": ", ".join(sorted(usages)) or "unbekannt", "facts": facts, "connection": connection})
+                    review.append({"name": title, "template": template, "usage": ", ".join(sorted(usages)) or "unbekannt", "facts": facts, "connection": connection,
+                                   "profile_candidates": sorted({p for k in ("inverter", "battery") for p in catalog.resolve(template, k, profiles).candidates})})
+            elif kind == "wallbox":
+                if catalog.requires_review("charger", template):
+                    review.append({"name": title, "template": template, "usage": "Heizgerät / manuell prüfen", "facts": facts, "connection": connection})
+                    continue
+                choices = list(source_kinds)
+                if len(choices) > 1:
+                    review.append({"name": title, "template": template, "usage": "Geräteart manuell prüfen", "facts": facts, "connection": connection,
+                                   "profile_candidates": sorted({p for k in choices for p in catalog.resolve(template, k, profiles).candidates})})
+                    continue
             else:
-                choices = [(kind, (WALLBOX_PROFILES if kind == "wallbox" else VEHICLE_PROFILES).get(template))]
-            for target_kind, suggested in choices:
-                profile = suggested if profiles.get(suggested) == target_kind else ""
+                choices = [kind]
+            for target_kind in choices:
+                match = catalog.resolve(template, target_kind, profiles)
+                profile = match.profile
                 device = {"id": _ref(target_kind, name), "kind": target_kind, "name": title, "source_ref": name,
-                          "template": template, "profile": profile, "facts": facts}
-                if connection:
+                          "template": template, "profile": profile, "facts": facts,
+                          "profile_candidates": list(match.candidates),
+                          "profile_match": "exact" if profile else "review" if match.candidates else "unmapped"}
+                if connection and profile and match.transport == "modbus":
                     device["connection"] = connection
+                    device["connection_profile"] = profile
                 if not profile:
                     warnings.append(f"Geräteprofil manuell wählen: {title} ({target_kind}).")
                 if target_kind == "battery":
@@ -248,7 +260,7 @@ def _evcc(files, profiles):
             warnings.append("Fahrzeug mehreren Ladepunkten zugeordnet; bitte manuell verknüpfen.")
     if not devices:
         warnings.append("Keine übernehmbaren PV-, Batterie-, Wallbox- oder Fahrzeuggeräte gefunden. Grid-/unbekannte Zähler unten prüfen.")
-    return {"source": "evcc", "devices": devices, "review": review, "warnings": list(dict.fromkeys(warnings))}
+    return {"source": "evcc", "upstream_tree": catalog.upstream_tree, "devices": devices, "review": review, "warnings": list(dict.fromkeys(warnings))}
 
 
 ADAPTERS = {"evcc": _evcc}

@@ -1,5 +1,5 @@
 name: "PV Manager Setup Assistant"
-version: "0.5.6.0"
+version: "0.5.6.1"
 slug: "pv_manager_setup"
 description: "Install and maintain PV Manager · PV Manager einrichten und verwalten"
 url: "https://github.com/floriseibold-create/pv-manager-apps"
