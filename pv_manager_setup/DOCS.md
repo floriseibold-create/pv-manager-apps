@@ -1,6 +1,6 @@
-# PV Manager Setup Assistant 0.5.6.0
+# PV Manager Setup Assistant 0.5.6.1
 
-Neu: [Bestehende evcc-Anlage importieren](IMPORT.md). Der Import ist eine Vorabfunktion für die Ersteinrichtung; er aktiviert keine Regelung. Das eingebettete Integrationspaket bleibt auf 0.5.5.1.
+Neu: [Bestehende evcc-Anlage importieren](IMPORT.md). Die Gerätezuordnung stammt aus XML-Profilerweiterungen; [evcc-Katalogabgleich](IMPORT_CATALOG.md). Der Import ist eine Vorabfunktion für die Ersteinrichtung; er aktiviert keine Regelung. Das eingebettete Integrationspaket bleibt auf 0.5.5.1.
 
 Seit 0.5.5.2 ist die direkte Installation von Huawei Solar korrigiert. Der eingebettete PV Manager bleibt auf 0.5.5.1; bestehende Anlagen benötigen deswegen kein Integrationsupdate. Bei Erstinstallation wird weiterhin das verifizierte Paket 0.5.5.1 installiert.
 
