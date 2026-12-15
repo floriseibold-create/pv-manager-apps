@@ -4,6 +4,79 @@
 
 [Zur Profilübersicht / Device profiles](geraeteprofile.md)
 
+## Schnellnavigation / Quick navigation
+
+Wähle das Profil anhand der tatsächlichen Geräteanbindung, nicht nur anhand der Marke. / Choose the profile based on the actual device connection, not just the brand.
+
+[Huawei LUNA2000 Speicher / battery](#huawei_luna2000_battery)
+
+| Wechselrichter / Inverter | HA-Domain | Pflichtrollen / Required roles |
+| --- | --- | --- |
+| [ABB / Power-One Aurora](#abb_aurora) | aurora_abb_powerone | `pv_power`, `real_load_power` |
+| [AlphaESS](#alphaess) | alphaess | `pv_power`, `real_load_power` |
+| [Anker SOLIX X1 · Wechselrichter (HA-Sensoren)](#anker_x1) | — | `pv_power` |
+| [APsystems ECU](#apsystems) | apsystems | `pv_power`, `real_load_power` |
+| [Autarco](#autarco) | autarco | `pv_power`, `real_load_power` |
+| [Deye / Sunsynk / Sofar / KSTAR](#deye_sunsynk_sofar_kstar) | solarman | `pv_power`, `real_load_power` |
+| [E3/DC](#e3dc) | e3dc | `pv_power`, `real_load_power` |
+| [EcoFlow PowerStream / PowerOcean](#ecoflow) | ecoflow | `pv_power`, `real_load_power` |
+| [Enphase Envoy](#enphase_envoy) | enphase_envoy | `pv_power`, `real_load_power` |
+| [Envertech EVT800](#envertech_evt800) | envertech_evt800 | `pv_power`, `real_load_power` |
+| [FENECON FEMS](#fenecon_fems) | fems | `pv_power`, `real_load_power` |
+| [FoxESS Modbus](#foxess) | foxess_modbus | `pv_power`, `real_load_power` |
+| [Fronius](#fronius) | fronius | `pv_power`, `real_load_power` |
+| [Fronius Verto Plus](#fronius_verto) | fronius | `pv_power` |
+| [Generisch – Home-Assistant-Leistungssensoren](#generic_ha_inverter) | — | `pv_power`, `real_load_power` |
+| [GivEnergy Local](#givenergy) | givenergy_local | `pv_power`, `real_load_power` |
+| [GoodWe](#goodwe) | goodwe | `pv_power`, `real_load_power` |
+| [GoodWe ESA · Wechselrichter (HA-Sensoren)](#goodwe_esa) | — | `pv_power` |
+| [Growatt](#growatt) | growatt_server | `pv_power`, `real_load_power` |
+| [Hoymiles HiFlow HMS-WB (Bluetooth)](#hoymiles_hiflow) | hiflow_ble | `pv_power` |
+| [Huawei Solar](#huawei_solar) | huawei_solar | `pv_power`, `real_load_power` |
+| [Hypontech](#hypontech) | hypontech | `pv_power`, `real_load_power` |
+| [IMEON](#imeon) | imeon_inverter | `pv_power`, `real_load_power` |
+| [Indevolt](#indevolt) | indevolt | `pv_power`, `real_load_power` |
+| [Kostal Plenticore](#kostal_plenticore) | kostal_plenticore | `pv_power`, `real_load_power` |
+| [LuxPower](#luxpower) | luxpower | `pv_power`, `real_load_power` |
+| [Midea Hiconics HEC2 · Wechselrichter (HA-Sensoren)](#midea_hec2) | — | `pv_power` |
+| [OpenDTU](#opendtu) | opendtu | `pv_power`, `real_load_power` |
+| [PVOutput](#pvoutput) | pvoutput | `pv_power`, `real_load_power` |
+| [RCT Power](#rct_power) | rct_power | `pv_power`, `real_load_power` |
+| [SAJ](#saj) | saj | `pv_power`, `real_load_power` |
+| [SENEC.Home V2/V3](#senec) | senec | `pv_power`, `real_load_power` |
+| [Sigenergy](#sigenergy) | sigenergy | `pv_power`, `real_load_power` |
+| [SMA](#sma) | sma | `pv_power`, `real_load_power` |
+| [SolarEdge Cloud](#solaredge) | solaredge | `pv_power`, `real_load_power` |
+| [SolarEdge Local](#solaredge_local) | solaredge_local | `pv_power`, `real_load_power` |
+| [SolarEdge Modbus Multi](#solaredge_modbus_multi) | solaredge_modbus_multi | `pv_power`, `real_load_power` |
+| [SolarEdge Nexis · Wechselrichter (HA-Sensoren)](#solaredge_nexis) | — | `pv_power` |
+| [Solar-Log](#solarlog) | solarlog | `pv_power`, `real_load_power` |
+| [Solarman (generisch)](#solarman) | solarman | `pv_power`, `real_load_power` |
+| [SolaX](#solax) | solax | `pv_power`, `real_load_power` |
+| [SolaX Modbus](#solax_modbus) | solax_modbus | `pv_power`, `real_load_power` |
+| [Solis](#solis) | solis | `pv_power`, `real_load_power` |
+| [sonnenBatterie](#sonnen) | sonnenbatterie | `pv_power`, `real_load_power` |
+| [Sungrow SG-CX / CX-P2 · Stringwechselrichter](#sungrow_sg_cx) | — | `pv_power` |
+| [Sungrow SH Wechselrichter](#sungrow_sh) | sungrow | `pv_power`, `real_load_power` |
+| [Tesla Powerwall](#tesla_powerwall) | powerwall | `pv_power`, `real_load_power` |
+| [Victron GX](#victron_gx) | modbus | `pv_power`, `real_load_power` |
+| [Zeversolar](#zeversolar) | zeversolar | `pv_power`, `real_load_power` |
+
+## Prüfen vor Freigabe / Checks before enabling control
+
+| Prüfung / Check | Erwartung / Expected result |
+| --- | --- |
+| Geräteidentität / Device identity | Modell, Firmware und HA-Gerät stimmen überein / Model, firmware and HA device match |
+| Aktualität / Freshness | Leistung reagiert auf reale Änderungen; unavailable bleibt unbekannt / Power responds to real changes; unavailable stays unknown |
+| Einheiten / Units | W und kW bzw. Wh und kWh nicht verwechseln / Do not confuse W and kW or Wh and kWh |
+| Netz / Grid | Bezug und Einspeisung anhand eines realen Lastwechsels prüfen / Verify import and export with a real load change |
+| Mehrere WR / Multiple inverters | Einzel-PV-Leistungen summieren, Standort-Gesamtwerte nur einmal erfassen / Sum individual PV outputs, count site totals only once |
+| Steuerung / Control | Erst dokumentierte Schreibfähigkeit, Grenzen und Rücklesung bestätigen; konkurrierende Regler vermeiden / Confirm documented write support, limits and readback first; avoid competing controllers |
+
+Bei nicht erfüllter Prüfung Automatik nicht freigeben. Siehe [Inbetriebnahme](inbetriebnahme.md) und [Fehlerhilfe](fehlerhilfe.md). / Do not enable automation if a check fails. See [commissioning](inbetriebnahme.md) and [troubleshooting](fehlerhilfe.md).
+
+Die Pflichtrollen stammen aus dem ausgelieferten [Profilkatalog](geraeteprofile.md), nicht aus einer Hardwareabnahme. / Required roles come from the shipped profile catalog, not hardware acceptance testing.
+
 ## generic-setup
 
 1. Prüfe Modell, Firmware und bereits vorhandene Home-Assistant-Geräte. Verwende eine funktionierende Anbindung weiter.
@@ -32,6 +105,10 @@
 
 ## huawei_luna2000_battery
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `battery_soc`.
+
+SoC-Semantik und verfügbare Lade-/Entladeleistung separat bestätigen. / Confirm SoC semantics and available charge/discharge power separately.
+
 **Huawei LUNA2000** · Profil / profile `huawei_luna2000_battery` · Integrationsdomain / integration domain: huawei_solar
 
 
@@ -48,6 +125,10 @@
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## abb_aurora
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **ABB / Power-One Aurora** · Profil / profile `abb_aurora` · Integrationsdomain / integration domain: aurora_abb_powerone
 
@@ -67,6 +148,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## alphaess
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **AlphaESS** · Profil / profile `alphaess` · Integrationsdomain / integration domain: alphaess
 
@@ -89,6 +174,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## anker_x1
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **Anker SOLIX X1 · Wechselrichter (HA-Sensoren)** · Profil / profile `anker_x1` · Integrationsdomain / integration domain: —
 
 
@@ -107,6 +196,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## apsystems
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **APsystems ECU** · Profil / profile `apsystems` · Integrationsdomain / integration domain: apsystems
 
@@ -127,6 +220,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## autarco
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Autarco** · Profil / profile `autarco` · Integrationsdomain / integration domain: autarco
 
 
@@ -145,6 +242,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## deye_sunsynk_sofar_kstar
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Deye / Sunsynk / Sofar / KSTAR** · Profil / profile `deye_sunsynk_sofar_kstar` · Integrationsdomain / integration domain: solarman
 
@@ -167,6 +268,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## e3dc
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **E3/DC** · Profil / profile `e3dc` · Integrationsdomain / integration domain: e3dc
 
 
@@ -188,6 +293,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## ecoflow
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **EcoFlow PowerStream / PowerOcean** · Profil / profile `ecoflow` · Integrationsdomain / integration domain: ecoflow
 
 
@@ -206,6 +315,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## enphase_envoy
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Enphase Envoy** · Profil / profile `enphase_envoy` · Integrationsdomain / integration domain: enphase_envoy
 
@@ -226,6 +339,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## envertech_evt800
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Envertech EVT800** · Profil / profile `envertech_evt800` · Integrationsdomain / integration domain: envertech_evt800
 
 
@@ -244,6 +361,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## fenecon_fems
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **FENECON FEMS** · Profil / profile `fenecon_fems` · Integrationsdomain / integration domain: fems
 
@@ -266,6 +387,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## foxess
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **FoxESS Modbus** · Profil / profile `foxess` · Integrationsdomain / integration domain: foxess_modbus
 
 
@@ -284,6 +409,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## fronius
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Fronius** · Profil / profile `fronius` · Integrationsdomain / integration domain: fronius
 
@@ -314,6 +443,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## fronius_verto
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **Fronius Verto Plus** · Profil / profile `fronius_verto` · Integrationsdomain / integration domain: fronius
 
 
@@ -331,6 +464,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## generic_ha_inverter
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Generisch – Home-Assistant-Leistungssensoren** · Profil / profile `generic_ha_inverter` · Integrationsdomain / integration domain: —
 
 
@@ -347,6 +484,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## givenergy
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **GivEnergy Local** · Profil / profile `givenergy` · Integrationsdomain / integration domain: givenergy_local
 
@@ -367,6 +508,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## goodwe
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **GoodWe** · Profil / profile `goodwe` · Integrationsdomain / integration domain: goodwe
 
 
@@ -386,6 +531,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## goodwe_esa
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **GoodWe ESA · Wechselrichter (HA-Sensoren)** · Profil / profile `goodwe_esa` · Integrationsdomain / integration domain: —
 
 
@@ -404,6 +553,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## growatt
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Growatt** · Profil / profile `growatt` · Integrationsdomain / integration domain: growatt_server
 
@@ -434,6 +587,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## hoymiles_hiflow
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **Hoymiles HiFlow HMS-WB (Bluetooth)** · Profil / profile `hoymiles_hiflow` · Integrationsdomain / integration domain: hiflow_ble
 
 
@@ -452,6 +609,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## huawei_solar
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Huawei Solar** · Profil / profile `huawei_solar` · Integrationsdomain / integration domain: huawei_solar
 
@@ -474,6 +635,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## hypontech
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Hypontech** · Profil / profile `hypontech` · Integrationsdomain / integration domain: hypontech
 
 
@@ -493,6 +658,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## imeon
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **IMEON** · Profil / profile `imeon` · Integrationsdomain / integration domain: imeon_inverter
 
 
@@ -511,6 +680,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## indevolt
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Indevolt** · Profil / profile `indevolt` · Integrationsdomain / integration domain: indevolt
 
@@ -533,6 +706,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## kostal_plenticore
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Kostal Plenticore** · Profil / profile `kostal_plenticore` · Integrationsdomain / integration domain: kostal_plenticore
 
 
@@ -554,6 +731,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## luxpower
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **LuxPower** · Profil / profile `luxpower` · Integrationsdomain / integration domain: luxpower
 
 
@@ -573,6 +754,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## midea_hec2
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **Midea Hiconics HEC2 · Wechselrichter (HA-Sensoren)** · Profil / profile `midea_hec2` · Integrationsdomain / integration domain: —
 
 
@@ -589,6 +774,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## opendtu
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **OpenDTU** · Profil / profile `opendtu` · Integrationsdomain / integration domain: opendtu
 
@@ -611,6 +800,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## pvoutput
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **PVOutput** · Profil / profile `pvoutput` · Integrationsdomain / integration domain: pvoutput
 
 
@@ -629,6 +822,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## rct_power
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **RCT Power** · Profil / profile `rct_power` · Integrationsdomain / integration domain: rct_power
 
@@ -649,6 +846,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## saj
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **SAJ** · Profil / profile `saj` · Integrationsdomain / integration domain: saj
 
 
@@ -667,6 +868,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## senec
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **SENEC.Home V2/V3** · Profil / profile `senec` · Integrationsdomain / integration domain: senec
 
@@ -687,6 +892,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## sigenergy
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Sigenergy** · Profil / profile `sigenergy` · Integrationsdomain / integration domain: sigenergy
 
 
@@ -705,6 +914,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## sma
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **SMA** · Profil / profile `sma` · Integrationsdomain / integration domain: sma
 
@@ -733,6 +946,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solaredge
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **SolarEdge Cloud** · Profil / profile `solaredge` · Integrationsdomain / integration domain: solaredge
 
 
@@ -751,6 +968,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solaredge_local
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **SolarEdge Local** · Profil / profile `solaredge_local` · Integrationsdomain / integration domain: solaredge_local
 
@@ -773,6 +994,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solaredge_modbus_multi
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **SolarEdge Modbus Multi** · Profil / profile `solaredge_modbus_multi` · Integrationsdomain / integration domain: solaredge_modbus_multi
 
 
@@ -794,6 +1019,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solaredge_nexis
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **SolarEdge Nexis · Wechselrichter (HA-Sensoren)** · Profil / profile `solaredge_nexis` · Integrationsdomain / integration domain: —
 
 
@@ -812,6 +1041,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solarlog
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Solar-Log** · Profil / profile `solarlog` · Integrationsdomain / integration domain: solarlog
 
@@ -832,6 +1065,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solarman
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Solarman (generisch)** · Profil / profile `solarman` · Integrationsdomain / integration domain: solarman
 
 
@@ -851,6 +1088,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solax
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **SolaX** · Profil / profile `solax` · Integrationsdomain / integration domain: solax
 
 
@@ -869,6 +1110,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solax_modbus
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **SolaX Modbus** · Profil / profile `solax_modbus` · Integrationsdomain / integration domain: solax_modbus
 
@@ -901,6 +1146,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## solis
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Solis** · Profil / profile `solis` · Integrationsdomain / integration domain: solis
 
 
@@ -919,6 +1168,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## sonnen
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **sonnenBatterie** · Profil / profile `sonnen` · Integrationsdomain / integration domain: sonnenbatterie
 
@@ -939,6 +1192,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## sungrow_sg_cx
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`.
+
+Bei einem zusätzlichen Wechselrichter nur dessen eigene PV-Leistung zuordnen; der Standort benötigt weiterhin eine gültige Haus-/Netzbilanz. / For an additional inverter map its own PV output only; the site still needs a valid household/grid balance.
+
 **Sungrow SG-CX / CX-P2 · Stringwechselrichter** · Profil / profile `sungrow_sg_cx` · Integrationsdomain / integration domain: —
 
 
@@ -957,6 +1214,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## sungrow_sh
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Sungrow SH Wechselrichter** · Profil / profile `sungrow_sh` · Integrationsdomain / integration domain: sungrow
 
@@ -993,6 +1254,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## tesla_powerwall
 
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
+
 **Tesla Powerwall** · Profil / profile `tesla_powerwall` · Integrationsdomain / integration domain: powerwall
 
 
@@ -1011,6 +1276,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## victron_gx
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Victron GX** · Profil / profile `victron_gx` · Integrationsdomain / integration domain: modbus
 
@@ -1032,6 +1301,10 @@ Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 Nach erfolgreicher Anbindung: [Anlage in Betrieb nehmen](inbetriebnahme.md).
 
 ## zeversolar
+
+**PV-Manager-Pflichtrollen / Required profile roles:** `pv_power`, `real_load_power`.
+
+Hauslast muss aus einer passenden, aktuellen Messquelle stammen; fehlende Werte nicht als 0 W behandeln. / Household load must come from an appropriate, current measurement source; do not treat missing values as 0 W.
 
 **Zeversolar** · Profil / profile `zeversolar` · Integrationsdomain / integration domain: zeversolar
 
