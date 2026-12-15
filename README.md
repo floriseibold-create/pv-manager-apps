@@ -1,6 +1,8 @@
 # PV Manager für Home Assistant OS
 
-Setup Assistant 0.5.5.2 · PV Manager 0.5.5.1 · Vorabversion.
+Setup Assistant 0.5.6.0 · PV Manager 0.5.5.1 · Vorabversion.
+
+**0.5.6.0:** Erster lokaler Konfigurationsimport für evcc (YAML und SQLite-Backup). Geräte und Modbus-TCP-Verbindungen in einen überprüfbaren Setup-Entwurf übernehmen. [Importanleitung](pv_manager_setup/IMPORT.md).
 
 **0.5.5.2:** Korrigiert die direkte Installation von Huawei Solar (SUN2000 und LUNA2000). Die bestehende PV-Manager-Integration bleibt unverändert.
 
