@@ -98,12 +98,13 @@ def _db_config(raw):
         if not {"id", "class", "type", "value"} <= cols:
             raise ValueError("Älteres evcc-Datenbankschema: bitte evcc aktualisieren oder YAML verwenden.")
         title = "title" if "title" in cols else "NULL"
-        rows = conn.execute(f"SELECT id, class, type, value, {title} FROM configs WHERE class IN (1,2,3,5) ORDER BY id LIMIT 513").fetchall()
+        disabled = "disable" if "disable" in cols else "0"
+        rows = conn.execute(f"SELECT id, class, type, value, {title}, {disabled} FROM configs WHERE class IN (1,2,3,5) ORDER BY id LIMIT 513").fetchall()
         if len(rows) > 512:
             raise ValueError("Zu viele Geräte in der evcc-Datenbank.")
         out = {k: [] for k in KINDS}
         classes = {1: "chargers", 2: "meters", 3: "vehicles", 5: "loadpoints"}
-        for ident, cls, typ, value, title in rows:
+        for ident, cls, typ, value, title, disabled in rows:
             if not isinstance(ident, int) or not isinstance(value, str) or len(value) > MAX_YAML:
                 raise ValueError("Nicht unterstützter evcc-Gerätedatensatz.")
             try:
@@ -112,7 +113,7 @@ def _db_config(raw):
                 raise ValueError("Ungültiger evcc-Gerätedatensatz.") from None
             if not isinstance(item, dict):
                 raise ValueError("Ungültiger evcc-Gerätedatensatz.")
-            out[classes[cls]].append({**item, "type": typ, "name": f"db:{ident}", "title": title or item.get("title")})
+            out[classes[cls]].append({**item, "type": typ, "name": f"db:{ident}", "title": title or item.get("title"), "deviceDisable": bool(disabled) or item.get("deviceDisable", False)})
         return out
     except sqlite3.Error:
         raise ValueError("evcc-Datenbank nicht lesbar oder Schema nicht unterstützt.") from None
@@ -155,7 +156,7 @@ def _evcc(files, profiles):
     usage_by_ref = {}
     warnings = ["evcc vor einer aktiven Regelung bzw. bei exklusivem Modbus-Zugriff stoppen. Der Import verändert evcc nicht.",
                 "Profile und Gerätezuordnung prüfen; Zugangsdaten werden nicht übernommen.",
-                "Netzsensoren, Ladegrenzen und Tarife sind zunächst Prüfinformationen. Keine fremden Steuerbefehle werden übernommen."]
+                "Netzsensoren und Ladegrenzen sind zunächst Prüfinformationen. Tarife werden noch nicht übernommen. Keine fremden Steuerbefehle werden übernommen."]
     for doc in documents:
         site = doc.get("site")
         meters = site.get("meters", {}) if isinstance(site, dict) else {}
@@ -175,6 +176,9 @@ def _evcc(files, profiles):
                 if not isinstance(row, dict):
                     raise ValueError("Nicht unterstützter evcc-Geräteeintrag.")
                 name = _text(row.get("name")) or f"{group}-{index+1}"
+                if row.get("deviceDisable") is True or row.get("disable") is True:
+                    warnings.append(f"Deaktiviertes Gerät ausgelassen: {name}.")
+                    continue
                 if name in entries[group]:
                     warnings.append("Mehrfacher Gerätename erkannt; erste Definition beibehalten, bitte abgleichen.")
                     continue
