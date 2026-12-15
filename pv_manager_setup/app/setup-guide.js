@@ -593,6 +593,216 @@ function renderCandidates() {
   $('uncertainCandidates').replaceChildren(...uncertain);
 }
 
+// Setup guidance is advisory only: it never changes device settings or credentials.
+const inverterGuideData = {
+  "ids": [
+    "huawei_luna2000_battery",
+    "abb_aurora",
+    "alphaess",
+    "anker_x1",
+    "apsystems",
+    "autarco",
+    "deye_sunsynk_sofar_kstar",
+    "e3dc",
+    "ecoflow",
+    "enphase_envoy",
+    "envertech_evt800",
+    "fenecon_fems",
+    "foxess",
+    "fronius",
+    "fronius_verto",
+    "generic_ha_inverter",
+    "givenergy",
+    "goodwe",
+    "goodwe_esa",
+    "growatt",
+    "hoymiles_hiflow",
+    "huawei_solar",
+    "hypontech",
+    "imeon",
+    "indevolt",
+    "kostal_plenticore",
+    "luxpower",
+    "midea_hec2",
+    "opendtu",
+    "pvoutput",
+    "rct_power",
+    "saj",
+    "senec",
+    "sigenergy",
+    "sma",
+    "solaredge",
+    "solaredge_local",
+    "solaredge_modbus_multi",
+    "solaredge_nexis",
+    "solarlog",
+    "solarman",
+    "solax",
+    "solax_modbus",
+    "solis",
+    "sonnen",
+    "sungrow_sg_cx",
+    "sungrow_sh",
+    "tesla_powerwall",
+    "victron_gx",
+    "zeversolar"
+  ],
+  "special": {
+    "huawei_solar": {
+      "de": [
+        "Öffne FusionSolar → Geräte-Inbetriebnahme und melde dich mit deinem autorisierten Installateurkonto an.",
+        "Aktiviere die für dein Modell dokumentierte Modbus-TCP-Schnittstelle (bei RTU stattdessen den dokumentierten seriellen Anschluss). Beschränke den Zugriff, soweit möglich, auf Home Assistant im lokalen Netz.",
+        "Wähle im Huawei-Solar-Einrichtungsdialog die tatsächliche Verbindungsart; gib Host, Port und Geräteadresse entsprechend der eigenen Anlage ein. Aktiviere erweiterte Berechtigungen nur, wenn die Batteriesteuerung benötigt wird."
+      ],
+      "en": [
+        "Open FusionSolar → Device commissioning and sign in with your authorised installer account.",
+        "Enable the Modbus TCP interface documented for your model (or use the documented serial connection for RTU). Where possible restrict access to Home Assistant on your local network.",
+        "In Huawei Solar select the actual connection type and enter the installation's host, port and device address. Enable elevated permissions only if battery control is required."
+      ],
+      "url": "https://github.com/wlcrs/huawei_solar",
+      "extra": "https://github.com/wlcrs/huawei_solar/wiki/connecting-to-the-inverter"
+    },
+    "huawei_luna2000_battery": {
+      "de": [
+        "Richte den zugehörigen SUN2000 über Huawei Solar ein. Verwende keine zweite Modbus-Verbindung für den Speicher.",
+        "Prüfe in Home Assistant, ob SoC und Batterieleistung verfügbar sind. Aktiviere erweiterte Berechtigungen in Huawei Solar nur bei gewünschter Steuerung; prüfe die tatsächlich verfügbaren Dienste."
+      ],
+      "en": [
+        "Set up the associated SUN2000 using Huawei Solar. Do not create a second Modbus connection for the battery.",
+        "Check battery state of charge and power in Home Assistant. Enable elevated permissions in Huawei Solar only if control is needed; check the available services."
+      ],
+      "url": "https://github.com/wlcrs/huawei_solar"
+    },
+    "fronius": {
+      "de": [
+        "Öffne die lokale Weboberfläche des Wechselrichters. Bei GEN24: Kommunikation → Solar API → Kommunikation über Solar API aktivieren.",
+        "Gib in der Fronius-Integration die lokale Adresse ein. Die Solar API liefert Messwerte; sie erlaubt keine aktive Regelung."
+      ],
+      "en": [
+        "Open the inverter’s local web interface. On GEN24: Communication → Solar API → enable communication via Solar API.",
+        "Enter the local address in the Fronius integration. Solar API provides measurements; it does not provide active control."
+      ],
+      "url": "https://www.home-assistant.io/integrations/fronius/",
+      "extra": "https://manuals.fronius.com/html/4204260312/en-US.html"
+    },
+    "fronius_verto": {
+      "de": [
+        "Öffne die lokale Weboberfläche des Verto. Unter Kommunikation → Solar API die Kommunikation über Solar API aktivieren, sofern dieser Integrationsweg genutzt wird.",
+        "Gib in der Fronius-Integration die lokale Adresse ein. Solar API liefert ausschließlich Messwerte."
+      ],
+      "en": [
+        "Open the Verto local web interface. Under Communication → Solar API enable communication via Solar API when using this integration path.",
+        "Enter the local address in the Fronius integration. Solar API is read-only."
+      ],
+      "url": "https://manuals.fronius.com/html/4204260531/en-US.html",
+      "extra": "https://www.home-assistant.io/integrations/fronius/"
+    },
+    "goodwe": {
+      "de": [
+        "Prüfe den lokalen Zugriff in SolarGo oder PvMaster. Ermittle die IP-Adresse des Wechselrichters bzw. Kommunikationsmoduls.",
+        "Falls die Verbindung scheitert: prüfe die Modbus-TCP-Option des Kommunikationsmoduls und die ARM-Firmware. Die HA-Integration unterstützt unter anderem Geräte mit UDP 8899.",
+        "Gib die lokale Adresse im GoodWe-Einrichtungsdialog ein. Verfügbare Sensoren hängen vom Modell ab; aus Messwerten folgt keine Schreibberechtigung."
+      ],
+      "en": [
+        "Check local access in SolarGo or PvMaster and identify the inverter or communications module IP address.",
+        "If connection fails, check the dongle's Modbus TCP setting and ARM firmware. The HA integration supports devices listening on UDP 8899, among others.",
+        "Enter the local address in the GoodWe setup dialog. Available sensors vary by model; readings do not imply write access."
+      ],
+      "url": "https://www.home-assistant.io/integrations/goodwe/"
+    },
+    "sma": {
+      "de": [
+        "Öffne die lokale Weboberfläche des SMA-Geräts und prüfe, ob dein Modell von der ausgewählten Integration unterstützt wird.",
+        "Bei der normalen SMA-Solar-Integration die lokale Adresse und das autorisierte Benutzerkonto verwenden. EnnexOS-Geräte sind dort nicht allgemein unterstützt."
+      ],
+      "en": [
+        "Open the local web interface and verify that the selected integration supports the SMA model.",
+        "For the standard SMA Solar integration use the local address and an authorised account. EnnexOS devices are not generally supported by this integration."
+      ],
+      "url": "https://www.home-assistant.io/integrations/sma/"
+    }
+  },
+  "base": {
+    "de": [
+      "Prüfe Modell, Firmware und bereits vorhandene Home-Assistant-Geräte. Verwende eine funktionierende Anbindung weiter.",
+      "Wenn das Gerät noch nicht angebunden ist, wähle im Setup Assistant „Installieren & einrichten“ und folge dem Dialog der ausgewählten Integration. Trage nur die dort benötigten, an der Anlage überprüften Angaben ein.",
+      "Kontrolliere danach in Home Assistant die Aktualität der PV-Leistung und gegebenenfalls Netzleistung, Speicherleistung und SoC. Steuerung erst nach bestätigter Unterstützung und sicherer Funktionsprüfung freigeben."
+    ],
+    "en": [
+      "Check model, firmware and existing Home Assistant devices. Reuse a working connection.",
+      "If the device is not connected yet, choose Install & configure in the Setup Assistant and follow the selected integration's dialog. Enter only the requested values verified for your installation.",
+      "In Home Assistant check that PV power and, where applicable, grid power, battery power and state of charge are current. Enable control only after confirming support and safe operation."
+    ]
+  },
+  "modbus": {
+    "de": [
+      "Öffne die für dein Modell dokumentierte lokale Geräteoberfläche und aktiviere ausschließlich die für die vorhandene Modbus-Manager-Vorlage erforderliche Schnittstelle.",
+      "Ermittle Host bzw. serielle Verbindung, Port und Geräteadresse aus der realen Anlage. Verwende nur eine bereits verfügbare, zum Modell passende Vorlage; keine Register oder Standardwerte raten.",
+      "Vermeide parallele Verbindungen, wenn das Gerät diese nicht unterstützt. Erst Messwerte prüfen, dann gegebenenfalls dokumentierte Steuerfunktionen."
+    ],
+    "en": [
+      "Open the documented local device interface for your model and enable only the interface required by the existing Modbus Manager template.",
+      "Obtain the actual host or serial connection, port and device address. Use only an existing template that matches the model; do not guess registers or defaults.",
+      "Avoid parallel connections if the device does not support them. Check readings before any documented control functions."
+    ]
+  },
+  "manual": {
+    "de": [
+      "Dieses Profil nutzt vorhandene Home-Assistant-Sensoren. Richte die passende externe Integration nach deren Dokumentation ein; das Profil selbst ist kein Gerätetreiber.",
+      "Öffne anschließend Einstellungen → Geräte & Dienste und kontrolliere die Entitäten. Im PV Manager „HA-Geräte neu einlesen“ wählen bzw. die Entitäten zuordnen."
+    ],
+    "en": [
+      "This profile uses existing Home Assistant sensors. Set up the appropriate external integration according to its documentation; the profile is not a device driver.",
+      "Then open Settings → Devices & services and check the entities. In PV Manager re-read the HA devices or assign the entities."
+    ]
+  }
+};
+const inverterGuideManual = 'https://github.com/floriseibold-create/pv-manager-apps/blob/main/handbuch/wechselrichter-einrichtung.md';
+function inverterSetupGuide(profile, useModbus) {
+  if (profile.kind !== 'inverter' && profile.profile_id !== 'huawei_luna2000_battery') return null;
+  const id = profile.profile_id;
+  const known = inverterGuideData.ids.includes(id);
+  const specific = !useModbus && Object.prototype.hasOwnProperty.call(inverterGuideData.special,id) ? inverterGuideData.special[id] : null;
+  const method = profile.installation?.method;
+  const isManual = !profile.installation?.domain || ['manual','existing'].includes(method);
+  const info = useModbus ? inverterGuideData.modbus : specific || (isManual ? inverterGuideData.manual : inverterGuideData.base);
+  const box = document.createElement('section');
+  box.className = 'connection';
+  box.setAttribute('data-pm-no-i18n','');
+  box.dataset.inverterSetupGuide = '';
+  for (const lang of ['de','en']) {
+    const area = document.createElement('div');
+    area.dataset.inverterGuideLang = lang;
+    area.hidden = lang !== (globalThis.PVManagerI18n?.preferred() === 'de' ? 'de' : 'en');
+    const heading = document.createElement('strong');
+    heading.textContent = lang === 'de' ? 'Vorbereitung am Gerät' : 'Prepare the device';
+    const notice = document.createElement('p');
+    notice.textContent = specific
+      ? (lang === 'de' ? 'Dokumentationsbasierte Hinweise; Modell und Firmware prüfen.' : 'Documentation-based guidance; verify model and firmware.')
+      : (lang === 'de' ? 'Allgemeine Hilfe: Der genaue Menüpfad muss am Modell geprüft werden.' : 'General guidance: verify the exact menu path for your model.');
+    const list = document.createElement('ol');
+    for (const step of info[lang]) {
+      const li = document.createElement('li');
+      li.textContent = step;
+      list.append(li);
+    }
+    const link = document.createElement('a');
+    link.href = inverterGuideManual + '#' + (known ? id : 'generic-setup');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = lang === 'de' ? 'Ausführliche Anleitung im Handbuch öffnen (neuer Tab)' : 'Open detailed manual (new tab)';
+    area.append(heading, notice, list, link);
+    box.append(area);
+  }
+  return box;
+}
+globalThis.addEventListener('pv-manager-language-changed', () => {
+  const lang = globalThis.PVManagerI18n?.preferred() === 'de' ? 'de' : 'en';
+  document.querySelectorAll('[data-inverter-guide-lang]').forEach(node => {
+    node.hidden = node.dataset.inverterGuideLang !== lang;
+  });
+});
+
 function checkDependencies() {
   const selection = selected();
   const devices = Object.entries(TARGET_BY_KIND).flatMap(([kind, key]) =>
@@ -650,6 +860,10 @@ function checkDependencies() {
       const output = document.createElement('div');
       output.id = cid;
       output.setAttribute('role', 'status');
+      if (!linked) {
+        const guide = inverterSetupGuide(profile, useModbus);
+        if (guide) controls.append(guide);
+      }
       controls.append(actions, output);
       card.append(controls);
     }
