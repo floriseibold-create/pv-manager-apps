@@ -25,7 +25,7 @@ Die Daten werden lokal verarbeitet, nicht an einen Cloud-Dienst übertragen. Pas
 
 Die Funktion ist für die Ersteinrichtung gedacht; bestehende konfigurierte PV-Manager-Anlagen erhalten nur eine Vorschau. Ältere Datenbankvarianten ohne JSON-Werte in `configs` werden abgelehnt; YAML ist die Alternative. Große Datenbank-Backups über 12 MB werden noch nicht unterstützt. Eine Datenbank mit fehlenden oder nur über andere evcc-Einstellungen definierten Zählerrollen kann manuelle Zuordnung erfordern. Tarife, historische Lade-/Verbrauchsdaten und Lernmodelle werden noch nicht importiert. Weitere Quelladapter (openWB, EOS, ioBroker und andere) folgen separat.
 
-Die 13 isolierten Importtests sind bestanden. Ein vollständiger Durchlauf auf einem realen evcc-/Home-Assistant-System, insbesondere mit Huawei-Hardware, steht noch aus.
+Die 14 isolierten Importtests sind bestanden. Ein vollständiger Durchlauf auf einem realen evcc-/Home-Assistant-System, insbesondere mit Huawei-Hardware, steht noch aus.
 
 Die eigentliche PV-Manager-Integration bleibt unverändert auf 0.5.5.1; die App enthält denselben verifizierten Payload.
 
