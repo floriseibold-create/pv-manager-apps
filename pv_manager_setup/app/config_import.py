@@ -126,7 +126,7 @@ def _connection(item, template, kind):
     if not host or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.:-]{0,254}", host):
         return {}
     transport = _text(item.get("modbus")).lower()
-    if transport not in {"tcpip", "rs485tcpip", ""} or item.get("device"):
+    if transport not in {"tcpip", ""} or item.get("device"):
         return {}
     # Only import TCP details for explicitly Modbus devices. HTTP/cloud devices
     # keep their host as a review fact, not as a fabricated Modbus connection.
@@ -136,7 +136,7 @@ def _connection(item, template, kind):
     unit = _number(item.get("id", 1), 1, 247, True)
     if port is None or unit is None:
         return {}
-    return {"host": host, "port": port, "unit": unit, "source": "evcc_import", "modbus_type": transport or "tcpip"}
+    return {"host": host, "port": port, "unit": unit, "source": "evcc_import", "modbus_type": "tcp"}
 
 
 def _ref(kind, name):
@@ -197,6 +197,8 @@ def _evcc(files, profiles):
                 value = _number(item.get(key), low, high)
                 if value is not None:
                     facts[key] = value
+            if item.get("device") or _text(item.get("modbus")).lower() == "rs485tcpip":
+                warnings.append(f"Serielle Verbindung bei {title} bitte manuell konfigurieren; kein TCP-Ersatz.")
             if kind == "meter":
                 inv, bat = METER_PROFILES.get(template, (None, None))
                 choices = []
@@ -251,4 +253,13 @@ ADAPTERS = {"evcc": _evcc}
 def preview_import(source, files, profiles):
     if not isinstance(source, str) or source not in ADAPTERS or not isinstance(files, dict):
         raise ValueError("Nicht unterstützte Importquelle.")
-    return ADAPTERS[source](files, profiles)
+    try:
+        return ADAPTERS[source](files, profiles)
+    except (ValueError, RuntimeError) as exc:
+        # Only messages authored by this module are safe to expose; parser errors
+        # are sanitized at their boundary.
+        if isinstance(exc, (UnicodeError, json.JSONDecodeError)):
+            raise ValueError("Importdatei nicht lesbar.") from None
+        raise
+    except (TypeError, KeyError, AttributeError, RecursionError, OverflowError):
+        raise ValueError("Nicht unterstützte Importstruktur.") from None
