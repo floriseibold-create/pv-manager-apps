@@ -525,19 +525,19 @@ function applyConfigurationImport(){
   if(!rows.length||rows.some(d=>!catalog.some(p=>p.profile_id===d.profile&&p.kind===d.kind))){$('importMessage').textContent='Bitte mindestens ein Gerät mit gültigem Profil auswählen.';return}
   if(!confirm('Ausgewählte Geräte in den bestehenden Entwurf hinzufügen? Keine Geräte werden gesteuert. evcc vor späterer aktiver Regelung stoppen.'))return;
   const existing=[...deviceState.values()];
-  const used=new Set(existing.map(d=>d.id));
-  const links=new Set(rows.filter(d=>d.kind==='wallbox').map(d=>d.id));
+  const resolvedWallboxes=new Map(existing.filter(d=>d.kind==='wallbox').map(d=>[d.id,d.id]));
   const counts={};
   for(const d of existing)counts[d.kind]=(counts[d.kind]||0)+1;
   for(const d of rows)counts[d.kind]=(counts[d.kind]||0)+1;
   if(Object.values(counts).some(n=>n>32)){$('importMessage').textContent='Maximal 32 Geräte je Kategorie. Bitte Auswahl verkleinern.';return}
   let added=0,skipped=0;
   for(const d of [...rows].sort((a,b)=>Number(a.kind==='vehicle')-Number(b.kind==='vehicle'))){
-    if(used.has(d.id)||existing.some(e=>e.kind===d.kind&&e.profile===d.profile&&(e.name===d.name||(d.kind!=='vehicle'&&d.connection?.host&&e.connection?.host===d.connection.host&&Number(e.connection?.port||502)===Number(d.connection.port)&&Number(e.connection?.unit||1)===Number(d.connection.unit))))){skipped++;continue}
+    const duplicate=existing.find(e=>e.id===d.id||(e.kind===d.kind&&e.profile===d.profile&&(e.name===d.name||(d.kind!=='vehicle'&&d.connection?.host&&e.connection?.host===d.connection.host&&Number(e.connection?.port||502)===Number(d.connection.port)&&Number(e.connection?.unit||1)===Number(d.connection.unit)))));
+    if(duplicate){if(d.kind==='wallbox')resolvedWallboxes.set(d.id,duplicate.id);skipped++;continue}
     const settings={id:d.id};
     if(d.connection)settings.connection=d.connection;
-    if(d.kind==='vehicle'&&d.wallbox_id&&(links.has(d.wallbox_id)||used.has(d.wallbox_id)))settings.wallbox_id=d.wallbox_id;
-    addRow(d.kind,d.profile,d.name,settings);used.add(d.id);added++;
+    if(d.kind==='vehicle'&&d.wallbox_id&&resolvedWallboxes.has(d.wallbox_id))settings.wallbox_id=resolvedWallboxes.get(d.wallbox_id);
+    addRow(d.kind,d.profile,d.name,settings);existing.push(d);if(d.kind==='wallbox')resolvedWallboxes.set(d.id,d.id);added++;
     if(d.kind==='battery')$('skip_batteries').checked=false;
     if(d.kind==='inverter')$('skip_inverters').checked=false;
   }
