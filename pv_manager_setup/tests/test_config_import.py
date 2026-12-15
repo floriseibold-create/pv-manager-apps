@@ -107,3 +107,15 @@ def test_invalid_source_and_binary():
         preview_import('other', {}, PROFILES)
     with pytest.raises(ValueError):
         preview_import('evcc', {'db':encoded(b'wrong')}, PROFILES)
+
+
+def test_disabled_yaml_and_database_devices_excluded():
+    conn = sqlite3.connect(':memory:')
+    conn.execute('CREATE TABLE configs (id INTEGER PRIMARY KEY, class INTEGER, type TEXT, value TEXT, disable INTEGER)')
+    conn.execute('INSERT INTO configs VALUES (?,?,?,?,?)', (1, 2, 'template', json.dumps(huawei('pv','p')), 1))
+    raw = conn.serialize()
+    conn.close()
+    files = {**config({'chargers':[{'name':'off','template':'go-e','deviceDisable':True}]}), 'db':encoded(raw)}
+    result = preview_import('evcc', files, PROFILES)
+    assert result['devices'] == []
+    assert sum('Deaktiviertes Gerät' in w for w in result['warnings']) == 2
