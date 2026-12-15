@@ -6,7 +6,7 @@ LABEL io.hass.version="${BUILD_VERSION}" \
       io.hass.type="app" \
       io.hass.arch="${BUILD_ARCH}"
 
-RUN apk add --no-cache ca-certificates
+RUN apk add --no-cache ca-certificates && pip install --no-cache-dir PyYAML==6.0.3
 COPY app /app
 COPY rootfs/ /
 WORKDIR /app

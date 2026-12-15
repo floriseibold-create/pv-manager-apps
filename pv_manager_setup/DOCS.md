@@ -1,6 +1,8 @@
-# PV Manager Setup Assistant 0.5.5.2
+# PV Manager Setup Assistant 0.5.6.0
 
-Dieses App-Update behebt die Installation von Huawei Solar. Der eingebettete PV Manager bleibt auf 0.5.5.1; bestehende Anlagen benötigen deswegen kein Integrationsupdate. Bei Erstinstallation wird weiterhin das verifizierte Paket 0.5.5.1 installiert.
+Neu: [Bestehende evcc-Anlage importieren](IMPORT.md). Der Import ist eine Vorabfunktion für die Ersteinrichtung; er aktiviert keine Regelung. Das eingebettete Integrationspaket bleibt auf 0.5.5.1.
+
+Seit 0.5.5.2 ist die direkte Installation von Huawei Solar korrigiert. Der eingebettete PV Manager bleibt auf 0.5.5.1; bestehende Anlagen benötigen deswegen kein Integrationsupdate. Bei Erstinstallation wird weiterhin das verifizierte Paket 0.5.5.1 installiert.
 
 1. [Repository in Home Assistant hinzufügen](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ffloriseibold-create%2Fpv-manager-apps). Bestätige die angezeigte Adresse. Alternativ unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** die GitHub-Adresse hinzufügen.
 2. [PV Manager Setup Assistant öffnen](https://my.home-assistant.io/redirect/supervisor_app/?app=6ffcf73f_pv_manager_setup), **Installieren**, dann **Starten** und **Weboberfläche öffnen** wählen. Optional **In Seitenleiste anzeigen** aktivieren.
