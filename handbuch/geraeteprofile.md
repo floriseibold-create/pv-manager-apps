@@ -14,6 +14,8 @@ Referenz · Version 0.5.5.1
 
 Katalog der ausgelieferten XML-Profile; Profil vorhanden bedeutet nicht hardwaregeprüft.
 
+[Einrichtung der Wechselrichter – gerätespezifische Hilfe / Inverter setup guides](wechselrichter-einrichtung.md).
+
 Version 0.5.4.116 – 227 XML-Profile im ausgelieferten Ordner. Das Vorhandensein eines Profils beweist keine erfolgreiche Installation oder Steuerung konkreter Hardware. Die Spalte Pflichtrollen erfasst explizit `required="true"` deklarierte Entity-Rollen. Weitere Laufzeitbedingungen gelten unabhängig davon.
 
 Anzahl nach Kategorie: appliance: 2, battery: 56, forecast: 1, heat_pump: 59, inverter: 49, vehicle: 22, wallbox: 38
